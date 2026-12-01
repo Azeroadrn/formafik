@@ -26,35 +26,22 @@
     <nav class="site-nav" aria-label="Navigasi utama">
         <div class="nav-inner">
             <a href="{{ $homeUrl }}" class="nav-brand" aria-label="FormaFIK — Beranda">
-                <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                    <rect width="48" height="48" rx="14" fill="#F97316"/>
-                    <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13.25" stroke="#FDBA74" stroke-width="1.5" stroke-opacity="0.4"/>
-                    <path d="M15 13H33V18.5H21V22.5H30.5V28H21V36H15V13Z" fill="#FFFFFF"/>
-                    <circle cx="33.5" cy="32.5" r="3.5" fill="#1E1B4B"/>
-                </svg>
                 <span>Forma<span class="brand-accent">FIK</span></span>
-                <span class="brand-badge">FIK UPNVJ</span>
             </a>
 
-            <ul class="nav-menu">
-                <li>
-                    <a href="{{ $homeUrl }}" class="nav-link" @if(request()->routeIs('ormawa.index') || request()->is('/')) aria-current="page" @endif>Beranda</a>
-                </li>
-                <li>
-                    <a href="{{ $homeUrl }}#katalog" class="nav-link" @if(request()->routeIs('ormawa.show')) aria-current="true" @endif>Katalog ORMAWA</a>
-                </li>
-                <li>
-                    <a href="{{ $homeUrl }}#alur" class="nav-link">Alur Pendaftaran</a>
-                </li>
-                @auth
+            @auth
+                <ul class="nav-menu">
+                    <li>
+                        <a href="{{ $homeUrl }}" class="nav-link" @if(request()->routeIs('ormawa.index') || request()->is('/')) aria-current="page" @endif>Beranda</a>
+                    </li>
                     <li>
                         <a href="{{ $riwayatUrl }}" class="nav-link" @if(request()->routeIs('riwayat.*')) aria-current="page" @endif>Riwayat Saya</a>
                     </li>
                     <li>
                         <a href="{{ $ringkasanUrl }}" class="nav-link" @if(request()->routeIs('ringkasan')) aria-current="page" @endif>Ringkasan</a>
                     </li>
-                @endauth
-            </ul>
+                </ul>
+            @endauth
 
             <div class="nav-actions">
                 @auth
