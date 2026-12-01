@@ -303,12 +303,14 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 24px 0; }
     transition: color 0.15s ease, background-color 0.15s ease;
 }
 .nav-link:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
-.nav-link[aria-current] {
+.nav-link[aria-current],
+.nav-link.is-active {
     color: #FFFFFF;
     background: rgba(255, 255, 255, 0.10);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
-.nav-link[aria-current]::before {
+.nav-link[aria-current]::before,
+.nav-link.is-active::before {
     content: "";
     width: 6px;
     height: 6px;
@@ -453,7 +455,10 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 24px 0; }
     padding: 48px;
     border-radius: var(--radius-section);
     border: 1px solid var(--border-hero);
-    background: var(--bg-hero);
+    background-color: var(--bg-hero);
+    background-image:
+        radial-gradient(640px 320px at 88% 12%, rgba(249, 115, 22, 0.08), transparent 65%),
+        radial-gradient(640px 320px at 12% 88%, rgba(67, 56, 202, 0.07), transparent 65%);
     text-align: center;
     overflow: hidden;
 }
@@ -516,6 +521,23 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 24px 0; }
 .hero-proof strong { color: var(--text-primary); font-weight: 700; }
 .hero-stars { display: inline-flex; gap: 2px; color: var(--color-primary); }
 .hero-stars svg { width: 14px; height: 14px; }
+.avatar-stack { display: inline-flex; align-items: center; }
+.avatar-stack .avatar-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-left: -8px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--bg-hero);
+    background: var(--color-indigo-tint);
+    color: var(--color-tertiary);
+    font-size: 0.6875rem;
+    font-weight: 700;
+}
+.avatar-stack .avatar-sm:first-child { margin-left: 0; }
+.avatar-stack .avatar-sm.is-orange { background: var(--color-primary); color: #FFFFFF; }
 
 .prodi-strip {
     display: flex;
@@ -563,6 +585,12 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 24px 0; }
 /* =========================================================================
    6. Bento Grid 3 & 4 Kolom
    ========================================================================= */
+.bento-grid-2,
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
 .bento-grid-3,
 .grid-3 {
     display: grid;
@@ -575,8 +603,21 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 24px 0; }
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
 }
+.grid-2,
 .grid-3,
 .grid-4 { margin-top: 20px; }
+
+/* Layout detail asimetris 8:4 (halaman detail ORMAWA) */
+.bento-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.sticky-card {
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+}
 
 .catalog-grid {
     display: grid;
@@ -780,6 +821,37 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 24px 0; }
 .badge-warning { background: var(--status-warning-bg); border-color: var(--status-warning-border); color: var(--status-warning-text); }
 .badge-info { background: var(--status-info-bg); border-color: var(--status-info-border); color: var(--status-info-text); }
 .badge-danger { background: var(--status-danger-bg); border-color: var(--status-danger-border); color: var(--status-danger-text); }
+
+/* Tag / Chip Keahlian M:N dengan tombol lepas (×) */
+.chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid #C7D2FE;
+    background: var(--color-indigo-tint);
+    color: var(--color-tertiary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+.chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: rgba(49, 46, 129, 0.12);
+    color: var(--color-tertiary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.chip-remove:hover { background: var(--status-danger-solid); color: #FFFFFF; }
 
 /* =========================================================================
    9. Alerts / Flash
@@ -1022,6 +1094,14 @@ td .mono,
 td code { white-space: nowrap; }
 .table-actions { display: flex; align-items: center; gap: 6px; }
 .table-empty { padding: 48px 16px; text-align: center; color: var(--text-muted); }
+.file-preview-thumb {
+    width: 56px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-canvas);
+}
 
 /* Tabel di dalam .card (legacy riwayat) */
 .card > table { margin: -8px 0; }
@@ -1069,7 +1149,8 @@ nav[role="navigation"] > div:first-child > span { color: #94A3B8; cursor: not-al
     gap: 24px 40px;
     padding: 48px;
     border-radius: var(--radius-section);
-    background: var(--bg-chrome-dark);
+    background-color: var(--bg-chrome-dark);
+    background-image: radial-gradient(520px 260px at 85% 50%, rgba(249, 115, 22, 0.16), transparent 70%);
     color: var(--chrome-text);
 }
 .cta-badge {
@@ -1204,6 +1285,8 @@ nav[role="navigation"] > div:first-child > span { color: #94A3B8; cursor: not-al
 }
 
 @media (max-width: 960px) {
+    .bento-detail-grid { grid-template-columns: 1fr; }
+    .sticky-card { position: static; }
     .nav-inner { flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
     .nav-actions { margin-left: auto; }
     .nav-menu {
@@ -1220,6 +1303,8 @@ nav[role="navigation"] > div:first-child > span { color: #94A3B8; cursor: not-al
 
 @media (max-width: 680px) {
     :root { --section-gap: 56px; --container-pad: 20px; }
+    .bento-grid-2,
+    .grid-2,
     .bento-grid-3,
     .grid-3 { grid-template-columns: 1fr; }
     .bento-span-2 { grid-column: auto; }

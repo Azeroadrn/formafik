@@ -9,15 +9,26 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
     <link rel="stylesheet" href="{{ asset('css/formafik.css') }}">
+    @stack('styles')
 </head>
 <body>
+    @php
+        $homeUrl = \Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/');
+        $riwayatUrl = \Illuminate\Support\Facades\Route::has('riwayat.index') ? route('riwayat.index') : url('/riwayat');
+        $ringkasanUrl = \Illuminate\Support\Facades\Route::has('ringkasan') ? route('ringkasan') : url('/ringkasan');
+        $loginUrl = \Illuminate\Support\Facades\Route::has('login') ? route('login') : url('/login');
+        $registerUrl = \Illuminate\Support\Facades\Route::has('register') ? route('register') : url('/register');
+        $logoutUrl = \Illuminate\Support\Facades\Route::has('logout') ? route('logout') : url('/logout');
+    @endphp
+
     <a href="#main" class="skip-link">Lewati ke konten utama</a>
 
     <nav class="site-nav" aria-label="Navigasi utama">
         <div class="nav-inner">
-            <a href="{{ \Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/') }}" class="nav-brand" aria-label="FormaFIK — Beranda">
+            <a href="{{ $homeUrl }}" class="nav-brand" aria-label="FormaFIK — Beranda">
                 <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
                     <rect width="48" height="48" rx="14" fill="#F97316"/>
+                    <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13.25" stroke="#FDBA74" stroke-width="1.5" stroke-opacity="0.4"/>
                     <path d="M15 13H33V18.5H21V22.5H30.5V28H21V36H15V13Z" fill="#FFFFFF"/>
                     <circle cx="33.5" cy="32.5" r="3.5" fill="#1E1B4B"/>
                 </svg>
@@ -27,25 +38,21 @@
 
             <ul class="nav-menu">
                 <li>
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/') }}" class="nav-link" @if(request()->routeIs('ormawa.index')) aria-current="page" @endif>Beranda</a>
+                    <a href="{{ $homeUrl }}" class="nav-link" @if(request()->routeIs('ormawa.index') || request()->is('/')) aria-current="page" @endif>Beranda</a>
                 </li>
                 <li>
-                    <a href="{{ (\Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/')) }}#katalog" class="nav-link" @if(request()->routeIs('ormawa.show')) aria-current="true" @endif>Katalog ORMAWA</a>
+                    <a href="{{ $homeUrl }}#katalog" class="nav-link" @if(request()->routeIs('ormawa.show')) aria-current="true" @endif>Katalog ORMAWA</a>
                 </li>
                 <li>
-                    <a href="{{ (\Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/')) }}#alur" class="nav-link">Alur Pendaftaran</a>
+                    <a href="{{ $homeUrl }}#alur" class="nav-link">Alur Pendaftaran</a>
                 </li>
                 @auth
-                    @if(\Illuminate\Support\Facades\Route::has('riwayat.index'))
-                        <li>
-                            <a href="{{ route('riwayat.index') }}" class="nav-link" @if(request()->routeIs('riwayat.*')) aria-current="page" @endif>Riwayat Saya</a>
-                        </li>
-                    @endif
-                    @if(\Illuminate\Support\Facades\Route::has('ringkasan'))
-                        <li>
-                            <a href="{{ route('ringkasan') }}" class="nav-link" @if(request()->routeIs('ringkasan')) aria-current="page" @endif>Ringkasan</a>
-                        </li>
-                    @endif
+                    <li>
+                        <a href="{{ $riwayatUrl }}" class="nav-link" @if(request()->routeIs('riwayat.*')) aria-current="page" @endif>Riwayat Saya</a>
+                    </li>
+                    <li>
+                        <a href="{{ $ringkasanUrl }}" class="nav-link" @if(request()->routeIs('ringkasan')) aria-current="page" @endif>Ringkasan</a>
+                    </li>
                 @endauth
             </ul>
 
@@ -54,22 +61,16 @@
                     <span class="nim-pill" title="{{ Auth::user()->name }}">
                         <span class="nim-dot" aria-hidden="true"></span>
                         <span class="sr-only">Masuk sebagai {{ Auth::user()->name }}, NIM</span>
-                        {{ Auth::user()->nim }}
+                        {{ Auth::user()->nim ?? Auth::user()->name }}
                     </span>
-                    @if(\Illuminate\Support\Facades\Route::has('logout'))
-                        <form action="{{ route('logout') }}" method="POST">
-                            @csrf
-                            <button type="submit" class="btn btn-ghost-dark btn-sm">Keluar</button>
-                        </form>
-                    @endif
+                    <form action="{{ $logoutUrl }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn btn-ghost-dark btn-sm">Keluar</button>
+                    </form>
                 @endauth
                 @guest
-                    @if(\Illuminate\Support\Facades\Route::has('login'))
-                        <a href="{{ route('login') }}" class="btn btn-ghost-dark btn-sm">Masuk</a>
-                    @endif
-                    @if(\Illuminate\Support\Facades\Route::has('register'))
-                        <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Daftar ORMAWA</a>
-                    @endif
+                    <a href="{{ $loginUrl }}" class="btn btn-ghost-dark btn-sm">Masuk</a>
+                    <a href="{{ $registerUrl }}" class="btn btn-primary btn-sm">Daftar ORMAWA</a>
                 @endguest
             </div>
         </div>
@@ -86,6 +87,17 @@
             </div>
         @endif
 
+        @if(session('error'))
+            <div class="alert-error" role="alert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" x2="12" y1="8" y2="12"/>
+                    <line x1="12" x2="12.01" y1="16" y2="16"/>
+                </svg>
+                <span>{{ session('error') }}</span>
+            </div>
+        @endif
+
         @yield('content')
     </main>
 
@@ -96,6 +108,7 @@
                     <h2 id="footer-identitas" class="footer-brand">
                         <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
                             <rect width="48" height="48" rx="14" fill="#F97316"/>
+                            <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13.25" stroke="#FDBA74" stroke-width="1.5" stroke-opacity="0.4"/>
                             <path d="M15 13H33V18.5H21V22.5H30.5V28H21V36H15V13Z" fill="#FFFFFF"/>
                             <circle cx="33.5" cy="32.5" r="3.5" fill="#1E1B4B"/>
                         </svg>
@@ -122,21 +135,21 @@
                 <nav aria-labelledby="footer-navigasi">
                     <h2 id="footer-navigasi" class="footer-title">Navigasi Cepat</h2>
                     <ul class="footer-links">
-                        <li><a href="{{ \Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/') }}">Beranda Utama</a></li>
-                        <li><a href="{{ (\Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/')) }}#katalog">Katalog ORMAWA</a></li>
-                        <li><a href="{{ (\Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/')) }}#alur">Alur Pendaftaran</a></li>
-                        <li><a href="{{ \Illuminate\Support\Facades\Route::has('riwayat.index') ? route('riwayat.index') : url('/') }}">Cek &amp; Riwayat</a></li>
+                        <li><a href="{{ $homeUrl }}">Beranda Utama</a></li>
+                        <li><a href="{{ $homeUrl }}#katalog">Katalog ORMAWA</a></li>
+                        <li><a href="{{ $homeUrl }}#alur">Alur Pendaftaran</a></li>
+                        <li><a href="{{ $riwayatUrl }}">Cek &amp; Riwayat</a></li>
                     </ul>
                 </nav>
 
                 <nav aria-labelledby="footer-lembaga">
                     <h2 id="footer-lembaga" class="footer-title">Lembaga Mahasiswa</h2>
                     <ul class="footer-links">
-                        <li><a href="{{ (\Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/')) }}#katalog">BEM FIK UPNVJ</a></li>
-                        <li><a href="{{ (\Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/')) }}#katalog">Senat Mahasiswa FIK</a></li>
-                        <li><a href="{{ (\Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/')) }}#katalog">HIMA Informatika</a></li>
-                        <li><a href="{{ (\Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/')) }}#katalog">HIMA Sistem Informasi</a></li>
-                        <li><a href="{{ (\Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/')) }}#katalog">HIMA Sains Data</a></li>
+                        <li><a href="{{ $homeUrl }}#katalog">BEM FIK UPNVJ</a></li>
+                        <li><a href="{{ $homeUrl }}#katalog">Senat Mahasiswa FIK</a></li>
+                        <li><a href="{{ $homeUrl }}#katalog">HIMA Informatika</a></li>
+                        <li><a href="{{ $homeUrl }}#katalog">HIMA Sistem Informasi</a></li>
+                        <li><a href="{{ $homeUrl }}#katalog">HIMA Sains Data</a></li>
                     </ul>
                 </nav>
 
@@ -174,5 +187,6 @@
     </footer>
 
     <script src="{{ asset('js/formafik.js') }}"></script>
+    @stack('scripts')
 </body>
 </html>
