@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Keahlian;
 use App\Models\Ormawa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class OrmawaController extends Controller
 {
@@ -37,5 +39,63 @@ class OrmawaController extends Controller
             'kategoriCounts',
             'totalOrmawa'
         ));
+    }
+
+    public function show($id)
+    {
+        $ormawa = Ormawa::with(['keahlian', 'pendaftaran'])
+            ->withCount('pendaftaran')
+            ->findOrFail($id);
+
+        $semuaKeahlian = Keahlian::orderBy('nama_keahlian')->get();
+
+        return view('ormawa.detail', compact('ormawa', 'semuaKeahlian'));
+    }
+
+    public function attachKeahlian(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'keahlian_id' => ['required', 'integer', 'exists:keahlian,id'],
+        ]);
+
+        $ormawa = Ormawa::findOrFail($id);
+        $ormawa->keahlian()->syncWithoutDetaching([$validated['keahlian_id']]);
+
+        return redirect()
+            ->route('ormawa.show', $ormawa->id)
+            ->with('success', 'Keahlian berhasil ditambahkan ke ORMAWA.');
+    }
+
+    public function detachKeahlian($id, $keahlianId)
+    {
+        $ormawa = Ormawa::findOrFail($id);
+        $ormawa->keahlian()->detach($keahlianId);
+
+        return redirect()
+            ->route('ormawa.show', $ormawa->id)
+            ->with('success', 'Keahlian berhasil dilepas dari ORMAWA.');
+    }
+
+    public function downloadTemplate($id)
+    {
+        $ormawa = Ormawa::findOrFail($id);
+
+        if (empty($ormawa->file_template)) {
+            return redirect()
+                ->route('ormawa.show', $ormawa->id)
+                ->with('error', 'Template PDF belum tersedia untuk ORMAWA ini.');
+        }
+
+        $path = ltrim($ormawa->file_template, '/');
+
+        if (!Storage::disk('public')->exists($path)) {
+            return redirect()
+                ->route('ormawa.show', $ormawa->id)
+                ->with('error', 'Berkas PDF (' . $path . ') belum ditemukan di storage/app/public/.');
+        }
+
+        return Storage::disk('public')->download($path, basename($path), [
+            'Content-Type' => 'application/pdf',
+        ]);
     }
 }
