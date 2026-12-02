@@ -6,28 +6,28 @@
 @section('content')
 
 @php
-    //Nama ORMAWA yang dipilih
-    $namaOrmawa = $ormawaNama ?? 'ORMAWA FIK UPNVJ';
+    //Nama ORMAWA diambil dari database
+    $namaOrmawa = $ormawa->nama_ormawa;
 
-    //Daftar divisi dikirim dari Controller
+    //Daftar divisi dari Controller
     $daftarDivisi = $divisi ?? array();
 
-    //Link template dikirim dari Controller
-    $template = $templateUrl ?? null;
+    //Link template dari data ORMAWA
+    $template = $ormawa->file_template;
 @endphp
 
-<main class="pendaftaran-page">
+<main class="pendaftaran-page container">
 
     <!--HEADER HALAMAN-->
-    <section class="pendaftaran-header">
-        <span class="section-label">FORMULIR PENDAFTARAN</span>
+    <section class="pendaftaran-header section-head">
+        <span class="section-eyebrow">FORMULIR PENDAFTARAN</span>
 
         <h1>
             Bergabung dan Mulai
             <span>Berkontribusi</span>
         </h1>
 
-        <p>
+        <p class="section-sub">
             Lengkapi formulir pendaftaran organisasi mahasiswa
             Fakultas Ilmu Komputer UPN Veteran Jakarta.
         </p>
@@ -37,12 +37,12 @@
     <div class="pendaftaran-container">
 
         <!-- INFORMASI ORMAWA -->
-        <section class="pendaftaran-card">
+        <section class="pendaftaran-card card">
             <span class="form-number">INFORMASI ORGANISASI</span>
 
-            <h2>{{ $namaOrmawa }}</h2>
+            <h3>{{ $namaOrmawa }}</h3>
 
-            <p>
+            <p class="card-desc">
                 Kamu sedang mendaftar sebagai calon anggota
                 {{ $namaOrmawa }}.
             </p>
@@ -50,18 +50,18 @@
 
 
         <!-- DOWNLOAD TEMPLATE -->
-        <section class="pendaftaran-card">
-            <span class="form-number">01 — PERSYARATAN</span>
+        <section class="pendaftaran-card card">
+            <span class="form-number section-eyebrow">01 — PERSYARATAN</span>
 
-            <h2>Unduh Template Berkas</h2>
+            <h3>Unduh Template Berkas</h3>
 
-            <p>
+            <p class="card-desc">
                 Unduh template resmi pendaftaran, lengkapi dokumen,
                 kemudian unggah kembali melalui formulir ini.
             </p>
 
             @if ($template)
-                <a href="{{ $template }}" class="btn-download" download>
+                <a href="{{ $template }}" class="btn-secondary" download>
                     Unduh Template Pendaftaran
                 </a>
             @else
@@ -73,10 +73,10 @@
 
 
         <!-- PILIH DIVISI -->
-        <section class="pendaftaran-card">
-            <span class="form-number">02 — PILIHAN DIVISI</span>
+        <section class="pendaftaran-card card">
+            <span class="form-number section-eyebrow">02 — PILIHAN DIVISI</span>
 
-            <h2>Pilih Divisi Tujuan</h2>
+            <h3>Pilih Divisi Tujuan</h3>
 
             <label for="divisi_pilihan">
                 Divisi yang ingin kamu pilih
@@ -110,12 +110,12 @@
 
             @csrf
 
-            <section class="pendaftaran-card">
-                <span class="form-number">03 — DATA PENDAFTARAN</span>
+            <section class="pendaftaran-card card">
+                <span class="form-number section-eyebrow">03 — DATA PENDAFTARAN</span>
 
-                <h2>Lengkapi Formulir</h2>
+                <h3>Lengkapi Formulir</h3>
 
-                <!=-- ALASAN BERGABUNG -->
+                <!-- ALASAN BERGABUNG -->
                 <div class="form-group">
                     <label for="alasan_bergabung">
                         Alasan Bergabung
@@ -147,15 +147,17 @@
                         required
                     >
                 </div>
-
+            <small id="peringatan-ipk" style="display: none; color: #DC2626;">
+                IPK tidak boleh lebih dari 4,00.
+            </small>
             </section>
 
 
             <!-- UPLOAD BERKAS -->
-            <section class="pendaftaran-card">
-                <span class="form-number">04 — UNGGAH DOKUMEN</span>
+            <section class="pendaftaran-card card">
+                <span class="form-number section-eyebrow">04 — UNGGAH DOKUMEN</span>
 
-                <h2>Upload Berkas Pendaftaran</h2>
+                <h3>Upload Berkas Pendaftaran</h3>
 
                 <p>
                     Unggah dokumen yang sudah kamu lengkapi.
@@ -185,7 +187,7 @@
 
             <!-- TOMBOL KIRIM -->
             <div class="pendaftaran-action">
-                <button type="submit" class="btn-submit">
+                <button type="submit" class="btn-primary">
                     Kirim Pendaftaran
                 </button>
             </div>
