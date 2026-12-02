@@ -1,10 +1,6 @@
-
 @extends('layouts.app')
-
 @section('title', 'Pendaftaran ORMAWA - FormaFIK')
-
 @section('content')
-
 @php
     //Nama ORMAWA diambil dari database
     $namaOrmawa = $ormawa->nama_ormawa;
@@ -19,10 +15,10 @@
 <main class="pendaftaran-page container">
 
     <!--HEADER HALAMAN-->
-    <section class="pendaftaran-header section-head">
+    <section class="pendaftaran-header" style="margin-bottom: 24px;">
         <span class="section-eyebrow">FORMULIR PENDAFTARAN</span>
 
-        <h1>
+        <h1 style="text-align: left;">
             Bergabung dan Mulai
             <span>Berkontribusi</span>
         </h1>
@@ -34,7 +30,7 @@
     </section>
 
 
-    <div class="pendaftaran-container">
+    <div class="pendaftaran-container"style="display: flex; flex-direction: column; gap: 16px;">
 
         <!-- INFORMASI ORMAWA -->
         <section class="pendaftaran-card card">
@@ -106,6 +102,7 @@
             action="#"
             method="POST"
             enctype="multipart/form-data"
+            style="display: flex; flex-direction: column; gap: 16px;"
         >
 
             @csrf
