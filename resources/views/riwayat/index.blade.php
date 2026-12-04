@@ -1,22 +1,123 @@
 @extends('layouts.app')
+@section('title', 'Riwayat & Revisi Pendaftaran - FormaFIK')
 
 @section('content')
-<div class="container mx-auto px-4 py-8">
-    <h1 class="text-2xl font-bold mb-6">Riwayat & Revisi Pendaftaran</h1>
+<main class="pendaftaran-page container">
 
-    @if(session('success'))
-        <div class="bg-green-100 text-green-800 p-4 rounded mb-4">
-            {{ session('success') }}
-        </div>
-    @endif
+    <!-- HEADER HALAMAN -->
+    <section class="pendaftaran-header" style="margin-bottom: 24px;">
+        <span class="section-eyebrow">RIWAYAT PENDAFTARAN</span>
 
-    @forelse($riwayat as $item)
-        <div class="border rounded-lg p-4 mb-4 shadow-sm">
-            <p class="font-semibold">{{ $item->ormawa->nama ?? 'Ormawa' }}</p>
-            <p class="text-sm text-gray-600">Status: {{ $item->status ?? '-' }}</p>
-        </div>
-    @empty
-        <p class="text-gray-500">Belum ada riwayat pendaftaran.</p>
-    @endforelse
-</div>
+        <h1 style="text-align: left;">
+            Riwayat & Revisi
+            <span>Pendaftaran</span>
+        </h1>
+
+        <p class="section-sub">
+            Pantau status pendaftaran organisasi mahasiswa kamu dan unggah revisi berkas jika diperlukan.
+        </p>
+    </section>
+
+    <div class="pendaftaran-container" style="display: flex; flex-direction: column; gap: 16px;">
+
+        @if(session('success'))
+            <section class="pendaftaran-card card" style="border-left: 4px solid #16A34A;">
+                <p style="color: #15803D; font-weight: 600; margin: 0;">
+                    {{ session('success') }}
+                </p>
+            </section>
+        @endif
+
+        @if($errors->any())
+            <section class="pendaftaran-card card" style="border-left: 4px solid #DC2626;">
+                <ul style="color: #DC2626; margin: 0; padding-left: 18px;">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
+
+        @forelse($riwayat as $item)
+            <section class="pendaftaran-card card">
+                <span class="form-number section-eyebrow">
+                    STATUS: {{ strtoupper($item->status_pendaftaran ?? 'Berkas Terkirim') }}
+                </span>
+
+                <h3>{{ $item->ormawa->nama_ormawa ?? 'ORMAWA' }}</h3>
+
+                <p class="card-desc" style="margin-bottom: 8px;">
+                    <strong>Divisi Pilihan:</strong> {{ $item->divisi_pilihan ?? '-' }}<br>
+                    <strong>IPK:</strong> {{ $item->ipk ?? '-' }}<br>
+                    <strong>Alasan Bergabung:</strong> {{ $item->alasan_bergabung ?? '-' }}
+                </p>
+
+                @if($item->file_berkas)
+                    <p style="margin-bottom: 16px;">
+                        <a href="{{ asset('storage/' . $item->file_berkas) }}" class="btn-secondary" target="_blank">
+                            Lihat Berkas Terunggah
+                        </a>
+                    </p>
+                @endif
+
+                <hr style="border: 0; border-top: 1px solid #E5E7EB; margin: 16px 0;">
+
+                <!-- FORM KIRIM REVISI -->
+                <form
+                    action="{{ route('riwayat.revisi', $item->id) }}"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    style="display: flex; flex-direction: column; gap: 12px;"
+                >
+                    @csrf
+
+                    <div class="form-group">
+                        <label for="alasan_bergabung_{{ $item->id }}">
+                            Perbarui Alasan Bergabung (Opsional)
+                        </label>
+                        <textarea
+                            name="alasan_bergabung"
+                            id="alasan_bergabung_{{ $item->id }}"
+                            rows="3"
+                            placeholder="Ubah alasan bergabung jika diperlukan..."
+                        >{{ old('alasan_bergabung', $item->alasan_bergabung) }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="file_berkas_{{ $item->id }}">
+                            Unggah Berkas Revisi Baru
+                        </label>
+                        <input
+                            type="file"
+                            name="file_berkas"
+                            id="file_berkas_{{ $item->id }}"
+                            accept=".pdf,.doc,.docx,.zip"
+                            required
+                        >
+                        <small>
+                            Format PDF, DOC, DOCX, atau ZIP. Maksimal 5 MB.
+                        </small>
+                    </div>
+
+                    <div class="pendaftaran-action">
+                        <button type="submit" class="btn-primary">
+                            Kirim Revisi
+                        </button>
+                    </div>
+                </form>
+            </section>
+        @empty
+            <section class="pendaftaran-card card">
+                <h3>Belum Ada Riwayat Pendaftaran</h3>
+                <p class="card-desc">
+                    Kamu belum mendaftar ke organisasi mahasiswa mana pun.
+                </p>
+                <a href="{{ route('ormawa.index') }}" class="btn-primary">
+                    Lihat Daftar ORMAWA
+                </a>
+            </section>
+        @endforelse
+
+    </div>
+</main>
 @endsection

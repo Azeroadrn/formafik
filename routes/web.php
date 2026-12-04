@@ -32,7 +32,7 @@ Route::delete('/ormawa/{id}/keahlian/{keahlianId}', [OrmawaController::class, 'd
 Route::get('/ormawa/{id}/template/download', [OrmawaController::class, 'downloadTemplate'])
     ->name('ormawa.template.download');
 
-Route::middleware('auth')->group(function () {
+//Route::middleware('auth')->group(function () {
     Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
     Route::post('/riwayat/{id}/revisi', [RiwayatController::class, 'updateRevisi'])->name('riwayat.revisi');
-});
+//});
