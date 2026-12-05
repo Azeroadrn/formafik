@@ -362,7 +362,7 @@
             </div>
 
             <div class="sub-heading">
-                <span>Keahlian yang Dicari</span>
+                <span>Keahlian yang dicari</span>
                 <span class="count-badge">{{ $ormawa->keahlian->count() }} keahlian</span>
             </div>
 
