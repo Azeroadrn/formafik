@@ -129,13 +129,13 @@
             margin-bottom: 6px;
         }
         .section-title {
-            margin: 0 0 10px;
+            margin: 0 0 6px;
             font-size: 20px;
             font-weight: 800;
             color: #0f172a;
         }
         .section-desc {
-            margin: 0 0 16px;
+            margin: 0 0 18px;
             color: #475569;
             font-size: 14px;
         }
@@ -157,12 +157,19 @@
         .btn-orange:hover {
             background-color: #ea580c;
         }
+        .attach-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
         .attach-form {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             align-items: center;
-            margin-bottom: 20px;
+            margin-top: 8px;
         }
         .form-select {
             padding: 10px 14px;
@@ -172,6 +179,23 @@
             background-color: #ffffff;
             color: #0f172a;
             min-width: 240px;
+            flex: 1;
+        }
+        .sub-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #334155;
+        }
+        .count-badge {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 999px;
         }
         .keahlian-list {
             list-style: none;
@@ -187,7 +211,7 @@
             justify-content: space-between;
             gap: 12px;
             padding: 12px 16px;
-            background: #f8fafc;
+            background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 10px;
         }
@@ -234,6 +258,7 @@
             color: #64748b;
             font-style: italic;
             margin: 0;
+            font-size: 14px;
         }
     </style>
 </head>
@@ -316,21 +341,30 @@
 
         <section class="card">
             <h2 class="section-title">Keahlian yang Dibutuhkan</h2>
-            <p class="section-desc">Tambah atau lepas keahlian yang cocok buat organisasi ini.</p>
+            <p class="section-desc">
+                Daftar kemampuan yang dicari oleh {{ $ormawa->nama_ormawa }}. 
+            </p>
 
-            <form action="{{ route('ormawa.keahlian.attach', $ormawa->id) }}" method="POST" class="attach-form">
-                @csrf
-                <label for="keahlian_id">Pilih Keahlian:</label>
-                <select name="keahlian_id" id="keahlian_id" class="form-select" required>
-                    <option value="">-- Pilih Keahlian --</option>
-                    @foreach ($semuaKeahlian as $keahlian)
-                        <option value="{{ $keahlian->id }}" {{ old('keahlian_id') == $keahlian->id ? 'selected' : '' }}>
-                            {{ $keahlian->nama_keahlian }}
-                        </option>
-                    @endforeach
-                </select>
-                <button type="submit" class="btn-orange">Tambah Keahlian</button>
-            </form>
+            <div class="attach-box">
+                <label for="keahlian_id" class="info-label" style="margin-bottom: 4px;">Tambah Keahlian ke Organisasi</label>
+                <form action="{{ route('ormawa.keahlian.attach', $ormawa->id) }}" method="POST" class="attach-form">
+                    @csrf
+                    <select name="keahlian_id" id="keahlian_id" class="form-select" required>
+                        <option value="">-- Pilih keahlian yang mau ditambahkan --</option>
+                        @foreach ($semuaKeahlian as $keahlian)
+                            <option value="{{ $keahlian->id }}" {{ old('keahlian_id') == $keahlian->id ? 'selected' : '' }}>
+                                {{ $keahlian->nama_keahlian }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <button type="submit" class="btn-orange">Tambah Keahlian</button>
+                </form>
+            </div>
+
+            <div class="sub-heading">
+                <span>Keahlian yang dicari</span>
+                <span class="count-badge">{{ $ormawa->keahlian->count() }} keahlian</span>
+            </div>
 
             @if ($ormawa->keahlian->count() > 0)
                 <ul class="keahlian-list">
@@ -347,7 +381,7 @@
                     @endforeach
                 </ul>
             @else
-                <p class="empty-text">Belum ada keahlian yang dipilih untuk organisasi ini.</p>
+                <p class="empty-text">Belum ada keahlian yang ditambahkan untuk organisasi ini.</p>
             @endif
         </section>
     </main>
