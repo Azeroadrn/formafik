@@ -4,89 +4,360 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail {{ $ormawa->nama_ormawa }} - FormaFIK</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .topbar {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .brand span {
+            color: #f97316;
+        }
+        .topbar-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .topbar-link:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+        .container {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 0 20px 48px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #ea580c;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+            margin-bottom: 22px;
+        }
+        .title {
+            margin: 0 0 8px;
+            font-size: 30px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .kategori-badge {
+            display: inline-block;
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+        .meta-label {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .meta-value {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .info-item {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .info-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .info-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .section-title {
+            margin: 0 0 12px;
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .section-desc {
+            margin: 0 0 16px;
+            color: #475569;
+            font-size: 14px;
+        }
+        .btn-orange {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f97316;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .btn-orange:hover {
+            background-color: #ea580c;
+        }
+        .attach-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .form-select {
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #0f172a;
+            min-width: 240px;
+        }
+        .keahlian-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .keahlian-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+        .keahlian-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .btn-detach {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-detach:hover {
+            background-color: #fee2e2;
+        }
+        .alert-success {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+        .alert-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+        .alert-error ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        .empty-text {
+            color: #64748b;
+            font-style: italic;
+            margin: 0;
+        }
+    </style>
 </head>
 <body>
-    <div>
-        <a href="{{ url('/') }}">← Kembali ke Beranda</a>
-    </div>
+    <header class="topbar">
+        <a href="{{ url('/') }}" class="brand">Forma<span>FIK</span></a>
+        <a href="{{ url('/') }}" class="topbar-link">Beranda</a>
+    </header>
 
-    <hr>
+    <main class="container">
+        <a href="{{ url('/') }}" class="back-link">← Kembali ke Beranda</a>
 
-    <h1>{{ $ormawa->nama_ormawa }}</h1>
-    <p><strong>Kategori:</strong> {{ $ormawa->kategori }}</p>
-    <p>
-        <strong>Status Rekrutmen:</strong> {{ $ormawa->status_rekrutmen }} |
-        <strong>Kuota:</strong> {{ $ormawa->kuota }} |
-        <strong>Tanggal Tutup:</strong> {{ $ormawa->tanggal_tutup }}
-    </p>
+        @if (session('success'))
+            <div class="alert-success">{{ session('success') }}</div>
+        @endif
 
-    <p><strong>Deskripsi:</strong><br>{{ $ormawa->deskripsi }}</p>
-    <p><strong>Visi & Misi:</strong><br>{!! nl2br(e($ormawa->visi_misi)) !!}</p>
-    <p><strong>Program Kerja:</strong><br>{{ $ormawa->proker }}</p>
-    <p><strong>Persyaratan:</strong><br>{{ $ormawa->persyaratan }}</p>
-    <p><strong>Divisi Tersedia:</strong><br>{{ $ormawa->divisi_tersedia }}</p>
-    <p><strong>Narahubung:</strong> {{ $ormawa->narahubung }}</p>
+        @if (session('error'))
+            <div class="alert-error">{{ session('error') }}</div>
+        @endif
 
-    @if (session('success'))
-        <div style="color: green; margin: 12px 0;">{{ session('success') }}</div>
-    @endif
+        @if ($errors->any())
+            <div class="alert-error">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-    @if (session('error'))
-        <div style="color: red; margin: 12px 0;">{{ session('error') }}</div>
-    @endif
+        <section class="card">
+            <span class="kategori-badge">Kategori: {{ $ormawa->kategori }}</span>
+            <h1 class="title">{{ $ormawa->nama_ormawa }}</h1>
 
-    @if ($errors->any())
-        <ul style="color: red; margin: 12px 0;">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+            <div class="meta-grid">
+                <div>
+                    <span class="meta-label">Status Rekrutmen</span>
+                    <span class="meta-value">{{ $ormawa->status_rekrutmen }}</span>
+                </div>
+                <div>
+                    <span class="meta-label">Kuota</span>
+                    <span class="meta-value">{{ $ormawa->kuota }}</span>
+                </div>
+                <div>
+                    <span class="meta-label">Tanggal Tutup</span>
+                    <span class="meta-value">{{ $ormawa->tanggal_tutup }}</span>
+                </div>
+            </div>
 
-    <hr>
+            <div class="info-item">
+                <span class="info-label">Deskripsi</span>
+                <div>{{ $ormawa->deskripsi }}</div>
+            </div>
 
-    <h2>Unduh Template PDF</h2>
-    <p>
-        <a href="{{ route('ormawa.template.download', $ormawa->id) }}">
-            Unduh {{ basename($ormawa->file_template ?? 'template.pdf') }}
-        </a>
-    </p>
+            <div class="info-item">
+                <span class="info-label">Visi &amp; Misi</span>
+                <div>{!! nl2br(e($ormawa->visi_misi)) !!}</div>
+            </div>
 
-    <hr>
+            <div class="info-item">
+                <span class="info-label">Program Kerja</span>
+                <div>{{ $ormawa->proker }}</div>
+            </div>
 
-    <h2>Keahlian yang Dibutuhkan (Relasi M:N)</h2>
+            <div class="info-item">
+                <span class="info-label">Persyaratan</span>
+                <div>{{ $ormawa->persyaratan }}</div>
+            </div>
 
-    <form action="{{ route('ormawa.keahlian.attach', $ormawa->id) }}" method="POST" style="margin-bottom: 16px;">
-        @csrf
-        <label for="keahlian_id">Pilih Keahlian:</label>
-        <select name="keahlian_id" id="keahlian_id" required>
-            <option value="">-- Pilih Keahlian --</option>
-            @foreach ($semuaKeahlian as $keahlian)
-                <option value="{{ $keahlian->id }}" {{ old('keahlian_id') == $keahlian->id ? 'selected' : '' }}>
-                    {{ $keahlian->nama_keahlian }}
-                </option>
-            @endforeach
-        </select>
-        <button type="submit">Attach</button>
-    </form>
+            <div class="info-item">
+                <span class="info-label">Divisi Tersedia</span>
+                <div>{{ $ormawa->divisi_tersedia }}</div>
+            </div>
 
-    @if ($ormawa->keahlian->count() > 0)
-        <ul>
-            @foreach ($ormawa->keahlian as $keahlian)
-                <li style="margin-bottom: 8px;">
-                    <span>{{ $keahlian->nama_keahlian }}</span>
-                    <form action="{{ route('ormawa.keahlian.detach', [$ormawa->id, $keahlian->id]) }}"
-                          method="POST"
-                          style="display: inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit">Detach</button>
-                    </form>
-                </li>
-            @endforeach
-        </ul>
-    @else
-        <p>Belum ada keahlian yang terhubung dengan ORMAWA ini.</p>
-    @endif
+            <div class="info-item">
+                <span class="info-label">Narahubung</span>
+                <div>{{ $ormawa->narahubung }}</div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">Unduh Template PDF</h2>
+            <p class="section-desc">Unduh berkas template resmi lembaga sebelum mengajukan pendaftaran.</p>
+            <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn-orange">
+                Unduh {{ basename($ormawa->file_template ?? 'template.pdf') }}
+            </a>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">Keahlian yang Dibutuhkan (Relasi M:N)</h2>
+            <p class="section-desc">Hubungkan atau lepaskan keahlian yang relevan untuk lembaga ini.</p>
+
+            <form action="{{ route('ormawa.keahlian.attach', $ormawa->id) }}" method="POST" class="attach-form">
+                @csrf
+                <label for="keahlian_id">Pilih Keahlian:</label>
+                <select name="keahlian_id" id="keahlian_id" class="form-select" required>
+                    <option value="">-- Pilih Keahlian --</option>
+                    @foreach ($semuaKeahlian as $keahlian)
+                        <option value="{{ $keahlian->id }}" {{ old('keahlian_id') == $keahlian->id ? 'selected' : '' }}>
+                            {{ $keahlian->nama_keahlian }}
+                        </option>
+                    @endforeach
+                </select>
+                <button type="submit" class="btn-orange">Attach</button>
+            </form>
+
+            @if ($ormawa->keahlian->count() > 0)
+                <ul class="keahlian-list">
+                    @foreach ($ormawa->keahlian as $keahlian)
+                        <li class="keahlian-item">
+                            <span class="keahlian-name">{{ $keahlian->nama_keahlian }}</span>
+                            <form action="{{ route('ormawa.keahlian.detach', [$ormawa->id, $keahlian->id]) }}"
+                                  method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-detach">Detach</button>
+                            </form>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p class="empty-text">Belum ada keahlian yang terhubung dengan ORMAWA ini.</p>
+            @endif
+        </section>
+    </main>
 </body>
 </html>
