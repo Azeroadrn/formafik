@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\OrmawaController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\RiwayatController;
@@ -21,7 +23,17 @@ Route::delete('/ormawa/{id}/keahlian/{keahlianId}', [OrmawaController::class, 'd
 Route::get('/ormawa/{id}/template/download', [OrmawaController::class, 'downloadTemplate'])
     ->name('ormawa.template.download');
 
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+
+    Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
+    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
+});
+
 Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
     Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
     Route::post('/riwayat/{id}/revisi', [RiwayatController::class, 'updateRevisi'])->name('riwayat.revisi');
 });

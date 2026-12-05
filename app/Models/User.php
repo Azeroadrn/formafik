@@ -19,6 +19,7 @@ class User extends Authenticatable
         'nim',
         'name',
         'email',
+        'google_id',
         'password',
         'prodi',
         'angkatan',
