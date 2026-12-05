@@ -57,7 +57,7 @@
                 @endauth
                 @guest
                     <a href="{{ $loginUrl }}" class="btn btn-ghost-dark btn-sm">Masuk</a>
-                    <a href="{{ $registerUrl }}" class="btn btn-primary btn-sm">Daftar ORMAWA</a>
+                    <a href="{{ url('/#katalog') }}" class="btn btn-primary btn-sm">Daftar ORMAWA</a>
                 @endguest
             </div>
         </div>
