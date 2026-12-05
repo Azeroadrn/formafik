@@ -22,6 +22,13 @@ Route::get('/ormawa/{id}/template/download', [OrmawaController::class, 'download
     ->name('ormawa.template.download');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
-    Route::post('/riwayat/{id}/revisi', [RiwayatController::class, 'updateRevisi'])->name('riwayat.revisi');
+
+    Route::get('/riwayat', [RiwayatController::class, 'index'])
+        ->name('riwayat.index');
+
+    Route::post('/riwayat/{id}/revisi', [RiwayatController::class, 'updateRevisi'])
+        ->name('riwayat.revisi');
+
+    Route::delete('/pendaftaran/{id}', [PendaftaranController::class, 'destroy'])
+        ->name('pendaftaran.destroy');
 });
