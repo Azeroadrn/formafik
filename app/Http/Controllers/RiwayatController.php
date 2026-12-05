@@ -26,6 +26,7 @@ class RiwayatController extends Controller
 
         $request->validate([
             'file_berkas' => 'required|file|mimes:pdf,doc,docx,zip|max:5120',
+            'divisi_pilihan' => 'nullable|string|max:100',
             'alasan_bergabung' => 'nullable|string',
         ]);
 

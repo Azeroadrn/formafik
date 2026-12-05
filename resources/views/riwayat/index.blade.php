@@ -104,6 +104,20 @@
                             Kirim Revisi
                         </button>
                     </div>
+
+
+                    <div class="form-group">
+                        <label for="divisi_pilihan_{{ $item->id }}">
+                        Perbarui Divisi Pilihan (Opsional)
+                        </label>
+                        <input
+                            type="text"
+                            name="divisi_pilihan"
+                            id="divisi_pilihan_{{ $item->id }}"
+                            value="{{ old('divisi_pilihan', $item->divisi_pilihan) }}"
+                            placeholder="Masukkan divisi pilihan..."
+                        >
+                    </div>
                 </form>
             </section>
         @empty
