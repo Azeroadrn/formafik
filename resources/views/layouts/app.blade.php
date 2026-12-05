@@ -136,7 +136,6 @@
                         <li><a href="{{ $homeUrl }}#katalog">Senat Mahasiswa FIK</a></li>
                         <li><a href="{{ $homeUrl }}#katalog">HIMA Informatika</a></li>
                         <li><a href="{{ $homeUrl }}#katalog">HIMA Sistem Informasi</a></li>
-                        <li><a href="{{ $homeUrl }}#katalog">HIMA Sains Data</a></li>
                     </ul>
                 </nav>
 
@@ -154,7 +153,7 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
                             </svg>
-                            <a href="https://wa.me/6281290002026" target="_blank" rel="noopener noreferrer">WhatsApp: +62 812-9000-2026</a>
+                            <span>WhatsApp: +62 812-9000-2026</span>
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
