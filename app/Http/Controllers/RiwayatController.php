@@ -38,6 +38,10 @@ class RiwayatController extends Controller
             $pendaftaran->file_berkas = $request->file('file_berkas')->store('berkas_pendaftaran', 'public');
         }
 
+        if ($request->filled('divisi_pilihan')) {
+            $pendaftaran->divisi_pilihan = $request->divisi_pilihan;
+        }
+
         if ($request->filled('alasan_bergabung')) {
             $pendaftaran->alasan_bergabung = $request->alasan_bergabung;
         }

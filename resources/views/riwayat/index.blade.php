@@ -62,7 +62,7 @@
 
                 <hr style="border: 0; border-top: 1px solid #E5E7EB; margin: 16px 0;">
 
-                <!-- FORM KIRIM REVISI -->
+<!-- FORM KIRIM REVISI -->
                 <form
                     action="{{ route('riwayat.revisi', $item->id) }}"
                     method="POST"
@@ -70,6 +70,19 @@
                     style="display: flex; flex-direction: column; gap: 12px;"
                 >
                     @csrf
+
+                    <div class="form-group">
+                        <label for="divisi_pilihan_{{ $item->id }}">
+                            Perbarui Divisi Pilihan (Opsional)
+                        </label>
+                        <input
+                            type="text"
+                            name="divisi_pilihan"
+                            id="divisi_pilihan_{{ $item->id }}"
+                            value="{{ old('divisi_pilihan', $item->divisi_pilihan) }}"
+                            placeholder="Masukkan divisi pilihan..."
+                        >
+                    </div>
 
                     <div class="form-group">
                         <label for="alasan_bergabung_{{ $item->id }}">
@@ -103,20 +116,6 @@
                         <button type="submit" class="btn-primary">
                             Kirim Revisi
                         </button>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="divisi_pilihan_{{ $item->id }}">
-                        Perbarui Divisi Pilihan (Opsional)
-                        </label>
-                        <input
-                            type="text"
-                            name="divisi_pilihan"
-                            id="divisi_pilihan_{{ $item->id }}"
-                            value="{{ old('divisi_pilihan', $item->divisi_pilihan) }}"
-                            placeholder="Masukkan divisi pilihan..."
-                        >
                     </div>
                 </form>
             </section>
