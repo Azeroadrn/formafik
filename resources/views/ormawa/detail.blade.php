@@ -129,7 +129,7 @@
             margin-bottom: 6px;
         }
         .section-title {
-            margin: 0 0 12px;
+            margin: 0 0 10px;
             font-size: 20px;
             font-weight: 800;
             color: #0f172a;
@@ -315,16 +315,8 @@
         </section>
 
         <section class="card">
-            <h2 class="section-title">Unduh Template PDF</h2>
-            <p class="section-desc">Unduh berkas template resmi lembaga sebelum mengajukan pendaftaran.</p>
-            <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn-orange">
-                Unduh {{ basename($ormawa->file_template ?? 'template.pdf') }}
-            </a>
-        </section>
-
-        <section class="card">
-            <h2 class="section-title">Keahlian yang Dibutuhkan (Relasi M:N)</h2>
-            <p class="section-desc">Hubungkan atau lepaskan keahlian yang relevan untuk lembaga ini.</p>
+            <h2 class="section-title">Keahlian yang Dibutuhkan</h2>
+            <p class="section-desc">Tambah atau lepas keahlian yang cocok buat organisasi ini.</p>
 
             <form action="{{ route('ormawa.keahlian.attach', $ormawa->id) }}" method="POST" class="attach-form">
                 @csrf
@@ -337,7 +329,7 @@
                         </option>
                     @endforeach
                 </select>
-                <button type="submit" class="btn-orange">Attach</button>
+                <button type="submit" class="btn-orange">Tambah Keahlian</button>
             </form>
 
             @if ($ormawa->keahlian->count() > 0)
@@ -349,13 +341,13 @@
                                   method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn-detach">Detach</button>
+                                <button type="submit" class="btn-detach">Hapus</button>
                             </form>
                         </li>
                     @endforeach
                 </ul>
             @else
-                <p class="empty-text">Belum ada keahlian yang terhubung dengan ORMAWA ini.</p>
+                <p class="empty-text">Belum ada keahlian yang dipilih untuk organisasi ini.</p>
             @endif
         </section>
     </main>
