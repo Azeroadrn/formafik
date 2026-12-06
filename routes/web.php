@@ -12,6 +12,9 @@ Route::get('/', [OrmawaController::class, 'index'])->name('ormawa.index');
 Route::middleware('auth')->group(function () {
     Route::get('/daftar', [PendaftaranController::class, 'create'])
         ->name('pendaftaran.create');
+
+    Route::post('/daftar', [PendaftaranController::class, 'store'])
+        ->name('pendaftaran.store');
 });
 
 Route::get('/ormawa/{id}', [OrmawaController::class, 'show'])->name('ormawa.show');
