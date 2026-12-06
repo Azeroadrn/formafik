@@ -749,14 +749,6 @@
                     </button>
                 </form>
 
-                <div class="card-footer-note">
-                    Belum punya akun mahasiswa?
-                    @if (Route::has('register'))
-                        <a href="{{ route('register') }}">Daftar akun sekarang</a>
-                    @else
-                        <a href="{{ url('/register') }}">Daftar akun sekarang</a>
-                    @endif
-                </div>
             </section>
         </div>
     </main>
