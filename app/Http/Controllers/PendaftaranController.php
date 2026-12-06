@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 
 class PendaftaranController extends Controller
 {
-    // Menampilkan form pendaftaran (milik Aina)
+    // Menampilkan form pendaftaran
     public function create(Request $request)
     {
         $ormawa = Ormawa::findOrFail($request->ormawa_id);
@@ -18,7 +18,40 @@ class PendaftaranController extends Controller
         return view('pendaftaran', compact('ormawa', 'divisi'));
     }
 
-    // Menampilkan halaman Ringkasan Agregat (count, avg, min, max) & Pembatalan
+    // Menyimpan pendaftaran baru
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'ormawa_id' => 'required|exists:ormawa,id',
+            'divisi_pilihan' => 'required|string|max:100',
+            'alasan_bergabung' => 'required|string',
+            'ipk' => 'required|numeric|min:0|max:4',
+            'file_berkas' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+        ], [
+            'file_berkas.required' => 'Berkas pendaftaran wajib diunggah.',
+            'file_berkas.mimes' => 'Format file harus PDF, JPG, JPEG, atau PNG.',
+            'file_berkas.max' => 'Ukuran file tidak boleh lebih dari 2 MB.',
+        ]);
+
+        $path = $request->file('file_berkas')
+            ->store('berkas-pendaftaran', 'public');
+
+        Pendaftaran::create([
+            'user_id' => auth()->id(),
+            'ormawa_id' => $validated['ormawa_id'],
+            'divisi_pilihan' => $validated['divisi_pilihan'],
+            'alasan_bergabung' => $validated['alasan_bergabung'],
+            'ipk' => $validated['ipk'],
+            'file_berkas' => $path,
+            'status_pendaftaran' => 'Berkas Terkirim',
+        ]);
+
+        return redirect()
+            ->route('riwayat.index')
+            ->with('success', 'Pendaftaran berhasil dikirim.');
+    }
+
+    // Menampilkan ringkasan agregat pendaftaran
     public function ringkasan()
     {
         $user = auth()->user();
@@ -47,7 +80,11 @@ class PendaftaranController extends Controller
             ->latest()
             ->paginate(10);
 
-        return view('ringkasan', compact('ringkasanGlobal', 'rekapOrmawa', 'pendaftaranSaya'));
+        return view('ringkasan', compact(
+            'ringkasanGlobal',
+            'rekapOrmawa',
+            'pendaftaranSaya'
+        ));
     }
 
     // Membatalkan pendaftaran milik mahasiswa yang login
@@ -62,7 +99,10 @@ class PendaftaranController extends Controller
                 ->with('error', 'Pendaftaran dengan status tersebut tidak dapat dibatalkan.');
         }
 
-        if ($pendaftaran->file_berkas && Storage::disk('public')->exists($pendaftaran->file_berkas)) {
+        if (
+            $pendaftaran->file_berkas &&
+            Storage::disk('public')->exists($pendaftaran->file_berkas)
+        ) {
             Storage::disk('public')->delete($pendaftaran->file_berkas);
         }
 

@@ -99,13 +99,14 @@
         <!-- FORM PENDAFTARAN -->
         <form
             id="form-pendaftaran"
-            action="#"
+            action="{{ route('pendaftaran.store') }}"
             method="POST"
             enctype="multipart/form-data"
             style="display: flex; flex-direction: column; gap: 16px;"
         >
 
             @csrf
+            <input type="hidden" name="ormawa_id" value="{{ $ormawa->id }}">
 
             <section class="pendaftaran-card card">
                 <span class="form-number section-eyebrow">03 — DATA PENDAFTARAN</span>
@@ -177,6 +178,18 @@
                     <small>
                         Format PDF, JPG, atau PNG. Maksimal 2 MB.
                     </small>
+
+                    <small
+                        id="peringatan-file"
+                        style="display: none; color: #DC2626; margin-top: 8px;"
+                    >
+                        Ukuran file melebihi 2 MB. Silakan pilih file lain.
+                    </small>
+
+                    <small
+                    id="info-file"
+                    style="display: none; color: #16A34A; margin-top: 8px;"
+                    ></small>
                 </div>
 
             </section>
@@ -194,5 +207,43 @@
     </div>
 
 </main>
+
+<script>
+    const inputFile = document.getElementById('file_berkas');
+    const peringatanFile = document.getElementById('peringatan-file');
+    const infoFile = document.getElementById('info-file');
+    const formPendaftaran = document.getElementById('form-pendaftaran');
+
+    const maksimalUkuran = 2 * 1024 * 1024; // 2 MB
+
+    inputFile.addEventListener('change', function () {
+        const file = this.files[0];
+
+        peringatanFile.style.display = 'none';
+        infoFile.style.display = 'none';
+
+        if (!file) return;
+
+        if (file.size > maksimalUkuran) {
+            peringatanFile.style.display = 'block';
+            this.value = '';
+        } else {
+            infoFile.textContent = 'File berhasil dipilih. Ukuran: ' +
+                (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+
+            infoFile.style.display = 'block';
+        }
+    });
+
+    formPendaftaran.addEventListener('submit', function (event) {
+        const file = inputFile.files[0];
+
+        if (file && file.size > maksimalUkuran) {
+            event.preventDefault();
+            peringatanFile.style.display = 'block';
+            inputFile.value = '';
+        }
+    });
+</script>
 
 @endsection
