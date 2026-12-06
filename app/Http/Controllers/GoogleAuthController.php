@@ -40,7 +40,7 @@ class GoogleAuthController extends Controller
         $user->google_id = $google->getId();
 
         // Isi nilai awal kolom NOT NULL pada tabel users untuk user baru
-        $user->nim ??= $parsedNim ?? ('GOOGLE-' . Str::upper(Str::random(8)));
+        $user->nim ??= $parsedNim ?? ('G-' . Str::upper(Str::random(8)));
         $user->prodi ??= 'Belum Diisi';
         $user->angkatan ??= $this->guessAngkatan($parsedNim) ?? (int) date('Y');
 
