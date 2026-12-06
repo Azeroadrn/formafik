@@ -14,9 +14,10 @@
 <body>
     @php
         $homeUrl = \Illuminate\Support\Facades\Route::has('ormawa.index') ? route('ormawa.index') : url('/');
-        $riwayatUrl = \Illuminate\Support\Facades\Route::has('pendaftaran.riwayat')
-        ? route('pendaftaran.riwayat')
-        : url('/riwayat');
+
+        $riwayatUrl = \Illuminate\Support\Facades\Route::has('riwayat.index')
+    ? route('riwayat.index')
+    : url('/riwayat');
         $ringkasanUrl = \Illuminate\Support\Facades\Route::has('ringkasan') ? route('ringkasan') : url('/ringkasan');
         $loginUrl = \Illuminate\Support\Facades\Route::has('login') ? route('login') : url('/login');
         $registerUrl = \Illuminate\Support\Facades\Route::has('register') ? route('register') : url('/register');
@@ -37,7 +38,7 @@
                         <a href="{{ $homeUrl }}" class="nav-link" @if(request()->routeIs('ormawa.index') || request()->is('/')) aria-current="page" @endif>Beranda</a>
                     </li>
                     <li>
-                        <a href="{{ $riwayatUrl }}" class="nav-link" @if(request()->routeIs('pendaftaran.riwayat')) aria-current="page" @endif>Riwayat Saya</a>
+                        <a href="{{ $riwayatUrl }}" class="nav-link" @if(request()->routeIs('riwayat.index')) aria-current="page" @endif>Riwayat Saya</a>
                     </li>
                     <li>
                         <a href="{{ $ringkasanUrl }}" class="nav-link" @if(request()->routeIs('ringkasan')) aria-current="page" @endif>Ringkasan</a>

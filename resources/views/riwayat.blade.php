@@ -118,13 +118,17 @@
                         </td>
 
                         <td>
-                            @if($item->status_pendaftaran == 'Berkas Terkirim')
+                            @if($item->status_pendaftaran === 'Berkas Terkirim')
                                 <span class="badge-success">
                                     Berkas Terkirim
                                 </span>
-                            @else
+                            @elseif($item->status_pendaftaran === 'Perlu Revisi')
                                 <span class="badge-warning">
                                     Perlu Revisi
+                                </span>
+                            @else
+                                <span>
+                                    {{ $item->status_pendaftaran }}
                                 </span>
                             @endif
                         </td>
@@ -132,7 +136,7 @@
                         <td>
                             @if($item->file_berkas)
                                 <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($item->file_berkas) }}"
-                                   target="_blank">
+                                   target="_blank" rel="noopener noreferrer">
                                     Lihat Berkas
                                 </a>
                             @else
@@ -141,19 +145,22 @@
                         </td>
 
                         <td>
-                            <form
-                                action="{{ route('pendaftaran.destroy', $item->id) }}"
-                                method="POST"
-                                onsubmit="return confirm('Apakah kamu yakin ingin membatalkan pendaftaran ini?')"
-                            >
-                                @csrf
-                                @method('DELETE')
+                            @if($item->status_pendaftaran === 'Berkas Terkirim')
+                                <form
+                                    action="{{ route('pendaftaran.destroy', $item->id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Apakah kamu yakin ingin membatalkan pendaftaran ini?')"
+                                >
+                                    @csrf
+                                    @method('DELETE')
 
-                                <button type="submit" class="btn-danger">
-                                    Batalkan
-                                </button>
-
-                            </form>
+                                    <button type="submit" class="btn-danger">
+                                        Batalkan
+                                    </button>
+                                </form>
+                            @else
+                                <span>-</span>
+                            @endif
                         </td>
                     </tr>
 

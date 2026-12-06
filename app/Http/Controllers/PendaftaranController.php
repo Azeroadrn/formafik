@@ -62,6 +62,13 @@ class PendaftaranController extends Controller
             ->pendaftaran()
             ->findOrFail($id);
 
+        // Memastikan hanya pendaftaran berstatus Berkas Terkirim yang bisa dibatalkan
+        if ($pendaftaran->status_pendaftaran !== 'Berkas Terkirim') {
+            return redirect()
+                ->route('riwayat.index')
+                ->with('error', 'Pendaftaran dengan status tersebut tidak dapat dibatalkan.');
+        }
+
         // Menghapus berkas dari storage
         if ($pendaftaran->file_berkas) {
             Storage::disk('public')->delete(

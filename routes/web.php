@@ -23,7 +23,7 @@ Route::get('/ormawa/{id}/template/download', [OrmawaController::class, 'download
 
 Route::middleware('auth')->group(function () {
 
-    Route::get('/riwayat', [RiwayatController::class, 'index'])
+    Route::get('/riwayat', [PendaftaranController::class, 'index'])
         ->name('riwayat.index');
 
     Route::post('/riwayat/{id}/revisi', [RiwayatController::class, 'updateRevisi'])
