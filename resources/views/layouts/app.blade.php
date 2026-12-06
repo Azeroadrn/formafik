@@ -99,7 +99,7 @@
                             <path d="M15 13H33V18.5H21V22.5H30.5V28H21V36H15V13Z" fill="#FFFFFF"/>
                             <circle cx="33.5" cy="32.5" r="3.5" fill="#1E1B4B"/>
                         </svg>
-                        <span>Forma<span class="brand-accent">FIK</span> — FIK UPNVJ</span>
+                        <span>Forma<span class="brand-accent">FIK</span> - FIK UPNVJ</span>
                     </h2>
                     <p class="footer-desc">Pusat informasi, verifikasi berkas, dan arsip keanggotaan unit organisasi mahasiswa Fakultas Ilmu Komputer UPN 'Veteran' Jakarta.</p>
                     <div class="footer-badges">
