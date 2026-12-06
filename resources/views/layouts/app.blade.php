@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#141417">
-    <title>@yield('title', 'FormaFIK — Portal ORMAWA FIK UPNVJ')</title>
+    <title>@yield('title', 'FormaFIK - Portal ORMAWA FIK UPNVJ')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -93,12 +93,6 @@
             <div class="footer-grid">
                 <section aria-labelledby="footer-identitas">
                     <h2 id="footer-identitas" class="footer-brand">
-                        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                            <rect width="48" height="48" rx="14" fill="#F97316"/>
-                            <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13.25" stroke="#FDBA74" stroke-width="1.5" stroke-opacity="0.4"/>
-                            <path d="M15 13H33V18.5H21V22.5H30.5V28H21V36H15V13Z" fill="#FFFFFF"/>
-                            <circle cx="33.5" cy="32.5" r="3.5" fill="#1E1B4B"/>
-                        </svg>
                         <span>Forma<span class="brand-accent">FIK</span> - FIK UPNVJ</span>
                     </h2>
                     <p class="footer-desc">Pusat informasi, verifikasi berkas, dan arsip keanggotaan unit organisasi mahasiswa Fakultas Ilmu Komputer UPN 'Veteran' Jakarta.</p>
@@ -131,11 +125,24 @@
 
                 <nav aria-labelledby="footer-lembaga">
                     <h2 id="footer-lembaga" class="footer-title">Lembaga Mahasiswa</h2>
+                    @php
+                        $footerOrmawas = \Illuminate\Support\Facades\Schema::hasTable('ormawa')
+                            ? \App\Models\Ormawa::orderBy('id')->get(['id', 'nama_ormawa'])
+                            : collect();
+                    @endphp
                     <ul class="footer-links">
-                        <li><a href="{{ $homeUrl }}#katalog">BEM FIK UPNVJ</a></li>
-                        <li><a href="{{ $homeUrl }}#katalog">Senat Mahasiswa FIK</a></li>
-                        <li><a href="{{ $homeUrl }}#katalog">HIMA Informatika</a></li>
-                        <li><a href="{{ $homeUrl }}#katalog">HIMA Sistem Informasi</a></li>
+                        @forelse($footerOrmawas as $lembaga)
+                            <li>
+                                <a href="{{ \Illuminate\Support\Facades\Route::has('ormawa.show') ? route('ormawa.show', $lembaga->id) : url('/ormawa/' . $lembaga->id) }}">
+                                    {{ $lembaga->nama_ormawa }}
+                                </a>
+                            </li>
+                        @empty
+                            <li><a href="{{ $homeUrl }}#katalog">BEM FIK UPNVJ</a></li>
+                            <li><a href="{{ $homeUrl }}#katalog">Senat Mahasiswa FIK</a></li>
+                            <li><a href="{{ $homeUrl }}#katalog">HIMA Informatika</a></li>
+                            <li><a href="{{ $homeUrl }}#katalog">HIMA Sistem Informasi</a></li>
+                        @endforelse
                     </ul>
                 </nav>
 
@@ -153,7 +160,7 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
                             </svg>
-                            <span>WhatsApp: +62 812-9000-2026</span>
+                            <span>WhatsApp: +62 812-3456-7890</span>
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -167,7 +174,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; {{ date('Y') }} FormaFIK — Fakultas Ilmu Komputer UPN "Veteran" Jakarta • Hak Cipta Dilindungi</p>
+                <p>&copy; {{ date('Y') }} FormaFIK - Fakultas Ilmu Komputer UPN "Veteran" Jakarta</p>
             </div>
         </div>
     </footer>

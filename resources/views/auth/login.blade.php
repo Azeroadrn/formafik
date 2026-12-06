@@ -752,7 +752,7 @@
 
     {{-- Footer Copyright --}}
     <footer class="page-footer">
-        &copy; {{ date('Y') }} FormaFIK &mdash; Fakultas Ilmu Komputer UPN &ldquo;Veteran&rdquo; Jakarta &bull; Hak Cipta Dilindungi
+        &copy; {{ date('Y') }} FormaFIK &mdash; Fakultas Ilmu Komputer UPN &ldquo;Veteran&rdquo; Jakarta
     </footer>
 
     <script>
