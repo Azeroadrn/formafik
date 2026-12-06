@@ -32,8 +32,20 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
 
-    Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
-    Route::post('/riwayat/{id}/revisi', [RiwayatController::class, 'updateRevisi'])->name('riwayat.revisi');
+    Route::get('/riwayat', [RiwayatController::class, 'index'])
+        ->name('riwayat.index');
+
+    Route::post('/riwayat/{id}/revisi', [RiwayatController::class, 'updateRevisi'])
+        ->name('riwayat.revisi');
+
+    // Ringkasan statistik agregat, pembatalan, & Query Log (Arkaan)
+    Route::get('/ringkasan', [PendaftaranController::class, 'ringkasan'])
+        ->name('ringkasan');
+
+    // Pembatalan pendaftaran (Arkaan)
+    Route::delete('/pendaftaran/{id}', [PendaftaranController::class, 'destroy'])
+        ->name('pendaftaran.destroy');
 });
