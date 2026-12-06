@@ -32,9 +32,17 @@ class GoogleAuthController extends Controller
                 ->withErrors(['email' => 'Gunakan akun email kampus UPNVJ untuk masuk.']);
         }
 
+        $localPart = Str::before($email, '@');
+        $parsedNim = preg_match('/^\d+$/', $localPart) ? $localPart : null;
+
         $user = User::firstOrNew(['email' => $email]);
-        $user->name = $user->name ?: $google->getName();
+        $user->name = $user->name ?: ($google->getName() ?: $localPart);
         $user->google_id = $google->getId();
+
+        // Isi nilai awal kolom NOT NULL pada tabel users untuk user baru
+        $user->nim ??= $parsedNim ?? ('GOOGLE-' . Str::upper(Str::random(8)));
+        $user->prodi ??= 'Belum Diisi';
+        $user->angkatan ??= $this->guessAngkatan($parsedNim) ?? (int) date('Y');
 
         // Jika tabel users di repo kamu punya kolom 'role', aktifkan baris di bawah ini:
         // $user->role = $role;
@@ -47,6 +55,17 @@ class GoogleAuthController extends Controller
         request()->session()->regenerate();
 
         return redirect()->intended(url('/'));
+    }
+
+    private function guessAngkatan(?string $nim): ?int
+    {
+        if (! $nim || strlen($nim) < 2) {
+            return null;
+        }
+
+        $yy = (int) substr($nim, 0, 2);
+
+        return $yy >= 15 && $yy <= 99 ? 2000 + $yy : null;
     }
 
     private function roleFor(string $email): ?string
