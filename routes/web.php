@@ -32,19 +32,20 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    // Logout dari fitur login Joan
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // Riwayat pendaftaran Arkaan
-    Route::get('/riwayat', [PendaftaranController::class, 'index'])
+    Route::get('/riwayat', [RiwayatController::class, 'index'])
         ->name('riwayat.index');
 
-    // Pengajuan revisi pendaftaran
     Route::post('/riwayat/{id}/revisi', [RiwayatController::class, 'updateRevisi'])
         ->name('riwayat.revisi');
 
-    // Pembatalan pendaftaran Arkaan
+    // Ringkasan statistik agregat, pembatalan, & Query Log (Arkaan)
+    Route::get('/ringkasan', [PendaftaranController::class, 'ringkasan'])
+        ->name('ringkasan');
+
+    // Pembatalan pendaftaran (Arkaan)
     Route::delete('/pendaftaran/{id}', [PendaftaranController::class, 'destroy'])
         ->name('pendaftaran.destroy');
 });
