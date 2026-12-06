@@ -74,11 +74,12 @@
         .navbar-inner {
             max-width: 1180px;
             margin: 0 auto;
-            padding: 14px 24px;
+            padding: 0 24px;
+            min-height: 68px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 16px 24px;
         }
 
         .brand {
@@ -88,8 +89,12 @@
             text-decoration: none;
             color: #FFFFFF;
             font-weight: 800;
-            font-size: 1.125rem;
-            letter-spacing: -0.02em;
+            font-size: 1.1875rem;
+            letter-spacing: -0.035em;
+        }
+
+        .brand-accent {
+            color: var(--color-primary);
         }
 
         .brand-icon {
@@ -549,16 +554,8 @@
     {{-- Top Dark Navbar --}}
     <header class="navbar">
         <div class="navbar-inner">
-            <a href="{{ url('/') }}" class="brand">
-                <span class="brand-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                        <polyline points="2 17 12 22 22 17"></polyline>
-                        <polyline points="2 12 12 17 22 12"></polyline>
-                    </svg>
-                </span>
-                <span>FormaFIK</span>
-                <span class="brand-badge">FIK UPNVJ</span>
+            <a href="{{ url('/') }}" class="brand" aria-label="FormaFIK — Beranda">
+                <span>Forma<span class="brand-accent">FIK</span></span>
             </a>
 
             <a href="{{ url('/') }}" class="nav-back">
@@ -755,7 +752,7 @@
 
     {{-- Footer Copyright --}}
     <footer class="page-footer">
-        &copy; {{ date('Y') }} FormaFIK &mdash; Fakultas Ilmu Komputer UPN &ldquo;Veteran&rdquo; Jakarta &bull; Hak Cipta Dilindungi
+        &copy; {{ date('Y') }} FormaFIK &mdash; Fakultas Ilmu Komputer UPN &ldquo;Veteran&rdquo; Jakarta
     </footer>
 
     <script>
