@@ -515,17 +515,17 @@
     </article>
 
     {{-- KEAHLIAN YANG DIBUTUHKAN (M:N) --}}
-    <section class="detail-card">
-        <h2 class="section-title">Keahlian yang Dibutuhkan</h2>
-        <p class="section-desc">
-            Daftar kemampuan yang dicari oleh {{ $ormawa->nama_ormawa }}.
-        </p>
+    <section class="skill-panel" aria-labelledby="keahlian-heading">
+        <div class="skill-aside">
+            <h2 id="keahlian-heading">Keahlian yang Dibutuhkan</h2>
+            <p>Daftar kemampuan yang dicari oleh {{ $ormawa->nama_ormawa }}.</p>
+            <span class="badge badge-neutral">{{ $ormawa->keahlian->count() }} keahlian</span>
+        </div>
 
-        <div class="attach-box">
-            <label for="keahlian_id" class="info-label" style="margin-bottom: 4px;">Tambah Keahlian ke Organisasi</label>
-            <form action="{{ route('ormawa.keahlian.attach', $ormawa->id) }}" method="POST" class="attach-form">
+        <div>
+            <form action="{{ route('ormawa.keahlian.attach', $ormawa->id) }}" method="POST" class="skill-form">
                 @csrf
-                <select name="keahlian_id" id="keahlian_id" class="form-select" required>
+                <select name="keahlian_id" id="keahlian_id" class="skill-select" aria-label="Pilih keahlian untuk ditambahkan" required>
                     <option value="">-- Pilih keahlian yang mau ditambahkan --</option>
                     @foreach ($semuaKeahlian as $keahlian)
                         <option value="{{ $keahlian->id }}" {{ old('keahlian_id') == $keahlian->id ? 'selected' : '' }}>
@@ -533,32 +533,26 @@
                         </option>
                     @endforeach
                 </select>
-                <button type="submit" class="btn-orange">Tambah Keahlian</button>
+                <button type="submit" class="btn btn-primary">Tambah Keahlian</button>
             </form>
-        </div>
 
-        <div class="sub-heading">
-            <span>Keahlian yang dicari</span>
-            <span class="count-badge">{{ $ormawa->keahlian->count() }} keahlian</span>
+            @if ($ormawa->keahlian->count() > 0)
+                <ul class="skill-rows">
+                    @foreach ($ormawa->keahlian as $keahlian)
+                        <li class="skill-row">
+                            <span class="skill-name">{{ $keahlian->nama_keahlian }}</span>
+                            <form action="{{ route('ormawa.keahlian.detach', [$ormawa->id, $keahlian->id]) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-detach-clean">Hapus</button>
+                            </form>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p class="skill-empty">Belum ada keahlian yang ditambahkan untuk organisasi ini.</p>
+            @endif
         </div>
-
-        @if ($ormawa->keahlian->count() > 0)
-            <ul class="keahlian-list">
-                @foreach ($ormawa->keahlian as $keahlian)
-                    <li class="keahlian-item">
-                        <span class="keahlian-name">{{ $keahlian->nama_keahlian }}</span>
-                        <form action="{{ route('ormawa.keahlian.detach', [$ormawa->id, $keahlian->id]) }}"
-                              method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn-detach">Hapus</button>
-                        </form>
-                    </li>
-                @endforeach
-            </ul>
-        @else
-            <p class="empty-text">Belum ada keahlian yang ditambahkan untuk organisasi ini.</p>
-        @endif
     </section>
 </div>
 @endsection
