@@ -460,144 +460,158 @@
         </div>
     </section>
 
-        <section class="pendaftaran-card card">
-            <span class="form-number section-eyebrow">02 — PILIHAN DIVISI</span>
+    {{-- FORMULIR PENDAFTARAN --}}
+    <form
+        id="form-pendaftaran"
+        action="{{ route('pendaftaran.store') }}"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+        @csrf
+        <input type="hidden" name="ormawa_id" value="{{ $ormawa->id }}">
 
-            <h3>Pilih Divisi Tujuan</h3>
-
-            <label for="divisi_pilihan">
-                Divisi yang ingin kamu pilih
-            </label>
-
-            <select
-                name="divisi_pilihan"
-                id="divisi_pilihan"
-                form="form-pendaftaran"
-                required
-            >
-                <option value="">Pilih divisi</option>
-
-                @foreach ($daftarDivisi as $pilihan)
-                    <option value="{{ $pilihan }}">
-                        {{ $pilihan }}
-                    </option>
-                @endforeach
-
-            </select>
-        </section>
-
-
-        <!-- FORM PENDAFTARAN -->
-        <form
-            id="form-pendaftaran"
-            action="{{ route('pendaftaran.store') }}"
-            method="POST"
-            enctype="multipart/form-data"
-            style="display: flex; flex-direction: column; gap: 16px;"
-        >
-
-            @csrf
-            <input type="hidden" name="ormawa_id" value="{{ $ormawa->id }}">
-
-            <section class="pendaftaran-card card">
-                <span class="form-number section-eyebrow">03 — DATA PENDAFTARAN</span>
-
-                <h3>Lengkapi Formulir</h3>
-
-                <!-- ALASAN BERGABUNG -->
-                <div class="form-group">
-                    <label for="alasan_bergabung">
-                        Alasan Bergabung
-                    </label>
-
-                    <textarea
-                        name="alasan_bergabung"
-                        id="alasan_bergabung"
-                        rows="5"
-                        placeholder="Ceritakan alasan kamu ingin bergabung..."
-                        required
-                    >{{ old('alasan_bergabung') }}</textarea>
+        <article class="daftar-panel">
+            <section class="spec-row">
+                <div class="spec-aside">
+                    <h2 class="spec-heading">Template Berkas</h2>
+                    <p class="spec-hint">Unduh, lengkapi dokumen resmi, lalu unggah kembali di bawah.</p>
                 </div>
-
-
-                <!-- IPK -->
-                <div class="form-group">
-                    <label for="ipk">IPK</label>
-
-                    <input
-                        type="number"
-                        name="ipk"
-                        id="ipk"
-                        step="0.01"
-                        min="0"
-                        max="4"
-                        placeholder="Contoh: 3.75"
-                        value="{{ old('ipk') }}"
-                        required
-                    >
+                <div class="spec-body">
+                    @if ($namaFile)
+                        <div class="template-box">
+                            <div class="template-meta">
+                                <span class="template-name">{{ $namaFile }}</span>
+                                <span class="template-note">Dokumen template resmi {{ $namaOrmawa }}</span>
+                            </div>
+                            <a href="{{ asset('templates/' . $namaFile) }}" download="{{ $namaFile }}" class="btn btn-outline btn-sm">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" x2="12" y1="15" y2="3"/>
+                                </svg>
+                                <span>Unduh Berkas</span>
+                            </a>
+                        </div>
+                    @elseif (\Illuminate\Support\Facades\Route::has('ormawa.template.download') && !empty($ormawa->file_template))
+                        <div class="template-box">
+                            <div class="template-meta">
+                                <span class="template-name">Template Pendaftaran {{ $namaOrmawa }}</span>
+                                <span class="template-note">Dokumen resmi persyaratan pendaftaran</span>
+                            </div>
+                            <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn btn-outline btn-sm">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" x2="12" y1="15" y2="3"/>
+                                </svg>
+                                <span>Unduh Berkas</span>
+                            </a>
+                        </div>
+                    @else
+                        <p class="field-help" style="margin: 0;">Template pendaftaran belum tersedia untuk organisasi ini.</p>
+                    @endif
                 </div>
-            <small id="peringatan-ipk" style="display: none; color: #DC2626;">
-                IPK tidak boleh lebih dari 4,00.
-            </small>
             </section>
 
-
-            <!-- UPLOAD BERKAS -->
-            <section class="pendaftaran-card card">
-                <span class="form-number section-eyebrow">04 — UNGGAH DOKUMEN</span>
-
-                <h3>Upload Berkas Pendaftaran</h3>
-
-                <p>
-                    Unggah dokumen yang sudah kamu lengkapi.
-                    Ukuran maksimal file adalah 2 MB.
-                </p>
-
-                <div class="form-group">
-                    <label for="file_berkas">
-                        Pilih Berkas
-                    </label>
-
-                    <input
-                        type="file"
-                        name="file_berkas"
-                        id="file_berkas"
-                        accept=".pdf,.jpg,.jpeg,.png"
-                        required
-                    >
-
-                    <small>
-                        Format PDF, JPG, atau PNG. Maksimal 2 MB.
-                    </small>
-
-                    <small
-                        id="peringatan-file"
-                        style="display: none; color: #DC2626; margin-top: 8px;"
-                    >
-                        Ukuran file melebihi 2 MB. Silakan pilih file lain.
-                    </small>
-
-                    <small
-                    id="info-file"
-                    style="display: none; color: #16A34A; margin-top: 8px;"
-                    ></small>
+            <section class="spec-row">
+                <div class="spec-aside">
+                    <label for="divisi_pilihan" class="spec-heading">Divisi Tujuan</label>
+                    <p class="spec-hint">Pilih satu divisi yang paling sesuai dengan minat dan keahlianmu.</p>
                 </div>
-
+                <div class="spec-body">
+                    <div class="form-field">
+                        <select name="divisi_pilihan" id="divisi_pilihan" class="form-control" required>
+                            <option value="">-- Pilih divisi tujuan --</option>
+                            @foreach ($daftarDivisi as $pilihan)
+                                <option value="{{ $pilihan }}" {{ old('divisi_pilihan') === $pilihan ? 'selected' : '' }}>
+                                    {{ $pilihan }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
             </section>
 
+            <section class="spec-row">
+                <div class="spec-aside">
+                    <h2 class="spec-heading">Motivasi &amp; Akademik</h2>
+                    <p class="spec-hint">Jelaskan komitmen bergabung serta masukkan nilai IPK terakhir.</p>
+                </div>
+                <div class="spec-body">
+                    <div class="form-stack">
+                        <div class="form-field">
+                            <label for="alasan_bergabung" class="form-label">Alasan Bergabung</label>
+                            <textarea
+                                name="alasan_bergabung"
+                                id="alasan_bergabung"
+                                rows="5"
+                                class="form-control"
+                                placeholder="Ceritakan alasan kamu ingin bergabung dengan {{ $namaOrmawa }}..."
+                                required
+                            >{{ old('alasan_bergabung') }}</textarea>
+                        </div>
 
-            <!-- TOMBOL KIRIM -->
-            <div class="pendaftaran-action">
-                <button type="submit" class="btn-primary">
-                    Kirim Pendaftaran
-                </button>
-            </div>
+                        <div class="form-field">
+                            <label for="ipk" class="form-label">IPK Terakhir</label>
+                            <input
+                                type="number"
+                                name="ipk"
+                                id="ipk"
+                                step="0.01"
+                                min="0"
+                                max="4"
+                                class="form-control form-control-ipk"
+                                placeholder="Contoh: 3.75"
+                                value="{{ old('ipk') }}"
+                                required
+                            >
+                            <small class="field-help">Gunakan skala 0.00 sampai 4.00.</small>
+                            <small id="peringatan-ipk" class="field-error" style="display: none;">
+                                IPK harus berada di antara 0.00 hingga 4.00.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        </form>
+            <section class="spec-row">
+                <div class="spec-aside">
+                    <label for="file_berkas" class="spec-heading">Upload Berkas</label>
+                    <p class="spec-hint">Unggah dokumen persyaratan yang sudah dilengkapi. Maksimal 2 MB.</p>
+                </div>
+                <div class="spec-body">
+                    <div class="upload-box">
+                        <input
+                            type="file"
+                            name="file_berkas"
+                            id="file_berkas"
+                            class="upload-input"
+                            accept=".pdf,.jpg,.jpeg,.png"
+                            required
+                        >
+                        <small class="field-help">Format yang didukung: PDF, JPG, JPEG, atau PNG (maks. 2 MB).</small>
+                        <small id="peringatan-file" class="field-error" style="display: none;">
+                            Ukuran file melebihi 2 MB. Silakan pilih file lain.
+                        </small>
+                        <small id="info-file" class="field-success" style="display: none;"></small>
+                    </div>
+                </div>
+            </section>
+        </article>
 
-    </div>
-
+        <div class="daftar-actions">
+            <a href="{{ route('ormawa.show', $ormawa->id) }}" class="btn btn-outline">Batal</a>
+            <button type="submit" class="btn btn-primary">
+                <span>Kirim Pendaftaran</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/>
+                    <path d="m12 5 7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+    </form>
 </div>
+
 
 <script>
     const inputFile = document.getElementById('file_berkas');
