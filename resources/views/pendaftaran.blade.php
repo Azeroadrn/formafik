@@ -346,73 +346,120 @@
 
 @section('content')
 @php
-    //Nama ORMAWA diambil dari database
     $namaOrmawa = $ormawa->nama_ormawa;
+    $daftarDivisi = array_values(array_filter(array_map('trim', $divisi ?? [])));
+    $isBuka = strtolower((string) $ormawa->status_rekrutmen) === 'buka';
 
-    //Daftar divisi dari Controller
-    $daftarDivisi = $divisi ?? array();
+    $teksIdentitas = strtolower(($ormawa->kategori ?? '') . ' ' . ($ormawa->nama_ormawa ?? ''));
 
-    //Link template dari data ORMAWA
-    $template = $ormawa->file_template;
+    if (str_contains($teksIdentitas, 'bem')) {
+        $namaFile = 'formulir_pendafataran_BEM.docx';
+    } elseif (str_contains($teksIdentitas, 'senat')) {
+        $namaFile = 'formulir_pendafataran_SENAT.docx';
+    } elseif (
+        str_contains($teksIdentitas, 'hima') ||
+        str_contains($teksIdentitas, 'himpunan') ||
+        str_contains($teksIdentitas, 'd3s1') ||
+        str_contains($teksIdentitas, 's1si') ||
+        str_contains($teksIdentitas, 'himaif')
+    ) {
+        $namaFile = 'formulir_pendafataran_HIMA.docx';
+    } else {
+        $namaFile = null;
+    }
 @endphp
 
-<main class="pendaftaran-page container">
+<div class="daftar-page">
+    <div class="daftar-crumb">
+        <a href="{{ route('ormawa.show', $ormawa->id) }}" class="btn btn-outline btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 19-7-7 7-7"/>
+                <path d="M19 12H5"/>
+            </svg>
+            <span>Kembali ke Profil ORMAWA</span>
+        </a>
 
-    <!--HEADER HALAMAN-->
-    <section class="pendaftaran-header" style="margin-bottom: 24px;">
-        <span class="section-eyebrow">FORMULIR PENDAFTARAN</span>
+        <span class="status-chip {{ $isBuka ? 'is-open' : 'is-closed' }}">
+            @if ($isBuka)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            @else
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="8" y1="12" x2="16" y2="12"/>
+                </svg>
+            @endif
+            <span>Rekrutmen {{ $ormawa->status_rekrutmen }}</span>
+        </span>
+    </div>
 
-        <h1 style="text-align: left;">
-            Bergabung dan Mulai
-            <span>Berkontribusi</span>
-        </h1>
+    @if ($errors->any())
+        <div class="alert-error" role="alert">
+            <ul style="margin: 0; padding-left: 18px;">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-        <p class="section-sub">
-            Lengkapi formulir pendaftaran organisasi mahasiswa
-            Fakultas Ilmu Komputer UPN Veteran Jakarta.
-        </p>
+    {{-- HEADER EDITORIAL --}}
+    <header class="daftar-header">
+        <div>
+            <h1 class="daftar-title">Daftar {{ $namaOrmawa }}</h1>
+            <p class="daftar-lead">
+                Lengkapi formulir pendaftaran calon anggota {{ $namaOrmawa }} Fakultas Ilmu Komputer UPN 'Veteran' Jakarta.
+            </p>
+        </div>
+
+        <div class="daftar-cta">
+            @if ($namaFile)
+                <a href="{{ asset('templates/' . $namaFile) }}" download="{{ $namaFile }}" class="btn btn-outline" title="Unduh {{ $namaFile }}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" x2="12" y1="15" y2="3"/>
+                    </svg>
+                    <span>Unduh Template</span>
+                </a>
+            @elseif (\Illuminate\Support\Facades\Route::has('ormawa.template.download') && !empty($ormawa->file_template))
+                <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn btn-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" x2="12" y1="15" y2="3"/>
+                    </svg>
+                    <span>Unduh Template</span>
+                </a>
+            @endif
+        </div>
+    </header>
+
+    {{-- 4 KOLOM RINGKASAN KONTEKS --}}
+    <section class="facts-strip" aria-label="Informasi rekrutmen">
+        <div class="fact-cell">
+            <span class="fact-label">Organisasi Tujuan</span>
+            <span class="fact-val">{{ $namaOrmawa }}</span>
+        </div>
+
+        <div class="fact-cell">
+            <span class="fact-label">Kuota Tersedia</span>
+            <span class="fact-val">{{ $ormawa->kuota }} mahasiswa</span>
+        </div>
+
+        <div class="fact-cell">
+            <span class="fact-label">Batas Pendaftaran</span>
+            <span class="fact-val">{{ \Carbon\Carbon::parse($ormawa->tanggal_tutup)->format('d M Y') }}</span>
+        </div>
+
+        <div class="fact-cell">
+            <span class="fact-label">Narahubung</span>
+            <span class="fact-val">{{ $ormawa->narahubung }}</span>
+        </div>
     </section>
 
-
-    <div class="pendaftaran-container"style="display: flex; flex-direction: column; gap: 16px;">
-
-        <!-- INFORMASI ORMAWA -->
-        <section class="pendaftaran-card card">
-            <span class="form-number">INFORMASI ORGANISASI</span>
-
-            <h3>{{ $namaOrmawa }}</h3>
-
-            <p class="card-desc">
-                Kamu sedang mendaftar sebagai calon anggota
-                {{ $namaOrmawa }}.
-            </p>
-        </section>
-
-
-        <!-- DOWNLOAD TEMPLATE -->
-        <section class="pendaftaran-card card">
-            <span class="form-number section-eyebrow">01 — PERSYARATAN</span>
-
-            <h3>Unduh Template Berkas</h3>
-
-            <p class="card-desc">
-                Unduh template resmi pendaftaran, lengkapi dokumen,
-                kemudian unggah kembali melalui formulir ini.
-            </p>
-
-            @if ($template)
-                <a href="{{ $template }}" class="btn-secondary" download>
-                    Unduh Template Pendaftaran
-                </a>
-            @else
-                <p class="form-info">
-                    Template pendaftaran belum tersedia.
-                </p>
-            @endif
-        </section>
-
-
-        <!-- PILIH DIVISI -->
         <section class="pendaftaran-card card">
             <span class="form-number section-eyebrow">02 — PILIHAN DIVISI</span>
 
@@ -550,7 +597,7 @@
 
     </div>
 
-</main>
+</div>
 
 <script>
     const inputFile = document.getElementById('file_berkas');
