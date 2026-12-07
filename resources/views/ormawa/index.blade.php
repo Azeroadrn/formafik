@@ -497,36 +497,4 @@
         </div>
     </section>
 
-    {{-- 7. BOTTOM DARK CTA BANNER (#141417) --}}
-    <section class="section" aria-labelledby="cta-heading">
-        <div class="cta-dark">
-            <div class="cta-copy">
-                <p class="cta-deadline">Batas pengumpulan berkas &middot; 22 Desember 2026</p>
-                <h2 id="cta-heading" class="cta-title">
-                    Mulai Langkah Kepemimpinanmu di FIK UPNVJ Hari Ini.
-                </h2>
-                <p class="cta-sub">
-                    Asah kompetensi teknis, perluas jejaring lintas angkatan, dan berkontribusi langsung di lingkungan Fakultas Ilmu Komputer.
-                </p>
-            </div>
-
-            <div class="cta-actions">
-                <a href="{{ $ctaDaftarUrl }}" class="btn btn-primary btn-lg">
-                    <span>Daftar Sekarang</span>
-                    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14"/>
-                        <path d="m12 5 7 7-7 7"/>
-                    </svg>
-                </a>
-                <a href="{{ $ctaPanduanUrl }}" class="cta-secondary-link">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" x2="12" y1="15" y2="3"/>
-                    </svg>
-                    <span>Unduh Panduan Seleksi (PDF)</span>
-                </a>
-            </div>
-        </div>
-    </section>
 @endsection
