@@ -612,11 +612,12 @@
     </form>
 </div>
 
-
 <script>
     const inputFile = document.getElementById('file_berkas');
     const peringatanFile = document.getElementById('peringatan-file');
     const infoFile = document.getElementById('info-file');
+    const inputIpk = document.getElementById('ipk');
+    const peringatanIpk = document.getElementById('peringatan-ipk');
     const formPendaftaran = document.getElementById('form-pendaftaran');
 
     const maksimalUkuran = 2 * 1024 * 1024; // 2 MB
@@ -633,22 +634,35 @@
             peringatanFile.style.display = 'block';
             this.value = '';
         } else {
-            infoFile.textContent = 'File berhasil dipilih. Ukuran: ' +
-                (file.size / (1024 * 1024)).toFixed(2) + ' MB';
-
+            infoFile.textContent = 'File siap diunggah (' +
+                (file.size / (1024 * 1024)).toFixed(2) + ' MB)';
             infoFile.style.display = 'block';
+        }
+    });
+
+    inputIpk.addEventListener('input', function () {
+        const nilai = parseFloat(this.value);
+        if (this.value !== '' && (isNaN(nilai) || nilai < 0 || nilai > 4)) {
+            peringatanIpk.style.display = 'block';
+        } else {
+            peringatanIpk.style.display = 'none';
         }
     });
 
     formPendaftaran.addEventListener('submit', function (event) {
         const file = inputFile.files[0];
+        const nilaiIpk = parseFloat(inputIpk.value);
 
         if (file && file.size > maksimalUkuran) {
             event.preventDefault();
             peringatanFile.style.display = 'block';
             inputFile.value = '';
         }
+
+        if (isNaN(nilaiIpk) || nilaiIpk < 0 || nilaiIpk > 4) {
+            event.preventDefault();
+            peringatanIpk.style.display = 'block';
+        }
     });
 </script>
-
 @endsection
