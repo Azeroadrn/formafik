@@ -2,12 +2,10 @@
 @section('title', 'Riwayat & Revisi Pendaftaran - FormaFIK')
 
 @section('content')
-<main class="pendaftaran-page container">
+<div class="pendaftaran-page">
 
     <!-- HEADER HALAMAN -->
     <section class="pendaftaran-header" style="margin-bottom: 24px;">
-        <span class="section-eyebrow">RIWAYAT PENDAFTARAN</span>
-
         <h1 style="text-align: left;">
             Riwayat & Revisi
             <span>Pendaftaran</span>
@@ -18,7 +16,7 @@
         </p>
     </section>
 
-    <div class="pendaftaran-container" style="display: flex; flex-direction: column; gap: 16px;">
+    <div class="pendaftaran-container" style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px;">
 
         @if(session('success'))
             <section class="pendaftaran-card card" style="border-left: 4px solid #16A34A;">
@@ -40,11 +38,7 @@
 
         @forelse($riwayat as $item)
             <section class="pendaftaran-card card">
-                <span class="form-number section-eyebrow">
-                    STATUS: {{ strtoupper($item->status_pendaftaran ?? 'Berkas Terkirim') }}
-                </span>
-
-                <h3>{{ $item->ormawa->nama_ormawa ?? 'ORMAWA' }}</h3>
+                <h3 style="margin: 0 0 10px;">{{ $item->ormawa->nama_ormawa ?? 'ORMAWA' }}</h3>
 
                 <p class="card-desc" style="margin-bottom: 8px;">
                     <strong>Divisi Pilihan:</strong> {{ $item->divisi_pilihan ?? '-' }}<br>
@@ -132,5 +126,5 @@
         @endforelse
 
     </div>
-</main>
+</div>
 @endsection

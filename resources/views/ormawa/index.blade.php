@@ -137,14 +137,14 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <h3 class="card-title">Pantau Status Real-Time</h3>
+                    <h3 class="card-title">Pantau Status Secara Langsung</h3>
                     <p class="card-desc">
                         Dapatkan transparansi penuh di tiap tahapan seleksi: mulai dari konfirmasi berkas terkirim, kebutuhan revisi mandiri, hingga ringkasan riwayat pendaftaranmu.
                     </p>
                 </div>
                 <div class="card-meta">
                     <span>Pemantauan Status</span>
-                    <span class="meta-green">Live di Riwayat Saya</span>
+                    <span class="meta-green">Tersedia di Riwayat Saya</span>
                 </div>
             </article>
         </div>
@@ -173,7 +173,7 @@
                 <div class="card-body">
                     <h3 class="card-title">Pilih Lembaga &amp; Divisi</h3>
                     <p class="card-desc">
-                        Eksplorasi profil 5 ORMAWA aktif FIK. Pelajari visi misi, kuota, keahlian yang dibutuhkan, serta daftar divisi yang terbuka di tiap bidang.
+                        Eksplorasi profil 5 ORMAWA aktif FIK. Pelajari visi dan misi, kuota, keahlian yang dibutuhkan, serta daftar divisi yang terbuka di tiap bidang.
                     </p>
                 </div>
                 <div class="card-meta">
@@ -195,7 +195,7 @@
                 <div class="card-body">
                     <h3 class="card-title">Unduh &amp; Lengkapi Berkas</h3>
                     <p class="card-desc">
-                        Unduh template standar dari halaman detail ORMAWA, siapkan bukti KTM atau berkas pendukung (JPG/PNG maks. 2 MB), lalu lengkapi formulir pendaftaran.
+                        Unduh template standar dari halaman detail ORMAWA, siapkan bukti KTM atau berkas pendukung (JPG/PNG maks. 2 MB), lalu isi formulir pendaftaran.
                     </p>
                 </div>
                 <div class="card-meta">
@@ -216,11 +216,11 @@
                 <div class="card-body">
                     <h3 class="card-title">Kirim &amp; Pantau Hasil</h3>
                     <p class="card-desc">
-                        Kirimkan aplikasi secara satu pintu. Pantau status verifikasi, perbarui berkas bila berstatus Perlu Revisi, hingga keputusan seleksi fungsionaris resmi.
+                        Kirim lamaranmu lewat satu pintu. Pantau status verifikasi, perbarui berkas bila berstatus Perlu Revisi, hingga keputusan seleksi fungsionaris resmi.
                     </p>
                 </div>
                 <div class="card-meta">
-                    <span>Live Tracking &bull; Revisi Mandiri</span>
+                    <span>Pantau Langsung &bull; Revisi Mandiri</span>
                 </div>
             </article>
         </div>
@@ -369,7 +369,7 @@
 
                                 <div class="quota-progress">
                                     <div class="quota-progress-meta">
-                                        <span>Keterisian Pendaftar</span>
+                                        <span>Kuota Terisi</span>
                                         <strong>{{ $persenKuota }}%</strong>
                                     </div>
                                     <div class="progress" role="progressbar" aria-valuenow="{{ $persenKuota }}" aria-valuemin="0" aria-valuemax="100" aria-label="Keterisian pendaftar {{ $item->nama_ormawa }}">
@@ -497,36 +497,4 @@
         </div>
     </section>
 
-    {{-- 7. BOTTOM DARK CTA BANNER (#141417) --}}
-    <section class="section" aria-labelledby="cta-heading">
-        <div class="cta-dark">
-            <div class="cta-copy">
-                <p class="cta-deadline">Batas pengumpulan berkas &middot; 22 Desember 2026</p>
-                <h2 id="cta-heading" class="cta-title">
-                    Mulai Langkah Kepemimpinanmu di FIK UPNVJ Hari Ini.
-                </h2>
-                <p class="cta-sub">
-                    Asah kompetensi teknis, perluas jejaring lintas angkatan, dan berkontribusi langsung di lingkungan Fakultas Ilmu Komputer.
-                </p>
-            </div>
-
-            <div class="cta-actions">
-                <a href="{{ $ctaDaftarUrl }}" class="btn btn-primary btn-lg">
-                    <span>Daftar Sekarang</span>
-                    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14"/>
-                        <path d="m12 5 7 7-7 7"/>
-                    </svg>
-                </a>
-                <a href="{{ $ctaPanduanUrl }}" class="cta-secondary-link">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" x2="12" y1="15" y2="3"/>
-                    </svg>
-                    <span>Unduh Panduan Seleksi (PDF)</span>
-                </a>
-            </div>
-        </div>
-    </section>
 @endsection
