@@ -345,8 +345,55 @@
 @endpush
 
 @section('content')
-<div class="detail-wrap">
-    <a href="{{ url('/') }}" class="back-link">← Kembali ke Beranda</a>
+@php
+    $prokerItems = array_values(array_filter(array_map('trim', explode(',', (string) $ormawa->proker))));
+    $divisiItems = array_values(array_filter(array_map('trim', explode(',', (string) $ormawa->divisi_tersedia))));
+    $isBuka = strtolower((string) $ormawa->status_rekrutmen) === 'buka';
+
+    $teksIdentitas = strtolower(($ormawa->kategori ?? '') . ' ' . ($ormawa->nama_ormawa ?? ''));
+
+    if (str_contains($teksIdentitas, 'bem')) {
+        $namaFile = 'formulir_pendafataran_BEM.docx';
+    } elseif (str_contains($teksIdentitas, 'senat')) {
+        $namaFile = 'formulir_pendafataran_SENAT.docx';
+    } elseif (
+        str_contains($teksIdentitas, 'hima') ||
+        str_contains($teksIdentitas, 'himpunan') ||
+        str_contains($teksIdentitas, 'd3s1') ||
+        str_contains($teksIdentitas, 's1si') ||
+        str_contains($teksIdentitas, 'himaif')
+    ) {
+        $namaFile = 'formulir_pendafataran_HIMA.docx';
+    } else {
+        $namaFile = null;
+    }
+@endphp
+
+<div class="detail-page">
+    <div class="detail-crumb">
+        <a href="{{ route('ormawa.index') }}" class="btn btn-outline btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 19-7-7 7-7"/>
+                <path d="M19 12H5"/>
+            </svg>
+            <span>Kembali ke Beranda</span>
+        </a>
+
+        <span class="status-chip {{ $isBuka ? 'is-open' : 'is-closed' }}">
+            @if ($isBuka)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            @else
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="8" y1="12" x2="16" y2="12"/>
+                </svg>
+            @endif
+            <span>Rekrutmen {{ $ormawa->status_rekrutmen }}</span>
+        </span>
+    </div>
 
     @if ($errors->any())
         <div class="alert-error" role="alert">
@@ -357,6 +404,44 @@
             </ul>
         </div>
     @endif
+
+    {{-- HEADER EDITORIAL SEJAJAR CONTAINER --}}
+    <header class="detail-header">
+        <div>
+            <h1 class="detail-title">{{ $ormawa->nama_ormawa }}</h1>
+            <p class="detail-lead">{{ $ormawa->deskripsi }}</p>
+        </div>
+
+        <div class="detail-cta">
+            <a href="{{ route('pendaftaran.create', ['ormawa_id' => $ormawa->id]) }}" class="btn btn-primary">
+                <span>Daftar Sekarang</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/>
+                    <path d="m12 5 7 7-7 7"/>
+                </svg>
+            </a>
+
+            @if ($namaFile)
+                <a href="{{ asset('templates/' . $namaFile) }}" download="{{ $namaFile }}" class="btn btn-outline" title="Unduh {{ $namaFile }}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" x2="12" y1="15" y2="3"/>
+                    </svg>
+                    <span>Unduh Template</span>
+                </a>
+            @elseif (\Illuminate\Support\Facades\Route::has('ormawa.template.download') && !empty($ormawa->file_template))
+                <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn btn-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" x2="12" y1="15" y2="3"/>
+                    </svg>
+                    <span>Unduh Template</span>
+                </a>
+            @endif
+        </div>
+    </header>
 
     <section class="detail-card">
         <span class="kategori-badge">Kategori: {{ $ormawa->kategori }}</span>
