@@ -443,89 +443,78 @@
         </div>
     </header>
 
-    <section class="detail-card">
-        <span class="kategori-badge">Kategori: {{ $ormawa->kategori }}</span>
-        <h1 class="title">{{ $ormawa->nama_ormawa }}</h1>
-
-        <div class="meta-grid">
-            <div>
-                <span class="meta-label">Status Rekrutmen</span>
-                <span class="meta-value">{{ $ormawa->status_rekrutmen }}</span>
-            </div>
-            <div>
-                <span class="meta-label">Kuota</span>
-                <span class="meta-value">{{ $ormawa->kuota }}</span>
-            </div>
-            <div>
-                <span class="meta-label">Tanggal Tutup</span>
-                <span class="meta-value">{{ $ormawa->tanggal_tutup }}</span>
-            </div>
+    {{-- 4 KOLOM RINGKASAN REKRUTMEN --}}
+    <section class="facts-strip" aria-label="Informasi rekrutmen">
+        <div class="fact-cell">
+            <span class="fact-label">Status Rekrutmen</span>
+            <span class="fact-val">{{ $ormawa->status_rekrutmen }}</span>
         </div>
 
-        <div class="info-item">
-            <span class="info-label">Deskripsi</span>
-            <div>{{ $ormawa->deskripsi }}</div>
+        <div class="fact-cell">
+            <span class="fact-label">Kuota Tersedia</span>
+            <span class="fact-val">{{ $ormawa->kuota }} mahasiswa</span>
         </div>
 
-        <div class="info-item">
-            <span class="info-label">Visi &amp; Misi</span>
-            <div>{!! nl2br(e($ormawa->visi_misi)) !!}</div>
+        <div class="fact-cell">
+            <span class="fact-label">Batas Pendaftaran</span>
+            <span class="fact-val">{{ \Carbon\Carbon::parse($ormawa->tanggal_tutup)->format('d M Y') }}</span>
         </div>
 
-        <div class="info-item">
-            <span class="info-label">Program Kerja</span>
-            <div>{{ $ormawa->proker }}</div>
-        </div>
-
-        <div class="info-item">
-            <span class="info-label">Persyaratan</span>
-            <div>{{ $ormawa->persyaratan }}</div>
-        </div>
-
-        <div class="info-item">
-            <span class="info-label">Divisi Tersedia</span>
-            <div>{{ $ormawa->divisi_tersedia }}</div>
-        </div>
-
-        <div class="info-item">
-            <span class="info-label">Narahubung</span>
-            <div>{{ $ormawa->narahubung }}</div>
+        <div class="fact-cell">
+            <span class="fact-label">Narahubung</span>
+            <span class="fact-val">{{ $ormawa->narahubung }}</span>
         </div>
     </section>
 
-    @php
-        $teksIdentitas = strtolower(($ormawa->kategori ?? '') . ' ' . ($ormawa->nama_ormawa ?? ''));
-
-        if (str_contains($teksIdentitas, 'bem')) {
-            $namaFile = 'formulir_pendafataran_BEM.docx';
-        } elseif (str_contains($teksIdentitas, 'senat') || str_contains($teksIdentitas, 'senat')) {
-            $namaFile = 'formulir_pendafataran_SENAT.docx';
-        } elseif (
-            str_contains($teksIdentitas, 'hima') ||
-            str_contains($teksIdentitas, 'himpunan') ||
-            str_contains($teksIdentitas, 'd3s1') ||
-            str_contains($teksIdentitas, 's1si') ||
-            str_contains($teksIdentitas, 'himaif')
-        ) {
-            $namaFile = 'formulir_pendafataran_HIMA.docx';
-        } else {
-            $namaFile = null;
-        }
-    @endphp
-
-    @if ($namaFile)
-        <section class="detail-card">
-            <h2 class="section-title">Unduh Template PDF</h2>
-            <p class="section-desc">
-                Unduh berkas template resmi lembaga sebelum mengajukan pendaftaran.
-            </p>
-
-            <a href="{{ asset('templates/' . $namaFile) }}" download="{{ $namaFile }}" class="btn-orange">
-                Unduh {{ $namaFile }}
-            </a>
+    {{-- PROFIL LENGKAP --}}
+    <article class="detail-panel">
+        <section class="spec-row">
+            <h2 class="spec-heading">Visi &amp; Misi</h2>
+            <div class="spec-body">{!! nl2br(e($ormawa->visi_misi)) !!}</div>
         </section>
-    @endif
 
+        <section class="spec-row">
+            <h2 class="spec-heading">Program Kerja</h2>
+            <div class="spec-body">
+                @if (count($prokerItems) > 0)
+                    <ul class="proker-grid">
+                        @foreach ($prokerItems as $proker)
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span>{{ $proker }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @else
+                    {{ $ormawa->proker }}
+                @endif
+            </div>
+        </section>
+
+        <section class="spec-row">
+            <h2 class="spec-heading">Persyaratan</h2>
+            <div class="spec-body">{{ $ormawa->persyaratan }}</div>
+        </section>
+
+        <section class="spec-row">
+            <h2 class="spec-heading">Divisi Tersedia</h2>
+            <div class="spec-body">
+                @if (count($divisiItems) > 0)
+                    <div class="divisi-list">
+                        @foreach ($divisiItems as $divisi)
+                            <span class="divisi-tag">{{ $divisi }}</span>
+                        @endforeach
+                    </div>
+                @else
+                    {{ $ormawa->divisi_tersedia }}
+                @endif
+            </div>
+        </section>
+    </article>
+
+    {{-- KEAHLIAN YANG DIBUTUHKAN (M:N) --}}
     <section class="detail-card">
         <h2 class="section-title">Keahlian yang Dibutuhkan</h2>
         <p class="section-desc">
