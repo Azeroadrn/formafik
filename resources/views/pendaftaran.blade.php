@@ -1,5 +1,349 @@
 @extends('layouts.app')
-@section('title', 'Pendaftaran ORMAWA - FormaFIK')
+
+@section('title', 'Daftar ' . $ormawa->nama_ormawa . ' — FormaFIK')
+
+@push('styles')
+<style>
+    .daftar-page {
+        padding-bottom: 56px;
+    }
+
+    /* Breadcrumb / Top Nav Row */
+    .daftar-crumb {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+    .status-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 34px;
+        padding: 0 13px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1;
+    }
+    .status-chip svg {
+        width: 15px;
+        height: 15px;
+        flex: none;
+    }
+    .status-chip.is-open svg {
+        color: #059669;
+    }
+    .status-chip.is-closed {
+        color: var(--text-muted);
+    }
+    .status-chip.is-closed svg {
+        color: var(--text-muted);
+    }
+
+    /* Editorial Page Header */
+    .daftar-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 24px 40px;
+        align-items: end;
+        padding-bottom: 28px;
+        margin-bottom: 28px;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+    .daftar-title {
+        margin: 0 0 12px;
+        font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -0.032em;
+        line-height: 1.12;
+        color: var(--text-primary);
+        text-wrap: balance;
+    }
+    .daftar-lead {
+        margin: 0;
+        max-width: 64ch;
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+    .daftar-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* 4-Column Key Facts Bar */
+    .facts-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+        margin-bottom: 28px;
+        overflow: hidden;
+    }
+    .fact-cell {
+        padding: 20px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        min-width: 0;
+    }
+    .fact-cell + .fact-cell {
+        border-left: 1px solid var(--border-subtle);
+    }
+    .fact-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+    .fact-val {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.35;
+        word-break: break-word;
+    }
+
+    /* Clean Content Surface */
+    .daftar-panel {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 20px;
+        padding: 8px 36px;
+        box-shadow: var(--shadow-card);
+        margin-bottom: 24px;
+    }
+
+    /* Specification Rows */
+    .spec-row {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 12px 36px;
+        padding: 26px 0;
+        border-bottom: 1px solid var(--border-subtle);
+        align-items: start;
+    }
+    .spec-row:last-child {
+        border-bottom: 0;
+    }
+    .spec-aside {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .spec-heading {
+        margin: 0;
+        padding-top: 2px;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        letter-spacing: -0.01em;
+    }
+    .spec-hint {
+        margin: 0;
+        font-size: 0.8125rem;
+        line-height: 1.55;
+        color: var(--text-muted);
+    }
+    .spec-body {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.65;
+        max-width: 68ch;
+    }
+
+    /* Form Controls */
+    .form-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+    .form-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+    .form-control {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-button);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    select.form-control,
+    input[type="number"].form-control {
+        min-height: 44px;
+    }
+    textarea.form-control {
+        resize: vertical;
+        min-height: 120px;
+    }
+    .form-control:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
+    }
+    .form-control-ipk {
+        max-width: 220px;
+    }
+
+    /* Template Inline Box */
+    .template-box {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 18px;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-inner);
+        background: var(--bg-canvas);
+    }
+    .template-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+    .template-name {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        word-break: break-word;
+    }
+    .template-note {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+    }
+
+    /* File Upload Box */
+    .upload-box {
+        padding: 18px;
+        border: 1.5px dashed var(--border-strong);
+        border-radius: var(--radius-inner);
+        background: var(--bg-canvas);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .upload-box:focus-within {
+        border-color: var(--color-primary);
+        background: var(--color-primary-tint);
+    }
+    .upload-input {
+        width: 100%;
+        font-family: inherit;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        cursor: pointer;
+    }
+    .upload-input::file-selector-button {
+        margin-right: 12px;
+        padding: 8px 14px;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .upload-input::file-selector-button:hover {
+        background: var(--bg-bento-subtle);
+        border-color: #94A3B8;
+    }
+    .field-help {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+    }
+    .field-error {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--status-danger-solid);
+    }
+    .field-success {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--status-success-text);
+    }
+
+    /* Action Row */
+    .daftar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+        .daftar-header {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .facts-strip {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .fact-cell:nth-child(3) {
+            border-left: 0;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .fact-cell:nth-child(4) {
+            border-top: 1px solid var(--border-subtle);
+        }
+        .daftar-panel {
+            padding: 6px 24px;
+        }
+        .spec-row {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+    }
+    @media (max-width: 540px) {
+        .facts-strip {
+            grid-template-columns: 1fr;
+        }
+        .fact-cell + .fact-cell {
+            border-left: 0;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .daftar-cta .btn,
+        .daftar-actions .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        .form-control-ipk {
+            max-width: 100%;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 @php
     //Nama ORMAWA diambil dari database
