@@ -137,14 +137,14 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <h3 class="card-title">Pantau Status Real-Time</h3>
+                    <h3 class="card-title">Pantau Status Secara Langsung</h3>
                     <p class="card-desc">
                         Dapatkan transparansi penuh di tiap tahapan seleksi: mulai dari konfirmasi berkas terkirim, kebutuhan revisi mandiri, hingga ringkasan riwayat pendaftaranmu.
                     </p>
                 </div>
                 <div class="card-meta">
                     <span>Pemantauan Status</span>
-                    <span class="meta-green">Live di Riwayat Saya</span>
+                    <span class="meta-green">Tersedia di Riwayat Saya</span>
                 </div>
             </article>
         </div>
@@ -173,7 +173,7 @@
                 <div class="card-body">
                     <h3 class="card-title">Pilih Lembaga &amp; Divisi</h3>
                     <p class="card-desc">
-                        Eksplorasi profil 5 ORMAWA aktif FIK. Pelajari visi misi, kuota, keahlian yang dibutuhkan, serta daftar divisi yang terbuka di tiap bidang.
+                        Eksplorasi profil 5 ORMAWA aktif FIK. Pelajari visi dan misi, kuota, keahlian yang dibutuhkan, serta daftar divisi yang terbuka di tiap bidang.
                     </p>
                 </div>
                 <div class="card-meta">
@@ -195,7 +195,7 @@
                 <div class="card-body">
                     <h3 class="card-title">Unduh &amp; Lengkapi Berkas</h3>
                     <p class="card-desc">
-                        Unduh template standar dari halaman detail ORMAWA, siapkan bukti KTM atau berkas pendukung (JPG/PNG maks. 2 MB), lalu lengkapi formulir pendaftaran.
+                        Unduh template standar dari halaman detail ORMAWA, siapkan bukti KTM atau berkas pendukung (JPG/PNG maks. 2 MB), lalu isi formulir pendaftaran.
                     </p>
                 </div>
                 <div class="card-meta">
@@ -216,11 +216,11 @@
                 <div class="card-body">
                     <h3 class="card-title">Kirim &amp; Pantau Hasil</h3>
                     <p class="card-desc">
-                        Kirimkan aplikasi secara satu pintu. Pantau status verifikasi, perbarui berkas bila berstatus Perlu Revisi, hingga keputusan seleksi fungsionaris resmi.
+                        Kirim lamaranmu lewat satu pintu. Pantau status verifikasi, perbarui berkas bila berstatus Perlu Revisi, hingga keputusan seleksi fungsionaris resmi.
                     </p>
                 </div>
                 <div class="card-meta">
-                    <span>Live Tracking &bull; Revisi Mandiri</span>
+                    <span>Pantau Langsung &bull; Revisi Mandiri</span>
                 </div>
             </article>
         </div>
@@ -369,7 +369,7 @@
 
                                 <div class="quota-progress">
                                     <div class="quota-progress-meta">
-                                        <span>Keterisian Pendaftar</span>
+                                        <span>Kuota Terisi</span>
                                         <strong>{{ $persenKuota }}%</strong>
                                     </div>
                                     <div class="progress" role="progressbar" aria-valuenow="{{ $persenKuota }}" aria-valuemin="0" aria-valuemax="100" aria-label="Keterisian pendaftar {{ $item->nama_ormawa }}">
