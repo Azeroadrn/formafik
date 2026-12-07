@@ -262,6 +262,39 @@
         </div>
     </section>
 
+    @php
+        $teksIdentitas = strtolower(($ormawa->kategori ?? '') . ' ' . ($ormawa->nama_ormawa ?? ''));
+
+        if (str_contains($teksIdentitas, 'bem')) {
+            $namaFile = 'formulir_pendafataran_BEM.docx';
+        } elseif (str_contains($teksIdentitas, 'senat') || str_contains($teksIdentitas, 'senat')) {
+            $namaFile = 'formulir_pendafataran_SENAT.docx';
+        } elseif (
+            str_contains($teksIdentitas, 'hima') ||
+            str_contains($teksIdentitas, 'himpunan') ||
+            str_contains($teksIdentitas, 'd3s1') ||
+            str_contains($teksIdentitas, 's1si') ||
+            str_contains($teksIdentitas, 'himaif')
+        ) {
+            $namaFile = 'formulir_pendafataran_HIMA.docx';
+        } else {
+            $namaFile = null;
+        }
+    @endphp
+
+    @if ($namaFile)
+        <section class="detail-card">
+            <h2 class="section-title">Unduh Template PDF</h2>
+            <p class="section-desc">
+                Unduh berkas template resmi lembaga sebelum mengajukan pendaftaran.
+            </p>
+
+            <a href="{{ asset('templates/' . $namaFile) }}" download="{{ $namaFile }}" class="btn-orange">
+                Unduh {{ $namaFile }}
+            </a>
+        </section>
+    @endif
+
     <section class="detail-card">
         <h2 class="section-title">Keahlian yang Dibutuhkan</h2>
         <p class="section-desc">
