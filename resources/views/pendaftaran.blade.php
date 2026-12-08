@@ -349,9 +349,24 @@
     $namaOrmawa = $ormawa->nama_ormawa;
     $daftarDivisi = array_values(array_filter(array_map('trim', $divisi ?? [])));
     $isBuka = strtolower((string) $ormawa->status_rekrutmen) === 'buka';
-    $hasTemplate = \Illuminate\Support\Facades\Route::has('ormawa.template.download') && !empty($ormawa->file_template);
-    $templateFileName = !empty($ormawa->file_template) ? basename($ormawa->file_template) : null;
     $sudahTerdaftar = $sudahTerdaftar ?? false;
+
+    // Menentukan template berdasarkan kategori ORMAWA
+    $kategori = strtoupper((string) $ormawa->kategori);
+
+    if ($kategori === 'BEM') {
+        $templateFileName = 'formulir_pendafataran_BEM.docx';
+    } elseif ($kategori === 'SENAT') {
+        $templateFileName = 'formulir_pendafataran_SENAT.docx';
+    } elseif ($kategori === 'HIMA') {
+        $templateFileName = 'formulir_pendafataran_HIMA.docx';
+    } else {
+        $templateFileName = null;
+    }
+
+    // Memastikan file template benar-benar tersedia
+    $hasTemplate = $templateFileName !== null
+        && file_exists(public_path('templates/' . $templateFileName));
 @endphp
 
 <div class="daftar-page">
@@ -412,13 +427,13 @@
 
         <div class="daftar-cta">
             @if ($hasTemplate)
-                <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn btn-outline" title="Unduh {{ $templateFileName }}">
+                <a href="{{ asset('templates/' . $templateFileName) }}"download="{{ $templateFileName }}"class="btn btn-outline"title="Unduh {{ $templateFileName }}">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/>
                         <line x1="12" x2="12" y1="15" y2="3"/>
                     </svg>
-                    <span>Unduh Template PDF</span>
+                    <span>Unduh Template DOCX</span>
                 </a>
             @endif
         </div>
@@ -468,9 +483,9 @@
                         <div class="template-box">
                             <div class="template-meta">
                                 <span class="template-name">{{ $templateFileName }}</span>
-                                <span class="template-note">Dokumen template resmi {{ $namaOrmawa }} (PDF)</span>
+                                <span class="template-note">Dokumen template resmi {{ $namaOrmawa }} (DOCX)</span>
                             </div>
-                            <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn btn-outline btn-sm">
+                            <a href="{{ asset('templates/' . $templateFileName) }}"download="{{ $templateFileName }}"class="btn btn-outline btn-sm">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                     <polyline points="7 10 12 15 17 10"/>
