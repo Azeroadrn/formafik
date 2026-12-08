@@ -71,8 +71,9 @@
    Buka aplikasi melalui peramban di alamat **`http://127.0.0.1:8000`**.
 
    **Akun Uji Coba (Seeder):**
-   - **Email:** `2510514033@mahasiswa.upnvj.ac.id` *(atau `<nim_anggota>@mahasiswa.upnvj.ac.id`)*
-   - **Kata Sandi:** `password`
+   - **Admin** *(kelola keahlian ORMAWA & `/ringkasan`)*: `admin@upnvj.ac.id` | Kata Sandi: `password`
+   - **Mahasiswa Demo** *(daftar, `/riwayat`, revisi & pembatalan)*: `2510514033@mahasiswa.upnvj.ac.id` | Kata Sandi: `password`
+   - *(66 akun mahasiswa lain pada seeder memiliki `password = null` dan hanya masuk melalui Login Google UPNVJ.)*
 
 ---
 

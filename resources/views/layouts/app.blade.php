@@ -30,21 +30,38 @@
             </a>
 
             @auth
-                <ul class="nav-menu">
-                    <li>
-                        <a href="{{ $homeUrl }}" class="nav-link" @if(request()->routeIs('ormawa.index') || request()->is('/')) aria-current="page" @endif>Beranda</a>
-                    </li>
-                    @if(Auth::user()?->isAdmin())
-                        <li>
-                            <a href="{{ $ringkasanUrl }}" class="nav-link" @if(request()->routeIs('ringkasan')) aria-current="page" @endif>Ringkasan</a>
-                        </li>
-                    @else
-                        <li>
-                            <a href="{{ $riwayatUrl }}" class="nav-link" @if(request()->routeIs('riwayat.*')) aria-current="page" @endif>Riwayat Saya</a>
-                        </li>
-                    @endif
-                </ul>
-            @endauth
+    <ul class="nav-menu">
+        <li>
+            <a href="{{ $homeUrl }}" class="nav-link"
+               @if(request()->routeIs('ormawa.index') || request()->is('/')) aria-current="page" @endif>
+                Beranda
+            </a>
+        </li>
+
+        @if(Auth::user()?->isAdmin())
+            <li>
+                <a href="{{ $ringkasanUrl }}" class="nav-link"
+                   @if(request()->routeIs('ringkasan')) aria-current="page" @endif>
+                    Ringkasan
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.pendaftaran.index') }}" class="nav-link"
+                   @if(request()->routeIs('admin.pendaftaran.*')) aria-current="page" @endif>
+                    Data Pendaftar
+                </a>
+            </li>
+        @else
+            <li>
+                <a href="{{ $riwayatUrl }}" class="nav-link"
+                   @if(request()->routeIs('riwayat.*')) aria-current="page" @endif>
+                    Riwayat Saya
+                </a>
+            </li>
+        @endif
+    </ul>
+@endauth
 
             <div class="nav-actions">
                 @auth

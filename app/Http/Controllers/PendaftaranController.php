@@ -58,8 +58,6 @@ class PendaftaranController extends Controller
             abort(403, 'Halaman ringkasan hanya dapat diakses oleh admin.');
         }
 
-        $user = auth()->user();
-
         $ringkasanGlobal = [
             'total_pendaftaran' => Pendaftaran::count(),
             'berkas_terkirim' => Pendaftaran::where('status_pendaftaran', 'Berkas Terkirim')->count(),
@@ -79,15 +77,9 @@ class PendaftaranController extends Controller
             ->orderByDesc('pendaftaran_count')
             ->get();
 
-        $pendaftaranSaya = $user->pendaftaran()
-            ->with('ormawa')
-            ->latest()
-            ->paginate(10);
-
         return view('ringkasan', compact(
             'ringkasanGlobal',
-            'rekapOrmawa',
-            'pendaftaranSaya'
+            'rekapOrmawa'
         ));
     }
 
