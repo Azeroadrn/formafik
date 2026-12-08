@@ -3,25 +3,28 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Ormawa;
 use App\Models\Pendaftaran;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class AdminPendaftaranController extends Controller
 {
     public function index(Request $request)
     {
         // Pastikan hanya admin yang bisa mengakses
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()?->isAdmin(), 403);
 
-        // Mengambil seluruh data pendaftaran
+        // Mengambil seluruh data pendaftaran dengan eager loading + paginasi
         $pendaftaran = Pendaftaran::with(['user', 'ormawa'])
             ->when($request->filled('search'), function ($query) use ($request) {
-                $search = $request->search;
+                $search = trim((string) $request->search);
 
                 $query->whereHas('user', function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('email', 'like', "%{$search}%");
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('nim', 'like', "%{$search}%");
                 });
             })
             ->when($request->filled('ormawa'), function ($query) use ($request) {
@@ -35,53 +38,93 @@ class AdminPendaftaranController extends Controller
             ->withQueryString();
 
         // Mengambil daftar ORMAWA untuk filter
-        $daftarOrmawa = \App\Models\Ormawa::orderBy('nama_ormawa')->get();
+        $daftarOrmawa = Ormawa::orderBy('nama_ormawa')->get();
+        $daftarStatus = Pendaftaran::STATUSES;
 
         return view('admin.pendaftaran.index', compact(
             'pendaftaran',
-            'daftarOrmawa'
+            'daftarOrmawa',
+            'daftarStatus'
         ));
     }
-    // Melihat berkas pendaftaran
-public function lihatBerkas($id)
-{
-    abort_unless(auth()->user()->isAdmin(), 403);
 
-    $pendaftaran = Pendaftaran::findOrFail($id);
+    // Mengubah status & catatan pendaftar secara realtime (AJAX atau form biasa)
+    public function updateStatus(Request $request, $id)
+    {
+        abort_unless(auth()->user()?->isAdmin(), 403);
 
-    $path = $pendaftaran->file_berkas;
+        $pendaftaran = Pendaftaran::with('user')->findOrFail($id);
 
-    abort_unless(
-        $path && Storage::disk('public')->exists($path),
-        404,
-        'Berkas pendaftaran tidak ditemukan.'
-    );
+        $validated = $request->validate([
+            'status_pendaftaran' => ['required', Rule::in(Pendaftaran::STATUSES)],
+            'catatan_admin' => ['nullable', 'string', 'max:500'],
+        ], [
+            'status_pendaftaran.in' => 'Status pendaftaran tidak valid.',
+            'catatan_admin.max' => 'Catatan admin maksimal 500 karakter.',
+        ]);
 
-    return response()->file(
-        Storage::disk('public')->path($path)
-    );
-}
+        $pendaftaran->status_pendaftaran = $validated['status_pendaftaran'];
+        if ($request->has('catatan_admin')) {
+            $catatan = trim((string) $request->input('catatan_admin'));
+            $pendaftaran->catatan_admin = $catatan !== '' ? $catatan : null;
+        }
+        $pendaftaran->save();
 
-// Menghapus pendaftaran
-public function destroy($id)
-{
-    abort_unless(auth()->user()->isAdmin(), 403);
+        $nama = $pendaftaran->user->name ?? 'Pendaftar';
+        $message = "Status {$nama} diperbarui menjadi {$pendaftaran->status_pendaftaran}.";
 
-    $pendaftaran = Pendaftaran::findOrFail($id);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status_pendaftaran' => $pendaftaran->status_pendaftaran,
+                'catatan_admin' => $pendaftaran->catatan_admin,
+                'message' => $message,
+            ]);
+        }
 
-    // Hapus file dari storage jika masih tersedia
-    if (
-        $pendaftaran->file_berkas &&
-        Storage::disk('public')->exists($pendaftaran->file_berkas)
-    ) {
-        Storage::disk('public')->delete($pendaftaran->file_berkas);
+        return back()->with('success', $message);
     }
 
-    // Hapus data pendaftaran dari database
-    $pendaftaran->delete();
+    // Melihat berkas pendaftaran
+    public function lihatBerkas($id)
+    {
+        abort_unless(auth()->user()?->isAdmin(), 403);
 
-    return redirect()
-        ->route('admin.pendaftaran.index')
-        ->with('success', 'Data pendaftaran berhasil dihapus.');
-}
+        $pendaftaran = Pendaftaran::findOrFail($id);
+        $path = $pendaftaran->file_berkas;
+
+        abort_unless(
+            $path && Storage::disk('public')->exists($path),
+            404,
+            'Berkas pendaftaran tidak ditemukan.'
+        );
+
+        return response()->file(
+            Storage::disk('public')->path($path)
+        );
+    }
+
+    // Menghapus pendaftaran
+    public function destroy($id)
+    {
+        abort_unless(auth()->user()?->isAdmin(), 403);
+
+        $pendaftaran = Pendaftaran::findOrFail($id);
+
+        // Hapus file dari storage jika tidak dipakai oleh baris lain
+        if (
+            $pendaftaran->file_berkas &&
+            Storage::disk('public')->exists($pendaftaran->file_berkas) &&
+            ! Pendaftaran::where('id', '!=', $pendaftaran->id)
+                ->where('file_berkas', $pendaftaran->file_berkas)
+                ->exists()
+        ) {
+            Storage::disk('public')->delete($pendaftaran->file_berkas);
+        }
+
+        $pendaftaran->delete();
+
+        return redirect()
+            ->route('admin.pendaftaran.index')
+            ->with('success', 'Data pendaftaran berhasil dihapus.');
+    }
 }
