@@ -349,24 +349,13 @@
     $prokerItems = array_values(array_filter(array_map('trim', explode(',', (string) $ormawa->proker))));
     $divisiItems = array_values(array_filter(array_map('trim', explode(',', (string) $ormawa->divisi_tersedia))));
     $isBuka = strtolower((string) $ormawa->status_rekrutmen) === 'buka';
-
-    $teksIdentitas = strtolower(($ormawa->kategori ?? '') . ' ' . ($ormawa->nama_ormawa ?? ''));
-
-    if (str_contains($teksIdentitas, 'bem')) {
-        $namaFile = 'formulir_pendafataran_BEM.docx';
-    } elseif (str_contains($teksIdentitas, 'senat')) {
-        $namaFile = 'formulir_pendafataran_SENAT.docx';
-    } elseif (
-        str_contains($teksIdentitas, 'hima') ||
-        str_contains($teksIdentitas, 'himpunan') ||
-        str_contains($teksIdentitas, 'd3s1') ||
-        str_contains($teksIdentitas, 's1si') ||
-        str_contains($teksIdentitas, 'himaif')
-    ) {
-        $namaFile = 'formulir_pendafataran_HIMA.docx';
-    } else {
-        $namaFile = null;
-    }
+    $isAdmin = auth()->check() && auth()->user()->isAdmin();
+    $hasTemplate = \Illuminate\Support\Facades\Route::has('ormawa.template.download') && !empty($ormawa->file_template);
+    $openEditMode = $isAdmin && ($errors->hasAny([
+        'nama_ormawa', 'kategori', 'status_rekrutmen', 'kuota', 'tanggal_tutup',
+        'narahubung', 'deskripsi', 'visi_misi', 'proker', 'persyaratan',
+        'divisi_tersedia', 'file_template'
+    ]));
 @endphp
 
 <div class="detail-page">
@@ -379,7 +368,7 @@
             <span>Kembali ke Beranda</span>
         </a>
 
-        <span class="status-chip {{ $isBuka ? 'is-open' : 'is-closed' }}">
+        <span id="ormawa-status-chip" class="status-chip {{ $isBuka ? 'is-open' : 'is-closed' }}">
             @if ($isBuka)
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="10"/>
@@ -391,9 +380,11 @@
                     <line x1="8" y1="12" x2="16" y2="12"/>
                 </svg>
             @endif
-            <span>Rekrutmen {{ $ormawa->status_rekrutmen }}</span>
+            <span data-status-chip-text>Rekrutmen {{ $ormawa->status_rekrutmen }}</span>
         </span>
     </div>
+
+    <div id="ormawa-live-toast" class="alert-success" role="status" style="display: none;"></div>
 
     @if ($errors->any())
         <div class="alert-error" role="alert">
@@ -413,41 +404,171 @@
         </div>
 
         <div class="detail-cta">
-            <a href="{{ route('pendaftaran.create', ['ormawa_id' => $ormawa->id]) }}" class="btn btn-primary">
-                <span>Daftar Sekarang</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14"/>
-                    <path d="m12 5 7 7-7 7"/>
-                </svg>
-            </a>
+            @if ($isAdmin)
+                <button
+                    type="button"
+                    id="btn-toggle-ormawa-status"
+                    class="btn btn-outline"
+                    data-url="{{ route('ormawa.status.toggle', $ormawa->id) }}"
+                    data-status="{{ $ormawa->status_rekrutmen }}"
+                >
+                    {{ $isBuka ? 'Tutup Rekrutmen' : 'Buka Rekrutmen' }}
+                </button>
 
-            @if ($namaFile)
-                <a href="{{ asset('templates/' . $namaFile) }}" download="{{ $namaFile }}" class="btn btn-outline" title="Unduh {{ $namaFile }}">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" x2="12" y1="15" y2="3"/>
-                    </svg>
-                    <span>Unduh Template</span>
-                </a>
-            @elseif (\Illuminate\Support\Facades\Route::has('ormawa.template.download') && !empty($ormawa->file_template))
-                <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn btn-outline">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" x2="12" y1="15" y2="3"/>
-                    </svg>
-                    <span>Unduh Template</span>
-                </a>
+                <button
+                    type="button"
+                    id="btn-toggle-edit-ormawa"
+                    class="btn btn-primary"
+                    aria-expanded="{{ $openEditMode ? 'true' : 'false' }}"
+                    aria-controls="ormawa-edit-panel"
+                >
+                    <span>{{ $openEditMode ? 'Tutup Mode Edit' : 'Edit Detail ORMAWA' }}</span>
+                </button>
+            @else
+                @if ($isBuka)
+                    <a href="{{ route('pendaftaran.create', ['ormawa_id' => $ormawa->id]) }}" class="btn btn-primary">
+                        <span>Daftar Sekarang</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"/>
+                            <path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </a>
+                @else
+                    <button type="button" class="btn btn-secondary" disabled>Rekrutmen Tutup</button>
+                @endif
+
+                @if ($hasTemplate)
+                    <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn btn-outline">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" x2="12" y1="15" y2="3"/>
+                        </svg>
+                        <span>Unduh Template</span>
+                    </a>
+                @endif
             @endif
         </div>
     </header>
+
+    {{-- PANEL EDIT INLINE KHUSUS ADMIN --}}
+    @if ($isAdmin)
+        <section id="ormawa-edit-panel" class="detail-panel edit-ormawa-panel" style="display: {{ $openEditMode ? 'block' : 'none' }};">
+            <div class="edit-panel-head">
+                <div>
+                    <h2>Edit Detail ORMAWA</h2>
+                    <p>Perbarui seluruh profil, status rekrutmen, jadwal tutup, kuota, divisi, program kerja, maupun file template PDF.</p>
+                </div>
+                <span class="badge badge-indigo">Mode Edit Admin</span>
+            </div>
+
+            <form action="{{ route('ormawa.update', $ormawa->id) }}" method="POST" enctype="multipart/form-data" class="ormawa-edit-form">
+                @csrf
+                @method('PUT')
+
+                <div class="edit-grid-2">
+                    <div class="form-group">
+                        <label for="edit_nama_ormawa">Nama ORMAWA</label>
+                        <input id="edit_nama_ormawa" type="text" name="nama_ormawa" value="{{ old('nama_ormawa', $ormawa->nama_ormawa) }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit_kategori">Kategori Lembaga</label>
+                        <select id="edit_kategori" name="kategori" required>
+                            @foreach (['BEM', 'SENAT', 'HIMA'] as $kat)
+                                <option value="{{ $kat }}" {{ old('kategori', $ormawa->kategori) === $kat ? 'selected' : '' }}>{{ $kat }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit_status_rekrutmen">Status Rekrutmen</label>
+                        <select id="edit_status_rekrutmen" name="status_rekrutmen" required>
+                            <option value="Buka" {{ old('status_rekrutmen', $ormawa->status_rekrutmen) === 'Buka' ? 'selected' : '' }}>Buka</option>
+                            <option value="Tutup" {{ old('status_rekrutmen', $ormawa->status_rekrutmen) === 'Tutup' ? 'selected' : '' }}>Tutup</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit_tanggal_tutup">Batas Pendaftaran</label>
+                        <input id="edit_tanggal_tutup" type="date" name="tanggal_tutup" value="{{ old('tanggal_tutup', optional($ormawa->tanggal_tutup)->format('Y-m-d')) }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit_kuota">Kuota Pendaftar</label>
+                        <input id="edit_kuota" type="number" name="kuota" min="1" max="500" value="{{ old('kuota', $ormawa->kuota) }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit_narahubung">Narahubung</label>
+                        <input id="edit_narahubung" type="text" name="narahubung" value="{{ old('narahubung', $ormawa->narahubung) }}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit_deskripsi">Deskripsi Singkat</label>
+                    <textarea id="edit_deskripsi" name="deskripsi" rows="3" required>{{ old('deskripsi', $ormawa->deskripsi) }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit_visi_misi">Visi &amp; Misi</label>
+                    <textarea id="edit_visi_misi" name="visi_misi" rows="4" required>{{ old('visi_misi', $ormawa->visi_misi) }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit_persyaratan">Persyaratan Pendaftaran</label>
+                    <textarea id="edit_persyaratan" name="persyaratan" rows="3" required>{{ old('persyaratan', $ormawa->persyaratan) }}</textarea>
+                </div>
+
+                {{-- TAG EDITOR INTERAKTIF: DIVISI TERSEDIA --}}
+                <div class="form-group">
+                    <label for="chip-input-divisi">Divisi Tersedia</label>
+                    <div class="chip-editor" data-chip-editor="divisi">
+                        <input type="hidden" name="divisi_tersedia" id="edit_divisi_tersedia" value="{{ old('divisi_tersedia', $ormawa->divisi_tersedia) }}" data-chip-hidden>
+                        <div class="chip-list" data-chip-list></div>
+                        <div class="chip-add-row">
+                            <input id="chip-input-divisi" type="text" placeholder="Ketik nama divisi baru lalu tekan Tambah / Enter..." data-chip-input>
+                            <button type="button" class="btn btn-outline btn-sm" data-chip-add>+ Tambah Divisi</button>
+                        </div>
+                    </div>
+                    <small class="muted">Klik tanda &times; pada chip untuk menghapus divisi.</small>
+                </div>
+
+                {{-- TAG EDITOR INTERAKTIF: PROGRAM KERJA --}}
+                <div class="form-group">
+                    <label for="chip-input-proker">Program Kerja</label>
+                    <div class="chip-editor" data-chip-editor="proker">
+                        <input type="hidden" name="proker" id="edit_proker" value="{{ old('proker', $ormawa->proker) }}" data-chip-hidden>
+                        <div class="chip-list" data-chip-list></div>
+                        <div class="chip-add-row">
+                            <input id="chip-input-proker" type="text" placeholder="Ketik program kerja baru lalu tekan Tambah / Enter..." data-chip-input>
+                            <button type="button" class="btn btn-outline btn-sm" data-chip-add>+ Tambah Proker</button>
+                        </div>
+                    </div>
+                    <small class="muted">Klik tanda &times; pada chip untuk menghapus program kerja.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit_file_template">Ganti Template Berkas PDF (Opsional)</label>
+                    <input id="edit_file_template" type="file" name="file_template" accept=".pdf">
+                    <small class="muted">
+                        File aktif saat ini: <code>{{ $ormawa->file_template ? basename($ormawa->file_template) : 'Belum ada' }}</code>. Unggah PDF baru (maks. 4 MB) jika ingin mengganti.
+                    </small>
+                </div>
+
+                <div class="edit-form-actions">
+                    <button type="button" id="btn-cancel-edit-ormawa" class="btn btn-outline">Batal</button>
+                    <button type="submit" class="btn btn-primary" data-loading-text="Menyimpan...">Simpan Perubahan</button>
+                </div>
+            </form>
+        </section>
+    @endif
 
     {{-- 4 KOLOM RINGKASAN REKRUTMEN --}}
     <section class="facts-strip" aria-label="Informasi rekrutmen">
         <div class="fact-cell">
             <span class="fact-label">Status Rekrutmen</span>
-            <span class="fact-val">{{ $ormawa->status_rekrutmen }}</span>
+            <span class="fact-val" id="fact-status-rekrutmen">{{ $ormawa->status_rekrutmen }}</span>
         </div>
 
         <div class="fact-cell">

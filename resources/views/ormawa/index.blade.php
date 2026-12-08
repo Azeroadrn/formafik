@@ -9,17 +9,17 @@
         $totalOrmawa = $totalOrmawa ?? ($ormawas instanceof \Illuminate\Pagination\AbstractPaginator ? $ormawas->total() : $ormawas->count());
 
         $hasShowRoute = \Illuminate\Support\Facades\Route::has('ormawa.show');
-        $hasCreateRoute = \Illuminate\Support\Facades\Route::has('riwayat.create');
-        $hasDownloadRoute = \Illuminate\Support\Facades\Route::has('ormawa.download');
+        $hasCreateRoute = \Illuminate\Support\Facades\Route::has('pendaftaran.create');
+        $hasDownloadRoute = \Illuminate\Support\Facades\Route::has('ormawa.template.download');
         $hasRegisterRoute = \Illuminate\Support\Facades\Route::has('register');
 
         $ctaDaftarUrl = auth()->check()
-            ? ($hasCreateRoute ? route('riwayat.create') : url('/daftar'))
-            : ($hasRegisterRoute ? route('register') : ($hasCreateRoute ? route('riwayat.create') : '#katalog'));
+            ? ($hasCreateRoute ? url('/#katalog') : url('/daftar'))
+            : ($hasRegisterRoute ? route('register') : '#katalog');
 
         $firstOrmawa = $ormawas->first();
         $ctaPanduanUrl = ($firstOrmawa && $hasDownloadRoute)
-            ? route('ormawa.download', $firstOrmawa)
+            ? route('ormawa.template.download', $firstOrmawa)
             : '#katalog';
     @endphp
 
@@ -35,7 +35,7 @@
 
         <div class="hero-actions">
             <a href="#katalog" class="btn btn-primary btn-lg">
-                <span>Ekplorasi ORMAWA</span>
+                <span>Eksplorasi ORMAWA</span>
                 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14"/>
                     <path d="m12 5 7 7-7 7"/>
@@ -320,7 +320,7 @@
 
                         $showUrl = $hasShowRoute ? route('ormawa.show', $item) : url('/ormawa/' . $item->id);
                         $daftarUrl = $hasCreateRoute
-                            ? route('riwayat.create', ['ormawa_id' => $item->id])
+                            ? route('pendaftaran.create', ['ormawa_id' => $item->id])
                             : url('/daftar?ormawa_id=' . $item->id);
                     @endphp
 
@@ -382,17 +382,27 @@
                         </div>
 
                         <div class="card-actions">
-                            <a href="{{ $showUrl }}" class="ormawa-link-detail">Detail &amp; Keahlian</a>
-                            @if ($isBuka)
-                                <a href="{{ $daftarUrl }}" class="btn btn-primary">
-                                    <span>Daftar Seleksi</span>
+                            @if (auth()->check() && auth()->user()->isAdmin())
+                                <a href="{{ $showUrl }}" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                                    <span>Kelola Detail &amp; Keahlian</span>
                                     <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M5 12h14"/>
                                         <path d="m12 5 7 7-7 7"/>
                                     </svg>
                                 </a>
                             @else
-                                <button type="button" class="btn btn-secondary" disabled>Rekrutmen Tutup</button>
+                                <a href="{{ $showUrl }}" class="ormawa-link-detail">Detail &amp; Keahlian</a>
+                                @if ($isBuka)
+                                    <a href="{{ $daftarUrl }}" class="btn btn-primary">
+                                        <span>Daftar Seleksi</span>
+                                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M5 12h14"/>
+                                            <path d="m12 5 7 7-7 7"/>
+                                        </svg>
+                                    </a>
+                                @else
+                                    <button type="button" class="btn btn-secondary" disabled>Rekrutmen Tutup</button>
+                                @endif
                             @endif
                         </div>
                     </article>
