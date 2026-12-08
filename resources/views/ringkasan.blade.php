@@ -110,7 +110,7 @@
     </h1>
 
     <p class="section-sub">
-        Rekapitulasi agregat pendaftaran organisasi mahasiswa FIK UPNVJ serta pengelolaan lamaran kamu.
+        Rekapitulasi agregat pendaftaran organisasi mahasiswa Fakultas Ilmu Komputer UPNVJ.
     </p>
 </section>
 
@@ -208,92 +208,6 @@
                 @endforelse
             </tbody>
         </table>
-    </div>
-</section>
-
-{{-- LAMARAN SAYA & PEMBATALAN PENDAFTARAN --}}
-<section class="section-block" aria-labelledby="pembatalan-heading">
-    <div class="section-bar">
-        <div>
-            <h2 id="pembatalan-heading">Lamaran Saya &amp; Pembatalan</h2>
-            <p>Batalkan lamaran yang berstatus <strong>Berkas Terkirim</strong> jika ingin menarik pendaftaran.</p>
-        </div>
-        <span class="badge badge-neutral">{{ $pendaftaranSaya->total() }} lamaran</span>
-    </div>
-
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>ORMAWA &amp; Divisi</th>
-                    <th>IPK</th>
-                    <th>Tanggal</th>
-                    <th>Status</th>
-                    <th>Berkas</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($pendaftaranSaya as $item)
-                    <tr>
-                        <td>{{ $pendaftaranSaya->firstItem() + $loop->index }}</td>
-                        <td>
-                            <span class="ormawa-cell-title">{{ $item->ormawa->nama_ormawa ?? 'ORMAWA' }}</span>
-                            <span class="ormawa-cell-sub">Divisi: {{ $item->divisi_pilihan }}</span>
-                        </td>
-                        <td><span class="mono">{{ number_format($item->ipk, 2) }}</span></td>
-                        <td>{{ $item->created_at ? $item->created_at->format('d M Y') : '-' }}</td>
-                        <td>
-                            @if($item->status_pendaftaran === 'Berkas Terkirim')
-                                <span class="badge badge-success">Berkas Terkirim</span>
-                            @elseif($item->status_pendaftaran === 'Perlu Revisi')
-                                <span class="badge badge-warning">Perlu Revisi</span>
-                            @else
-                                <span class="badge badge-neutral">{{ $item->status_pendaftaran }}</span>
-                            @endif
-                        </td>
-                        <td>
-                            @if($item->file_berkas)
-                                <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($item->file_berkas) }}"
-                                   class="btn btn-outline btn-sm"
-                                   target="_blank" rel="noopener noreferrer">
-                                    Lihat Berkas
-                                </a>
-                            @else
-                                <span style="color: var(--text-muted);">-</span>
-                            @endif
-                        </td>
-                        <td>
-                            @if($item->status_pendaftaran === 'Berkas Terkirim')
-                                <form
-                                    action="{{ route('pendaftaran.destroy', $item->id) }}"
-                                    method="POST"
-                                    style="margin: 0; display: inline-flex;"
-                                    onsubmit="return confirm('Apakah kamu yakin ingin membatalkan pendaftaran ke {{ addslashes($item->ormawa->nama_ormawa ?? 'ORMAWA ini') }}? Data dan berkas yang sudah diunggah akan dihapus.')"
-                                >
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm">Batalkan</button>
-                                </form>
-                            @else
-                                <span style="color: var(--text-muted);">-</span>
-                            @endif
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="7" class="table-empty">
-                            Belum ada lamaran terdaftar.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-
-    <div style="margin-top: 16px;">
-        {{ $pendaftaranSaya->links() }}
     </div>
 </section>
 
