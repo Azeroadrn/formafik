@@ -10,6 +10,22 @@
         gap: 16px;
         margin-bottom: 36px;
     }
+    .stats-bar-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .metric-value.is-danger {
+        color: var(--status-danger-text);
+    }
+    @media (max-width: 1024px) {
+        .stats-bar-5 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @media (max-width: 480px) {
+        .stats-bar-5 {
+            grid-template-columns: 1fr;
+        }
+    }
     .stats-bar .metric-value {
         display: block;
     }
@@ -114,15 +130,15 @@
     </p>
 </section>
 
-{{-- STATISTIK GLOBAL (2 BARIS BENTO 4 KOLOM) --}}
+{{-- STATISTIK GLOBAL (2 BARIS BENTO 5 KOLOM) --}}
 <div class="stats-stack">
-    <section class="stats-bar" aria-label="Statistik jumlah pendaftaran">
+    <section class="stats-bar stats-bar-5" aria-label="Statistik status pendaftaran">
         <div class="stats-cell">
             <strong class="metric-value is-indigo">{{ $ringkasanGlobal['total_pendaftaran'] }}</strong>
             <span class="metric-label">Total Pendaftaran</span>
         </div>
         <div class="stats-cell">
-            <strong class="metric-value is-teal">{{ $ringkasanGlobal['berkas_terkirim'] }}</strong>
+            <strong class="metric-value is-blue">{{ $ringkasanGlobal['berkas_terkirim'] }}</strong>
             <span class="metric-label">Berkas Terkirim</span>
         </div>
         <div class="stats-cell">
@@ -130,18 +146,26 @@
             <span class="metric-label">Perlu Revisi</span>
         </div>
         <div class="stats-cell">
-            <strong class="metric-value is-blue">{{ $ringkasanGlobal['total_mahasiswa'] }}</strong>
-            <span class="metric-label">Mahasiswa Terdaftar</span>
+            <strong class="metric-value is-teal">{{ $ringkasanGlobal['diterima'] }}</strong>
+            <span class="metric-label">Diterima</span>
+        </div>
+        <div class="stats-cell">
+            <strong class="metric-value is-danger">{{ $ringkasanGlobal['ditolak'] }}</strong>
+            <span class="metric-label">Ditolak</span>
         </div>
     </section>
 
-    <section class="stats-bar" aria-label="Statistik agregat IPK">
+    <section class="stats-bar stats-bar-5" aria-label="Statistik agregat IPK dan lembaga">
+        <div class="stats-cell">
+            <strong class="metric-value is-blue">{{ $ringkasanGlobal['total_mahasiswa'] }}</strong>
+            <span class="metric-label">Mahasiswa Terdaftar</span>
+        </div>
         <div class="stats-cell">
             <strong class="metric-value">{{ $ringkasanGlobal['total_ormawa'] }}</strong>
             <span class="metric-label">ORMAWA Aktif</span>
         </div>
         <div class="stats-cell">
-            <strong class="metric-value is-blue">{{ number_format($ringkasanGlobal['rata_rata_ipk'] ?? 0, 2) }}</strong>
+            <strong class="metric-value is-indigo">{{ number_format($ringkasanGlobal['rata_rata_ipk'] ?? 0, 2) }}</strong>
             <span class="metric-label">Rata-rata IPK</span>
         </div>
         <div class="stats-cell">

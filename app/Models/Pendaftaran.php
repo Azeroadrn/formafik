@@ -7,6 +7,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Pendaftaran extends Model
 {
+    public const STATUS_TERKIRIM = 'Berkas Terkirim';
+    public const STATUS_REVISI = 'Perlu Revisi';
+    public const STATUS_DITERIMA = 'Diterima';
+    public const STATUS_DITOLAK = 'Ditolak';
+
+    public const STATUSES = [
+        self::STATUS_TERKIRIM,
+        self::STATUS_REVISI,
+        self::STATUS_DITERIMA,
+        self::STATUS_DITOLAK,
+    ];
+
     protected $table = 'pendaftaran';
     protected $primaryKey = 'id';
     public $timestamps = true;
@@ -19,6 +31,7 @@ class Pendaftaran extends Model
         'ipk',
         'file_berkas',
         'status_pendaftaran',
+        'catatan_admin',
     ];
 
     protected function casts(): array

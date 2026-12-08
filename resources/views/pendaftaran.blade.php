@@ -349,24 +349,9 @@
     $namaOrmawa = $ormawa->nama_ormawa;
     $daftarDivisi = array_values(array_filter(array_map('trim', $divisi ?? [])));
     $isBuka = strtolower((string) $ormawa->status_rekrutmen) === 'buka';
-
-    $teksIdentitas = strtolower(($ormawa->kategori ?? '') . ' ' . ($ormawa->nama_ormawa ?? ''));
-
-    if (str_contains($teksIdentitas, 'bem')) {
-        $namaFile = 'formulir_pendafataran_BEM.docx';
-    } elseif (str_contains($teksIdentitas, 'senat')) {
-        $namaFile = 'formulir_pendafataran_SENAT.docx';
-    } elseif (
-        str_contains($teksIdentitas, 'hima') ||
-        str_contains($teksIdentitas, 'himpunan') ||
-        str_contains($teksIdentitas, 'd3s1') ||
-        str_contains($teksIdentitas, 's1si') ||
-        str_contains($teksIdentitas, 'himaif')
-    ) {
-        $namaFile = 'formulir_pendafataran_HIMA.docx';
-    } else {
-        $namaFile = null;
-    }
+    $hasTemplate = \Illuminate\Support\Facades\Route::has('ormawa.template.download') && !empty($ormawa->file_template);
+    $templateFileName = !empty($ormawa->file_template) ? basename($ormawa->file_template) : null;
+    $sudahTerdaftar = $sudahTerdaftar ?? false;
 @endphp
 
 <div class="daftar-page">
@@ -395,6 +380,17 @@
         </span>
     </div>
 
+    @if ($sudahTerdaftar)
+        <div class="alert-error" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" x2="12" y1="8" y2="12"/>
+                <line x1="12" x2="12.01" y1="16" y2="16"/>
+            </svg>
+            <span>Kamu sudah terdaftar pada {{ $namaOrmawa }}. Cek atau kelola lamaranmu di <a href="{{ route('riwayat.index') }}" style="font-weight: 700; text-decoration: underline; color: inherit;">Riwayat Saya</a>.</span>
+        </div>
+    @endif
+
     @if ($errors->any())
         <div class="alert-error" role="alert">
             <ul style="margin: 0; padding-left: 18px;">
@@ -415,23 +411,14 @@
         </div>
 
         <div class="daftar-cta">
-            @if ($namaFile)
-                <a href="{{ asset('templates/' . $namaFile) }}" download="{{ $namaFile }}" class="btn btn-outline" title="Unduh {{ $namaFile }}">
+            @if ($hasTemplate)
+                <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn btn-outline" title="Unduh {{ $templateFileName }}">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/>
                         <line x1="12" x2="12" y1="15" y2="3"/>
                     </svg>
-                    <span>Unduh Template</span>
-                </a>
-            @elseif (\Illuminate\Support\Facades\Route::has('ormawa.template.download') && !empty($ormawa->file_template))
-                <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn btn-outline">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" x2="12" y1="15" y2="3"/>
-                    </svg>
-                    <span>Unduh Template</span>
+                    <span>Unduh Template PDF</span>
                 </a>
             @endif
         </div>
@@ -477,26 +464,11 @@
                     <p class="spec-hint">Unduh, lengkapi dokumen resmi, lalu unggah kembali di bawah.</p>
                 </div>
                 <div class="spec-body">
-                    @if ($namaFile)
+                    @if ($hasTemplate)
                         <div class="template-box">
                             <div class="template-meta">
-                                <span class="template-name">{{ $namaFile }}</span>
-                                <span class="template-note">Dokumen template resmi {{ $namaOrmawa }}</span>
-                            </div>
-                            <a href="{{ asset('templates/' . $namaFile) }}" download="{{ $namaFile }}" class="btn btn-outline btn-sm">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                    <polyline points="7 10 12 15 17 10"/>
-                                    <line x1="12" x2="12" y1="15" y2="3"/>
-                                </svg>
-                                <span>Unduh Berkas</span>
-                            </a>
-                        </div>
-                    @elseif (\Illuminate\Support\Facades\Route::has('ormawa.template.download') && !empty($ormawa->file_template))
-                        <div class="template-box">
-                            <div class="template-meta">
-                                <span class="template-name">Template Pendaftaran {{ $namaOrmawa }}</span>
-                                <span class="template-note">Dokumen resmi persyaratan pendaftaran</span>
+                                <span class="template-name">{{ $templateFileName }}</span>
+                                <span class="template-note">Dokumen template resmi {{ $namaOrmawa }} (PDF)</span>
                             </div>
                             <a href="{{ route('ormawa.template.download', $ormawa->id) }}" class="btn btn-outline btn-sm">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -547,8 +519,10 @@
                                 rows="5"
                                 class="form-control"
                                 placeholder="Ceritakan alasan kamu ingin bergabung dengan {{ $namaOrmawa }}..."
+                                data-char-counter="alasan-counter"
                                 required
                             >{{ old('alasan_bergabung') }}</textarea>
+                            <small id="alasan-counter" class="field-help">0 karakter</small>
                         </div>
 
                         <div class="form-field">
@@ -587,13 +561,16 @@
                             id="file_berkas"
                             class="upload-input"
                             accept=".pdf,.jpg,.jpeg,.png"
+                            data-max-mb="2"
+                            data-allowed-ext="pdf,jpg,jpeg,png"
                             required
                         >
                         <small class="field-help">Format yang didukung: PDF, JPG, JPEG, atau PNG (maks. 2 MB).</small>
-                        <small id="peringatan-file" class="field-error" style="display: none;">
-                            Ukuran file melebihi 2 MB. Silakan pilih file lain.
+                        <small id="peringatan-file" class="field-error" data-file-error style="display: none;">
+                            Ukuran file melebihi 2 MB atau format tidak didukung. Silakan pilih file lain.
                         </small>
-                        <small id="info-file" class="field-success" style="display: none;"></small>
+                        <small id="info-file" class="field-success" data-file-info style="display: none;"></small>
+                        <div class="upload-preview" data-file-preview style="display: none; margin-top: 8px;"></div>
                     </div>
                 </div>
             </section>
@@ -601,7 +578,7 @@
 
         <div class="daftar-actions">
             <a href="{{ route('ormawa.show', $ormawa->id) }}" class="btn btn-outline">Batal</a>
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-primary" data-loading-text="Mengirim...">
                 <span>Kirim Pendaftaran</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14"/>
@@ -611,58 +588,4 @@
         </div>
     </form>
 </div>
-
-<script>
-    const inputFile = document.getElementById('file_berkas');
-    const peringatanFile = document.getElementById('peringatan-file');
-    const infoFile = document.getElementById('info-file');
-    const inputIpk = document.getElementById('ipk');
-    const peringatanIpk = document.getElementById('peringatan-ipk');
-    const formPendaftaran = document.getElementById('form-pendaftaran');
-
-    const maksimalUkuran = 2 * 1024 * 1024; // 2 MB
-
-    inputFile.addEventListener('change', function () {
-        const file = this.files[0];
-
-        peringatanFile.style.display = 'none';
-        infoFile.style.display = 'none';
-
-        if (!file) return;
-
-        if (file.size > maksimalUkuran) {
-            peringatanFile.style.display = 'block';
-            this.value = '';
-        } else {
-            infoFile.textContent = 'File siap diunggah (' +
-                (file.size / (1024 * 1024)).toFixed(2) + ' MB)';
-            infoFile.style.display = 'block';
-        }
-    });
-
-    inputIpk.addEventListener('input', function () {
-        const nilai = parseFloat(this.value);
-        if (this.value !== '' && (isNaN(nilai) || nilai < 0 || nilai > 4)) {
-            peringatanIpk.style.display = 'block';
-        } else {
-            peringatanIpk.style.display = 'none';
-        }
-    });
-
-    formPendaftaran.addEventListener('submit', function (event) {
-        const file = inputFile.files[0];
-        const nilaiIpk = parseFloat(inputIpk.value);
-
-        if (file && file.size > maksimalUkuran) {
-            event.preventDefault();
-            peringatanFile.style.display = 'block';
-            inputFile.value = '';
-        }
-
-        if (isNaN(nilaiIpk) || nilaiIpk < 0 || nilaiIpk > 4) {
-            event.preventDefault();
-            peringatanIpk.style.display = 'block';
-        }
-    });
-</script>
 @endsection
