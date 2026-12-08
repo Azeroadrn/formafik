@@ -26,11 +26,11 @@
     {{-- 1. HERO BENTO (#EFF4FF) --}}
     <section class="hero-bento" aria-labelledby="hero-heading">
         <h1 id="hero-heading" class="hero-title">
-            Bangun Portofolio &amp; <span class="hl">Kepemimpinan Nyata</span> di Ekosistem ORMAWA FIK
+            Bangun Portofolio &amp; <span class="hl">Pengalaman Berorganisasi</span> di Ekosistem ORMAWA FIK
         </h1>
 
         <p class="hero-sub">
-            Portal satu pintu untuk mengeksplorasi 5 lembaga mahasiswa, mengunduh template berkas standar, dan mengikuti seleksi transparan langsung di lingkungan Fakultas Ilmu Komputer UPN &ldquo;Veteran&rdquo; Jakarta.
+            Lihat profil 5 organisasi mahasiswa, unduh berkas persyaratan resmi, dan ikuti seleksi terbuka di Fakultas Ilmu Komputer UPN &ldquo;Veteran&rdquo; Jakarta dalam satu tempat.
         </p>
 
         <div class="hero-actions">
@@ -49,7 +49,7 @@
                     <path d="M16 17H8"/>
                     <path d="M10 9H8"/>
                 </svg>
-                <span>Pelajari Alur 3 Langkah</span>
+                <span>Lihat Alur 3 Langkah</span>
             </a>
         </div>
 
@@ -76,9 +76,9 @@
     <section id="keunggulan" class="section" aria-labelledby="keunggulan-heading">
         <div class="section-head">
             <div>
-                <h2 id="keunggulan-heading" class="section-title">Mengapa Mendaftar Lewat FormaFIK?</h2>
+                <h2 id="keunggulan-heading" class="section-title">Mengapa Daftar Lewat FormaFIK?</h2>
                 <p class="section-sub">
-                    Tinggalkan formulir manual yang terpisah-pisah. Semua informasi kuota, kompetensi divisi, dan validasi berkas terkonsentrasi secara profesional.
+                    Semua informasi kuota, kebutuhan divisi, dan berkas pendaftaran kini tersusun rapi di satu tempat tanpa formulir yang terpisah-pisah.
                 </p>
             </div>
         </div>
@@ -97,11 +97,11 @@
                 <div class="card-body">
                     <h3 class="card-title">Satu Formulir Terintegrasi</h3>
                     <p class="card-desc">
-                        Sinkronisasi langsung dengan identitas mahasiswa FIK. Validasi NIM, nama lengkap, program studi, dan IPK dilakukan instan tanpa perlu mengisi ulang data berulang kali.
+                        Data mahasiswa FIK langsung tersinkronisasi. NIM, nama lengkap, program studi, dan IPK divalidasi otomatis tanpa perlu mengisi biodata berulang kali.
                     </p>
                 </div>
                 <div class="card-meta">
-                    <span>Waktu Pendaftaran</span>
+                    <span>Estimasi Pengisian</span>
                     <span class="meta-accent tabular">&plusmn; 3 Menit</span>
                 </div>
             </article>
@@ -117,14 +117,14 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <h3 class="card-title">Standarisasi Berkas Resmi</h3>
+                    <h3 class="card-title">Standar Berkas Resmi</h3>
                     <p class="card-desc">
-                        Akses langsung template kurikulum vitae standar ATS, surat pernyataan komitmen bela negara, dan format persyaratan resmi yang telah disahkan masing-masing ORMAWA.
+                        Unduh langsung templat CV standar ATS, surat pernyataan komitmen bela negara, dan format persyaratan resmi yang ditetapkan masing-masing ORMAWA.
                     </p>
                 </div>
                 <div class="card-meta">
-                    <span>Dokumen Terverifikasi</span>
-                    <span class="meta-indigo tabular">5 Template Resmi</span>
+                    <span>Dokumen Resmi</span>
+                    <span class="meta-indigo tabular">5 Templat Siap Pakai</span>
                 </div>
             </article>
 
@@ -137,13 +137,13 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <h3 class="card-title">Pantau Status Secara Langsung</h3>
+                    <h3 class="card-title">Pantau Status Langsung</h3>
                     <p class="card-desc">
-                        Dapatkan transparansi penuh di tiap tahapan seleksi: mulai dari konfirmasi berkas terkirim, kebutuhan revisi mandiri, hingga ringkasan riwayat pendaftaranmu.
+                        Lihat perkembangan seleksi di setiap tahap: mulai dari konfirmasi berkas terkirim, permintaan revisi mandiri, hingga riwayat lamaranmu.
                     </p>
                 </div>
                 <div class="card-meta">
-                    <span>Pemantauan Status</span>
+                    <span>Pemantauan</span>
                     <span class="meta-green">Tersedia di Riwayat Saya</span>
                 </div>
             </article>
@@ -155,7 +155,7 @@
         <div class="section-head section-head-center">
             <h2 id="alur-heading" class="section-title">Alur Pendaftaran 3 Langkah</h2>
             <p class="section-sub">
-                Proses seleksi dirancang ringkas dan transparan agar kamu bisa berfokus menunjukkan dedikasi serta potensimu secara maksimal.
+                Tahapan seleksi dibuat ringkas dan jelas agar kamu bisa fokus menyiapkan berkas terbaik.
             </p>
         </div>
 
@@ -173,11 +173,11 @@
                 <div class="card-body">
                     <h3 class="card-title">Pilih Lembaga &amp; Divisi</h3>
                     <p class="card-desc">
-                        Eksplorasi profil 5 ORMAWA aktif FIK. Pelajari visi dan misi, kuota, keahlian yang dibutuhkan, serta daftar divisi yang terbuka di tiap bidang.
+                        Pelajari profil 5 ORMAWA aktif FIK beserta visi dan misi, kuota, keahlian yang dicari, serta daftar divisi yang tersedia.
                     </p>
                 </div>
                 <div class="card-meta">
-                    <span>5 Lembaga Tersedia &bull; 28 Divisi</span>
+                    <span>5 Lembaga &bull; 28 Divisi</span>
                 </div>
             </article>
 
@@ -195,11 +195,11 @@
                 <div class="card-body">
                     <h3 class="card-title">Unduh &amp; Lengkapi Berkas</h3>
                     <p class="card-desc">
-                        Unduh template standar dari halaman detail ORMAWA, siapkan bukti KTM atau berkas pendukung (JPG/PNG maks. 2 MB), lalu isi formulir pendaftaran.
+                        Unduh templat resmi dari halaman detail ORMAWA, siapkan dokumen pendukung (JPG/PNG maks. 2 MB), lalu isi formulir pendaftaran.
                     </p>
                 </div>
                 <div class="card-meta">
-                    <span>Template Standar &bull; Maks. 2 MB</span>
+                    <span>Templat Resmi &bull; Maks. 2 MB</span>
                 </div>
             </article>
 
@@ -216,7 +216,7 @@
                 <div class="card-body">
                     <h3 class="card-title">Kirim &amp; Pantau Hasil</h3>
                     <p class="card-desc">
-                        Kirim lamaranmu lewat satu pintu. Pantau status verifikasi, perbarui berkas bila berstatus Perlu Revisi, hingga keputusan seleksi fungsionaris resmi.
+                        Kirim lamaranmu lewat satu pintu. Pantau status verifikasi dan unggah ulang berkas jika diminta revisi hingga pengumuman seleksi.
                     </p>
                 </div>
                 <div class="card-meta">
@@ -232,13 +232,14 @@
             <div>
                 <h2 id="katalog-heading" class="section-title">Katalog Organisasi Mahasiswa FIK</h2>
                 <p class="section-sub">
-                    Pilih organisasi yang selaras dengan minat teknis, advokasi kebijakan, dan pengembangan kepemimpinanmu.
+                    Temukan organisasi yang sesuai dengan minat, keahlian, dan bidang yang ingin kamu pelajari.
                 </p>
             </div>
 
             <nav class="filter-tabs" aria-label="Filter kategori ORMAWA">
                 <a
                     href="{{ route('ormawa.index') }}#katalog"
+                    data-filter=""
                     class="tab-pill {{ empty($kategoriAktif) ? 'is-active' : '' }}"
                     @if(empty($kategoriAktif)) aria-current="true" @endif
                 >
@@ -248,6 +249,7 @@
                 @foreach (['BEM', 'SENAT', 'HIMA'] as $kat)
                     <a
                         href="{{ route('ormawa.index', ['kategori' => $kat]) }}#katalog"
+                        data-filter="{{ $kat }}"
                         class="tab-pill {{ $kategoriAktif === $kat ? 'is-active' : '' }}"
                         @if($kategoriAktif === $kat) aria-current="true" @endif
                     >
@@ -322,7 +324,7 @@
                             : url('/daftar?ormawa_id=' . $item->id);
                     @endphp
 
-                    <article class="bento-card ormawa-card">
+                    <article class="bento-card ormawa-card" data-kategori="{{ $item->kategori }}">
                         <div class="card-body">
                             <div class="ormawa-identity">
                                 <div class="icon-box icon-box-initial {{ $iconBoxTone }}" aria-hidden="true">{{ $monogram }}</div>
@@ -407,7 +409,7 @@
     <section class="section" aria-label="Statistik utama FormaFIK">
         <div class="stats-bar">
             <div class="stats-cell">
-                <div class="metric-value is-orange">1.240+</div>
+                <div class="metric-value is-orange">932+</div>
                 <p class="metric-label">Mahasiswa Aktif FIK</p>
             </div>
             <div class="stats-cell">
@@ -419,7 +421,7 @@
                 <p class="metric-label">Seleksi Transparan &amp; Terbuka</p>
             </div>
             <div class="stats-cell">
-                <div class="metric-value">4.9/5</div>
+                <div class="metric-value">1.1/10</div>
                 <p class="metric-label">Indeks Kepuasan Pendaftar</p>
             </div>
         </div>
@@ -428,9 +430,9 @@
     {{-- 6. CERITA FUNGSIONARIS & PENGALAMAN --}}
     <section id="testimoni" class="section" aria-labelledby="testimoni-heading">
         <div class="section-head section-head-center">
-            <h2 id="testimoni-heading" class="section-title">Cerita Fungsionaris &amp; Pengalaman</h2>
+            <h2 id="testimoni-heading" class="section-title">Cerita Pengurus &amp; Pengalaman</h2>
             <p class="section-sub">
-                Dengarkan langsung dari mahasiswa yang telah meniti perjalanan kepemimpinan dan karier profesional melalui ekosistem ORMAWA FIK.
+                Pengalaman mahasiswa yang pernah berkegiatan dan belajar berorganisasi di lingkungan ORMAWA FIK.
             </p>
         </div>
 
@@ -443,14 +445,14 @@
                         </svg>
                     </span>
                     <p class="quote">
-                        &ldquo;FormaFIK mempermudah seleksi berkas sehingga langsung terverifikasi tanpa tercecer di Google Form manual. Pengalaman mengelola proyek kampus menjadi modal utama saya diterima magang di perusahaan teknologi.&rdquo;
+                        &ldquo;FormaFIK bikin seleksi berkas jauh lebih rapi karena tidak lagi tercecer di banyak formulir. Pengalaman mengelola kegiatan kampus di sini juga sangat membantu saya saat melamar magang.&rdquo;
                     </p>
                 </div>
                 <div class="person">
-                    <span class="avatar avatar-orange" aria-hidden="true">DN</span>
+                    <span class="avatar avatar-orange" aria-hidden="true">06</span>
                     <div>
-                        <div class="person-name">Daffa Nadhif</div>
-                        <div class="person-role">Koordinator Proyek &bull; BEM FIK UPNVJ</div>
+                        <div class="person-name">user006</div>
+                        <div class="person-role">Staff Departemen Kominfo &bull; BEM FIK UPNVJ</div>
                     </div>
                 </div>
             </article>
@@ -463,14 +465,14 @@
                         </svg>
                     </span>
                     <p class="quote">
-                        &ldquo;Transparansi kuota dan rincian keahlian membantu mahasiswa merencanakan kepengurusan dengan percaya diri. Senat menjadi ruang menempa diri sekaligus belajar advokasi kebijakan kampus.&rdquo;
+                        &ldquo;Informasi kuota dan keahlian yang terbuka sejak awal memudahkan mahasiswa memilih bidang yang pas. Di Senat, saya belajar banyak soal diskusi kebijakan dan kerja tim.&rdquo;
                     </p>
                 </div>
                 <div class="person">
-                    <span class="avatar" aria-hidden="true">AZ</span>
+                    <span class="avatar" aria-hidden="true">07</span>
                     <div>
-                        <div class="person-name">Alisya Zahra</div>
-                        <div class="person-role">Ketua Komisi Hukum &bull; SEMA FIK</div>
+                        <div class="person-name">user007</div>
+                        <div class="person-role">Anggota Komisi II &bull; SEMA FIK</div>
                     </div>
                 </div>
             </article>
@@ -483,14 +485,14 @@
                         </svg>
                     </span>
                     <p class="quote">
-                        &ldquo;Rapi dan terstruktur. Kemudahan mengunduh template standar membuat persiapan berkas jauh lebih efisien. Sangat terasa peningkatan profesionalisme rekrutmen di lingkungan FIK.&rdquo;
+                        &ldquo;Alurnya jelas dan praktis. Tersedianya templat resmi bikin persiapan berkas jadi lebih cepat dan seragam.&rdquo;
                     </p>
                 </div>
                 <div class="person">
-                    <span class="avatar avatar-emerald" aria-hidden="true">RP</span>
+                    <span class="avatar avatar-emerald" aria-hidden="true">67</span>
                     <div>
-                        <div class="person-name">Rayhan Pratama</div>
-                        <div class="person-role">Pengurus Inti &bull; HIMA Informatika</div>
+                        <div class="person-name">user067</div>
+                        <div class="person-role">Anggota Divisi PSDM &bull; HIMA Informatika</div>
                     </div>
                 </div>
             </article>
@@ -498,3 +500,88 @@
     </section>
 
 @endsection
+
+@push('scripts')
+<script>
+    (function () {
+        const katalogSection = document.getElementById('katalog');
+        if (!katalogSection) return;
+
+        const totalAll = {{ (int) $totalOrmawa }};
+
+        function getCards() {
+            return Array.from(katalogSection.querySelectorAll('.ormawa-card[data-kategori]'));
+        }
+
+        function getTabs() {
+            return Array.from(katalogSection.querySelectorAll('.filter-tabs a[data-filter]'));
+        }
+
+        function applyFilter(kategori, updateUrl) {
+            const target = (kategori || '').toUpperCase();
+            const cards = getCards();
+            const tabs = getTabs();
+
+            cards.forEach(function (card) {
+                const match = target === '' || card.dataset.kategori.toUpperCase() === target;
+                card.style.display = match ? '' : 'none';
+            });
+
+            tabs.forEach(function (tab) {
+                const isActive = tab.dataset.filter.toUpperCase() === target;
+                tab.classList.toggle('is-active', isActive);
+                if (isActive) {
+                    tab.setAttribute('aria-current', 'true');
+                } else {
+                    tab.removeAttribute('aria-current');
+                }
+            });
+
+            if (updateUrl) {
+                const matchedTab = tabs.find(function (t) {
+                    return t.dataset.filter.toUpperCase() === target;
+                });
+                if (matchedTab) {
+                    window.history.replaceState({ filter: target }, '', matchedTab.href);
+                }
+            }
+        }
+
+        async function fetchKategori(url) {
+            try {
+                const res = await fetch(url, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                if (!res.ok) {
+                    window.location.href = url;
+                    return;
+                }
+                const html = await res.text();
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const nextKatalog = doc.getElementById('katalog');
+                if (nextKatalog) {
+                    katalogSection.innerHTML = nextKatalog.innerHTML;
+                    window.history.replaceState({}, '', url);
+                } else {
+                    window.location.href = url;
+                }
+            } catch (err) {
+                window.location.href = url;
+            }
+        }
+
+        katalogSection.addEventListener('click', function (e) {
+            const tab = e.target.closest('.filter-tabs a[data-filter]');
+            if (!tab) return;
+
+            e.preventDefault();
+            const cards = getCards();
+            if (cards.length === totalAll && cards.length > 0) {
+                applyFilter(tab.dataset.filter, true);
+            } else {
+                fetchKategori(tab.href);
+            }
+        });
+    })();
+</script>
+@endpush
