@@ -127,7 +127,7 @@ class DatabaseSeeder extends Seeder
         $ormawas[3]->keahlian()->syncWithoutDetaching([$keahlians[1]->id, $keahlians[4]->id, $keahlians[6]->id]);
         $ormawas[4]->keahlian()->syncWithoutDetaching([$keahlians[0]->id, $keahlians[2]->id, $keahlians[7]->id]);
 
-        // 3. Seed 1 Akun Admin + 67 Data Mahasiswa FIK UPNVJ (Angkatan 2025)
+        // 3. Seed 1 Akun Admin + 68 Data Mahasiswa FIK UPNVJ (1 Demo Kosong + 67 Pendaftar)
         User::updateOrCreate(
             ['email' => 'admin@upnvj.ac.id'],
             [
@@ -193,6 +193,7 @@ class DatabaseSeeder extends Seeder
             ['nim' => '2510511124', 'name' => 'Muhammad Hanif Ataulhaqq'],
             ['nim' => '2510511125', 'name' => 'Ahmad Kafka Lutfian'],
             ['nim' => '2510511126', 'name' => 'Paulus Parlindungan Sihotang'],
+            ['nim' => '2510511127', 'name' => 'Raka Pratama Nugraha'],
             ['nim' => '2510511128', 'name' => 'Farrel Gerardo Purba'],
             ['nim' => '2510511129', 'name' => 'Fatah Adnan Prasetianto'],
             ['nim' => '2510511130', 'name' => 'Bryan Poda Panjaitan'],
@@ -208,12 +209,12 @@ class DatabaseSeeder extends Seeder
             ['nim' => '2510511140', 'name' => 'Bayu Aji Prakoso'],
         ];
 
-        $users = [];
+        $usersByNim = [];
         foreach ($daftarMahasiswa as $mhs) {
             $prodi = str_starts_with($mhs['nim'], '2510514') ? 'S1 Sains Data' : 'S1 Informatika';
             $isDemoMahasiswa = $mhs['nim'] === '2510514033';
 
-            $users[] = User::updateOrCreate(
+            $usersByNim[$mhs['nim']] = User::updateOrCreate(
                 ['nim' => $mhs['nim']],
                 [
                     'name' => $mhs['name'],
@@ -225,31 +226,114 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 4. Seed 45 Baris Data Pendaftaran (Idempoten & Memenuhi Syarat >= 40 Baris)
-        $divisiSample = ['Kominfo', 'PSDM', 'Ekraf', 'Komisi I', 'Medkominfo', 'Departemen MEDKOM', 'Departemen Pendidikan'];
-        $count = 0;
+        // 4. Seed Data Pendaftaran (Idempoten: 67 Mahasiswa Terdaftar / 72 Pendaftaran)
+        // - Akun demo 2510514033 dikosongkan (0 pendaftaran) untuk demo daftar dari awal.
+        // - 5 rekan seproject masing-masing mendaftar ke 2 ORMAWA (10 pendaftaran).
+        // - 62 mahasiswa lainnya masing-masing mendaftar ke 1 ORMAWA (62 pendaftaran).
+        $demoNim = '2510514033';
+        $sampleBerkas = 'berkas-pendaftaran/contoh_berkas_pendaftaran.pdf';
 
-        foreach ($users as $uIdx => $user) {
-            foreach ($ormawas as $oIdx => $ormawa) {
-                if ($count >= 45) {
-                    break 2;
-                }
+        // Pastikan akun demo bersih tanpa pendaftaran saat seeding
+        if (isset($usersByNim[$demoNim])) {
+            Pendaftaran::where('user_id', $usersByNim[$demoNim]->id)->delete();
+        }
 
-                // Kombinasi unik (user_id, ormawa_id) agar menghasilkan tepat 45 pendaftaran unik
-                if (($uIdx + $oIdx) % 3 !== 0) {
-                    $count++;
-                    Pendaftaran::updateOrCreate(
-                        ['user_id' => $user->id, 'ormawa_id' => $ormawa->id],
-                        [
-                            'divisi_pilihan' => $divisiSample[($uIdx + $oIdx) % count($divisiSample)],
-                            'alasan_bergabung' => "Ingin berkontribusi aktif dan mengembangkan kompetensi organisasi di {$ormawa->nama_ormawa} (Data #{$count}).",
-                            'ipk' => round(3.15 + (($count % 80) / 100), 2),
-                            'file_berkas' => "berkas_pendaftar/berkas_{$user->nim}_ormawa{$ormawa->id}.pdf",
-                            'status_pendaftaran' => $count % 5 === 0 ? 'Perlu Revisi' : 'Berkas Terkirim',
-                        ]
-                    );
-                }
+        $divisiPerOrmawa = [];
+        foreach ($ormawas as $oIdx => $ormawa) {
+            $divisiPerOrmawa[$oIdx] = array_values(array_filter(array_map(
+                'trim',
+                explode(',', (string) $ormawa->divisi_tersedia)
+            )));
+        }
+
+        // 4a. 5 Rekan Seproject -> masing-masing 2 ORMAWA
+        $rekanSeproject = [
+            '2510514030' => [
+                ['ormawa_idx' => 0, 'divisi' => 'Kominfo', 'ipk' => 3.84, 'status' => 'Diterima', 'catatan' => 'Berkas lengkap dan memenuhi kualifikasi divisi Kominfo.', 'alasan' => 'Ingin berkontribusi mengembangkan media digital dan sistem informasi di BEM FIK UPNVJ.'],
+                ['ormawa_idx' => 2, 'divisi' => 'Medkominfo', 'ipk' => 3.84, 'status' => 'Perlu Revisi', 'catatan' => 'Mohon lampirkan KRS semester berjalan terbaru pada berkas PDF.', 'alasan' => 'Tertarik mengelola publikasi kegiatan dan inovasi teknologi bersama HMIF UPNVJ.'],
+            ],
+            '2510514023' => [
+                ['ormawa_idx' => 1, 'divisi' => 'Komisi I', 'ipk' => 3.79, 'status' => 'Diterima', 'catatan' => 'Esai legislasi sangat baik, lolos tahap administrasi.', 'alasan' => 'Ingin aktif dalam penyusunan aspirasi dan fungsi legislasi mahasiswa di Senat FIK.'],
+                ['ormawa_idx' => 0, 'divisi' => 'PSDM', 'ipk' => 3.79, 'status' => 'Berkas Terkirim', 'catatan' => null, 'alasan' => 'Bersemangat membantu pengembangan potensi dan kaderisasi mahasiswa FIK UPNVJ.'],
+            ],
+            '2510514004' => [
+                ['ormawa_idx' => 3, 'divisi' => 'Departemen MEDKOM', 'ipk' => 3.88, 'status' => 'Diterima', 'catatan' => 'Portofolio dan kelengkapan berkas sangat baik.', 'alasan' => 'Ingin mengasah komunikasi kreatif dan dokumentasi program kerja di HMS1 SI.'],
+                ['ormawa_idx' => 0, 'divisi' => 'Ekraf', 'ipk' => 3.88, 'status' => 'Perlu Revisi', 'catatan' => 'Mohon perjelas rencana kontribusi pada surat komitmen.', 'alasan' => 'Tertarik mengembangkan program ekonomi kreatif dan kewirausahaan mahasiswa di BEM FIK.'],
+            ],
+            '2510514026' => [
+                ['ormawa_idx' => 4, 'divisi' => 'Departemen PSDM', 'ipk' => 3.72, 'status' => 'Berkas Terkirim', 'catatan' => null, 'alasan' => 'Ingin berperan dalam pembinaan sumber daya mahasiswa di HMD3 SI UPNVJ.'],
+                ['ormawa_idx' => 1, 'divisi' => 'Komisi II', 'ipk' => 3.72, 'status' => 'Diterima', 'catatan' => 'Memenuhi persyaratan administrasi Senat Mahasiswa FIK.', 'alasan' => 'Tertarik mendukung pengawasan program kerja kemahasiswaan secara transparan di Senat FIK.'],
+            ],
+            '2510514024' => [
+                ['ormawa_idx' => 2, 'divisi' => 'PSDM', 'ipk' => 3.81, 'status' => 'Berkas Terkirim', 'catatan' => null, 'alasan' => 'Ingin memperkuat solidaritas dan pengembangan kompetensi anggota HMIF UPNVJ.'],
+                ['ormawa_idx' => 3, 'divisi' => 'Departemen PSDM', 'ipk' => 3.81, 'status' => 'Ditolak', 'catatan' => 'Kuota divisi tujuan untuk prodi terkait sudah terpenuhi pada gelombang ini.', 'alasan' => 'Ingin belajar manajemen organisasi dan kaderisasi lintas program studi di HMS1 SI.'],
+            ],
+        ];
+
+        foreach ($rekanSeproject as $nim => $registrations) {
+            if (! isset($usersByNim[$nim])) {
+                continue;
             }
+            $user = $usersByNim[$nim];
+
+            foreach ($registrations as $reg) {
+                $ormawa = $ormawas[$reg['ormawa_idx']];
+                Pendaftaran::updateOrCreate(
+                    ['user_id' => $user->id, 'ormawa_id' => $ormawa->id],
+                    [
+                        'divisi_pilihan' => $reg['divisi'],
+                        'alasan_bergabung' => $reg['alasan'],
+                        'ipk' => $reg['ipk'],
+                        'file_berkas' => $sampleBerkas,
+                        'status_pendaftaran' => $reg['status'],
+                        'catatan_admin' => $reg['catatan'],
+                    ]
+                );
+            }
+        }
+
+        // 4b. 62 Mahasiswa Lainnya -> masing-masing 1 ORMAWA (total 67 mahasiswa terdaftar)
+        $dummyIdx = 0;
+        foreach ($usersByNim as $user) {
+            $nim = (string) $user->nim;
+            if ($nim === $demoNim || array_key_exists($nim, $rekanSeproject)) {
+                continue;
+            }
+
+            $oIdx = $dummyIdx % count($ormawas);
+            $ormawa = $ormawas[$oIdx];
+            $divisiList = $divisiPerOrmawa[$oIdx];
+            $divisiPilihan = $divisiList[$dummyIdx % count($divisiList)];
+            $ipk = round(3.05 + (($dummyIdx * 7) % 88) / 100, 2);
+
+            $mod = $dummyIdx % 10;
+            if ($mod === 2 || $mod === 7) {
+                $status = 'Diterima';
+                $catatan = 'Selamat! Berkas administrasi telah lolos verifikasi.';
+            } elseif ($mod === 5) {
+                $status = 'Perlu Revisi';
+                $catatan = 'Mohon lengkapi tanda tangan pada formulir pendaftaran.';
+            } elseif ($mod === 9) {
+                $status = 'Ditolak';
+                $catatan = 'Belum memenuhi persyaratan minimal pada periode seleksi ini.';
+            } else {
+                $status = 'Berkas Terkirim';
+                $catatan = null;
+            }
+
+            Pendaftaran::updateOrCreate(
+                ['user_id' => $user->id, 'ormawa_id' => $ormawa->id],
+                [
+                    'divisi_pilihan' => $divisiPilihan,
+                    'alasan_bergabung' => "Ingin berkontribusi aktif, memperluas relasi, dan mengembangkan kompetensi organisasi di {$ormawa->nama_ormawa} pada divisi {$divisiPilihan}.",
+                    'ipk' => $ipk,
+                    'file_berkas' => $sampleBerkas,
+                    'status_pendaftaran' => $status,
+                    'catatan_admin' => $catatan,
+                ]
+            );
+
+            $dummyIdx++;
         }
     }
 }
