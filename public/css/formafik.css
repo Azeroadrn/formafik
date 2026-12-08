@@ -1556,3 +1556,587 @@ nav[role="navigation"] > div:first-child > span { color: #94A3B8; cursor: not-al
     [class^="btn-"]:hover .icon-arrow,
     .btn-icon:hover { transform: none; }
 }
+
+/* =========================================================================
+   16. Admin Pendaftar, Filter Bar, Pagination, Alert Close & Upload Preview
+   ========================================================================= */
+.alert-success,
+.alert-error {
+    position: relative;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.alert-dismissing {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+.alert-close {
+    margin-left: auto;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    opacity: 0.72;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.alert-close:hover {
+    opacity: 1;
+    background: rgba(15, 23, 42, 0.06);
+}
+
+.admin-pendaftar-page {
+    padding-bottom: 56px;
+}
+
+.page-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 24px;
+}
+
+.page-head-title {
+    margin: 0 0 6px;
+    font-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1.15;
+}
+
+.page-head-sub {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.filter-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 20px;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-field {
+    flex: 1 1 190px;
+    min-width: 0;
+}
+
+.filter-field-search {
+    flex: 2 1 260px;
+}
+
+.filter-input,
+.filter-select {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-button);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
+}
+
+.filter-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.table-actions form {
+    margin: 0;
+    display: inline-flex;
+}
+
+/* Custom Pagination (Zero CDN) */
+.ff-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.ff-pagination-info {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.ff-pagination-info strong {
+    color: var(--text-primary);
+}
+
+.ff-pagination-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.ff-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-button);
+    background: var(--bg-surface);
+    color: var(--text-strong);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+a.ff-page-link:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-text);
+    background: var(--color-primary-tint);
+}
+
+.ff-page-item.is-active .ff-page-link {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+.ff-page-item.is-disabled .ff-page-link {
+    opacity: 0.48;
+    cursor: not-allowed;
+    background: var(--bg-bento-subtle);
+}
+
+/* Upload Preview & Validation Messages */
+.field-error {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--status-danger-text);
+}
+
+.field-success {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--status-success-text);
+}
+
+.upload-preview-img {
+    display: block;
+    max-width: 220px;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: var(--radius-inner);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+}
+
+.upload-preview-pdf {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: var(--radius-inner);
+    background: var(--color-indigo-tint);
+    border: 1px solid #C7D2FE;
+    color: var(--color-tertiary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+/* =========================================================================
+   17. Badge Danger, Tabel Admin Tanpa Scroll Samping, Status Select,
+       Catatan Admin, Modal & Inline Editor ORMAWA
+   ========================================================================= */
+.badge-danger {
+    background: var(--status-danger-bg);
+    color: var(--status-danger-text);
+    border: 1px solid var(--status-danger-border);
+}
+
+.btn-xs {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+    border-radius: 8px;
+}
+
+/* Tabel Admin Proporsional (0% horizontal scroll di desktop) */
+.table-wrap-fit {
+    overflow-x: visible;
+}
+
+.admin-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 13px 12px;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+.admin-table .col-no { width: 44px; text-align: center; }
+.admin-table .col-mhs { width: 27%; }
+.admin-table .col-ormawa { width: 23%; }
+.admin-table .col-ipk { width: 64px; text-align: center; }
+.admin-table .col-status { width: 24%; }
+.admin-table .col-aksi { width: 132px; }
+
+.cell-title {
+    display: block;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.35;
+}
+
+.cell-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.cell-email {
+    word-break: break-all;
+}
+
+.status-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-select {
+    min-height: 30px;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.status-select:focus {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+.status-select.is-terkirim {
+    background: var(--status-info-bg);
+    color: var(--status-info-text);
+    border-color: var(--status-info-border);
+}
+
+.status-select.is-revisi {
+    background: var(--status-warning-bg);
+    color: var(--status-warning-text);
+    border-color: var(--status-warning-border);
+}
+
+.status-select.is-diterima {
+    background: var(--status-success-bg);
+    color: var(--status-success-text);
+    border-color: var(--status-success-border);
+}
+
+.status-select.is-ditolak {
+    background: var(--status-danger-bg);
+    color: var(--status-danger-text);
+    border-color: var(--status-danger-border);
+}
+
+.note-trigger {
+    background: transparent;
+    border: 0;
+    padding: 2px 4px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-indigo-accent);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.note-trigger:hover {
+    color: var(--color-primary-text);
+}
+
+.cell-note {
+    margin: 6px 0 0;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: var(--bg-bento-subtle);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    line-height: 1.45;
+}
+
+.admin-note-box {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 8px 0 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-inner);
+    background: var(--color-primary-tint);
+    border: 1px solid var(--color-primary-border);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.admin-note-box strong {
+    color: var(--color-primary-text);
+    font-size: 0.8rem;
+}
+
+/* Inline Editor ORMAWA (Admin) */
+.edit-ormawa-panel {
+    padding: 28px 32px !important;
+    border-color: var(--color-indigo-soft) !important;
+    margin-bottom: 28px;
+}
+
+.edit-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.edit-panel-head h2 {
+    margin: 0 0 4px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.edit-panel-head p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.ormawa-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.edit-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+.edit-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* Interactive Chip Editor (Divisi & Proker) */
+.chip-editor {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-inner);
+    padding: 12px;
+    background: var(--bg-canvas);
+}
+
+.chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.chip-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--color-indigo-tint);
+    border: 1px solid #C7D2FE;
+    color: var(--color-tertiary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(49, 46, 129, 0.12);
+    color: var(--color-tertiary);
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.chip-remove:hover {
+    background: var(--status-danger-solid);
+    color: #FFFFFF;
+}
+
+.chip-add-row {
+    display: flex;
+    gap: 8px;
+}
+
+.chip-add-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Modal Catatan Admin */
+.ff-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(2px);
+}
+
+.ff-modal-backdrop[hidden] {
+    display: none !important;
+}
+
+.ff-modal-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+    overflow: hidden;
+}
+
+.ff-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.ff-modal-head h2 {
+    margin: 0 0 2px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.ff-modal-head p {
+    margin: 0;
+    font-size: 0.84rem;
+}
+
+.ff-modal-close {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.ff-modal-close:hover {
+    color: var(--text-primary);
+}
+
+.ff-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 24px 24px;
+}
+
+.ff-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 6px;
+}
+
+@media (max-width: 900px) {
+    .table-wrap-fit {
+        overflow-x: auto;
+    }
+    .admin-table {
+        table-layout: auto;
+        min-width: 720px;
+    }
+    .edit-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
