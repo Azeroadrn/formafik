@@ -5,7 +5,7 @@
 <div class="pendaftaran-page">
 
     <!-- HEADER HALAMAN -->
-    <section class="pendaftaran-header" style="margin-bottom: 24px;">
+    <section class="pendaftaran-header" style="margin-bottom: 48px;">
         <h1 style="text-align: left;">
             Riwayat & Revisi
             <span>Pendaftaran</span>
@@ -33,6 +33,87 @@
                         <li>{{ $error }}</li>
                     @endforeach
                 </ul>
+            </section>
+        @endif
+
+        @if($riwayat->isNotEmpty())
+            <section aria-labelledby="pembatalan-heading" style="margin-bottom: 8px;">
+                <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+                    <div>
+                        <h2 id="pembatalan-heading" style="margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary);">
+                            Lamaran Saya 
+                        </h2>
+                        <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">
+                            Batalkan lamaran yang berstatus <strong>Berkas Terkirim</strong> jika ingin menarik pendaftaran.
+                        </p>
+                    </div>
+                    <span class="badge badge-neutral">{{ $riwayat->count() }} lamaran</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>ORMAWA &amp; Divisi</th>
+                                <th>IPK</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                                <th>Berkas</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($riwayat as $item)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>
+                                        <strong style="display: block; color: var(--text-primary);">{{ $item->ormawa->nama_ormawa ?? 'ORMAWA' }}</strong>
+                                        <span style="display: block; margin-top: 2px; font-size: 0.78rem; color: var(--text-muted);">Divisi: {{ $item->divisi_pilihan ?? '-' }}</span>
+                                    </td>
+                                    <td><span class="mono">{{ $item->ipk !== null ? number_format($item->ipk, 2) : '-' }}</span></td>
+                                    <td>{{ $item->created_at ? $item->created_at->format('d M Y') : '-' }}</td>
+                                    <td>
+                                        @if($item->status_pendaftaran === 'Berkas Terkirim')
+                                            <span class="badge badge-success">Berkas Terkirim</span>
+                                        @elseif($item->status_pendaftaran === 'Perlu Revisi')
+                                            <span class="badge badge-warning">Perlu Revisi</span>
+                                        @else
+                                            <span class="badge badge-neutral">{{ $item->status_pendaftaran ?? '-' }}</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @if($item->file_berkas)
+                                            <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($item->file_berkas) }}"
+                                               class="btn btn-outline btn-sm"
+                                               target="_blank" rel="noopener noreferrer">
+                                                Lihat Berkas
+                                            </a>
+                                        @else
+                                            <span style="color: var(--text-muted);">-</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @if($item->status_pendaftaran === 'Berkas Terkirim')
+                                            <form
+                                                action="{{ route('pendaftaran.destroy', $item->id) }}"
+                                                method="POST"
+                                                style="margin: 0; display: inline-flex;"
+                                                onsubmit="return confirm('Apakah kamu yakin ingin membatalkan pendaftaran ke {{ addslashes($item->ormawa->nama_ormawa ?? 'ORMAWA ini') }}? Data dan berkas yang sudah diunggah akan dihapus.')"
+                                            >
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-sm">Batalkan</button>
+                                            </form>
+                                        @else
+                                            <span style="color: var(--text-muted);">-</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </section>
         @endif
 
