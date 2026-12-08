@@ -19,12 +19,6 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/ormawa/{id}', [OrmawaController::class, 'show'])->name('ormawa.show');
 
-Route::post('/ormawa/{id}/keahlian/attach', [OrmawaController::class, 'attachKeahlian'])
-    ->name('ormawa.keahlian.attach');
-
-Route::delete('/ormawa/{id}/keahlian/{keahlianId}', [OrmawaController::class, 'detachKeahlian'])
-    ->name('ormawa.keahlian.detach');
-
 Route::get('/ormawa/{id}/template/download', [OrmawaController::class, 'downloadTemplate'])
     ->name('ormawa.template.download');
 
@@ -46,7 +40,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/riwayat/{id}/revisi', [RiwayatController::class, 'updateRevisi'])
         ->name('riwayat.revisi');
 
-    // Ringkasan statistik agregat, pembatalan, & Query Log (Arkaan)
+    // Pengelolaan keahlian ORMAWA (khusus admin)
+    Route::post('/ormawa/{id}/keahlian/attach', [OrmawaController::class, 'attachKeahlian'])
+        ->name('ormawa.keahlian.attach');
+
+    Route::delete('/ormawa/{id}/keahlian/{keahlianId}', [OrmawaController::class, 'detachKeahlian'])
+        ->name('ormawa.keahlian.detach');
+
+    // Ringkasan statistik agregat, pembatalan, & Query Log (khusus admin)
     Route::get('/ringkasan', [PendaftaranController::class, 'ringkasan'])
         ->name('ringkasan');
 
