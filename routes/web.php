@@ -5,6 +5,7 @@ use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\OrmawaController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\RiwayatController;
+use App\Http\Controllers\Admin\AdminPendaftaranController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [OrmawaController::class, 'index'])->name('ormawa.index');
@@ -50,6 +51,18 @@ Route::middleware('auth')->group(function () {
     // Ringkasan statistik agregat, pembatalan, & Query Log (khusus admin)
     Route::get('/ringkasan', [PendaftaranController::class, 'ringkasan'])
         ->name('ringkasan');
+
+    // Data seluruh pendaftar ORMAWA (khusus admin)
+    Route::get('/admin/pendaftaran', [AdminPendaftaranController::class, 'index'])
+    ->name('admin.pendaftaran.index');
+
+    // Menghapus pendaftaran (khusus admin)
+    Route::delete('/admin/pendaftaran/{id}', [AdminPendaftaranController::class, 'destroy'])
+    ->name('admin.pendaftaran.destroy');
+
+    // Melihat berkas pendaftaran (khusus admin)
+    Route::get('/admin/pendaftaran/{id}/berkas', [AdminPendaftaranController::class, 'lihatBerkas'])
+    ->name('admin.pendaftaran.berkas');
 
     // Pembatalan pendaftaran (Arkaan)
     Route::delete('/pendaftaran/{id}', [PendaftaranController::class, 'destroy'])
