@@ -33,44 +33,54 @@
    composer install
    ```
 
-3. **Konfigurasi Environment (`.env`)**
-   Salin berkas `.env.example` menjadi `.env` dan buat *application key*:
+3. **Buat Database & Konfigurasi Environment (`.env`)**
+   - Buat database kosong bernama **`db_formafik`** di MySQL / phpMyAdmin.
+   - Salin `.env.example` menjadi `.env` lalu buat *application key*:
+     ```bash
+     cp .env.example .env
+     php artisan key:generate
+     ```
+     *(Pengguna Windows PowerShell dapat menggunakan `Copy-Item .env.example .env`).*
+   - Sesuaikan konfigurasi database MySQL berikut di dalam berkas `.env`:
+     ```env
+     DB_CONNECTION=mysql
+     DB_HOST=127.0.0.1
+     DB_PORT=3306
+     DB_DATABASE=db_formafik
+     DB_USERNAME=root
+     DB_PASSWORD=
+     ```
+   - *(Opsional)* Tambahkan konfigurasi Google OAuth hanya jika ingin menguji tombol **Login Google UPNVJ** (jalur login email & kata sandi lokal tetap berjalan normal tanpa internet maupun kunci API ini):
+     ```env
+     GOOGLE_CLIENT_ID=your-google-client-id
+     GOOGLE_CLIENT_SECRET=your-google-client-secret
+     GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
+     ADMIN_EMAILS=emailmu@mahasiswa.upnvj.ac.id
+     ```
+
+4. **Aktifkan Storage Link**
    ```bash
-   cp .env.example .env
-   php artisan key:generate
+   php artisan storage:link
    ```
-   *(Pengguna Windows PowerShell dapat menggunakan `Copy-Item .env.example .env`).*
+   *(Menghubungkan `public/storage` ke `storage/app/public` agar template PDF dan berkas pendaftar dapat diunduh serta ditampilkan).*
 
-   Buat database kosong bernama `db_formafik` di MySQL/phpMyAdmin, lalu sesuaikan konfigurasi berikut di dalam `.env`:
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=db_formafik
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-
-   ```env
-   GOOGLE_CLIENT_ID=your-google-client-id
-   GOOGLE_CLIENT_SECRET=your-google-client-secret
-   GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
-   ADMIN_EMAILS=emailmu@mahasiswa.upnvj.ac.id
-   ```
-
-4. **Migrasi & Seeding Database**
+5. **Migrasi & Seeding Database**
    ```bash
    php artisan migrate:fresh --seed
    ```
+   Perintah ini membuat 5 tabel utama (`users`, `ormawa`, `pendaftaran`, `keahlian`, `ormawa_keahlian`) beserta data awal **67 mahasiswa pendaftar** (**72 baris pendaftaran**).
 
-5. **Aktifkan Storage Link & Jalankan Server**
+6. **Jalankan Server Lokal**
    ```bash
-   php artisan storage:link
    php artisan serve
    ```
-   Buka aplikasi melalui peramban di **`http://127.0.0.1:8000`**.
+   Akses aplikasi melalui peramban di **`http://127.0.0.1:8000`**.
 
-### Akun Uji Coba dari Sisi Admin & Mahasiswa
+### Akun Uji Coba Lokal (Tanpa Google OAuth / Offline)
 
-- **Admin:** `admin@upnvj.ac.id` - Kata Sandi: `password`
-- **Mahasiswa** : `2510514033@mahasiswa.upnvj.ac.id` - Kata Sandi: `password`
+- **Admin** *(kelola detail ORMAWA, keahlian M:N, `/admin/pendaftaran`, & `/ringkasan`)*:
+  - Email: `admin@upnvj.ac.id`
+  - Kata Sandi: `password`
+- **Mahasiswa Demo** *(0 lamaran awal untuk uji alur daftar dari nol, `/riwayat`, revisi, & pembatalan)*:
+  - Email: `2510514033@mahasiswa.upnvj.ac.id`
+  - Kata Sandi: `password`
