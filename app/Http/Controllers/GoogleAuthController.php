@@ -44,10 +44,9 @@ class GoogleAuthController extends Controller
         $user->prodi ??= 'Belum Diisi';
         $user->angkatan ??= $this->guessAngkatan($parsedNim) ?? (int) date('Y');
 
-        // Jika tabel users di repo kamu punya kolom 'role', aktifkan baris di bawah ini:
-        // $user->role = $role;
+        // Set role default untuk akun baru/lama (admin jika terdaftar di ADMIN_EMAILS)
+        $user->role = $role === 'admin' ? 'admin' : ($user->role ?: 'mahasiswa');
 
-        $user->password ??= Hash::make(Str::random(40));
         $user->email_verified_at ??= now();
         $user->save();
 

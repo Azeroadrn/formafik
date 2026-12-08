@@ -19,6 +19,7 @@ class User extends Authenticatable
         'nim',
         'name',
         'email',
+        'role',
         'google_id',
         'password',
         'prodi',
@@ -42,5 +43,10 @@ class User extends Authenticatable
     public function pendaftaran(): HasMany
     {
         return $this->hasMany(Pendaftaran::class, 'user_id');
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 }

@@ -50,6 +50,14 @@
    DB_PASSWORD=
    ```
 
+   *(Opsional — hanya jika ingin menguji fitur Login Google UPNVJ, tambahkan juga konfigurasi berikut di `.env`; login email & password standar tetap berjalan tanpa konfigurasi ini):*
+   ```env
+   GOOGLE_CLIENT_ID=your-google-client-id
+   GOOGLE_CLIENT_SECRET=your-google-client-secret
+   GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
+   ADMIN_EMAILS=emailmu@mahasiswa.upnvj.ac.id
+   ```
+
 4. **Migrasi & Seeding Database (Idempoten - 45 Data Pendaftaran)**
    ```bash
    php artisan migrate:fresh --seed

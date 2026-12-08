@@ -523,29 +523,33 @@
         </div>
 
         <div>
-            <form action="{{ route('ormawa.keahlian.attach', $ormawa->id) }}" method="POST" class="skill-form">
-                @csrf
-                <select name="keahlian_id" id="keahlian_id" class="skill-select" aria-label="Pilih keahlian untuk ditambahkan" required>
-                    <option value="">-- Pilih keahlian yang mau ditambahkan --</option>
-                    @foreach ($semuaKeahlian as $keahlian)
-                        <option value="{{ $keahlian->id }}" {{ old('keahlian_id') == $keahlian->id ? 'selected' : '' }}>
-                            {{ $keahlian->nama_keahlian }}
-                        </option>
-                    @endforeach
-                </select>
-                <button type="submit" class="btn btn-primary">Tambah Keahlian</button>
-            </form>
+            @if (auth()->check() && auth()->user()->isAdmin())
+                <form action="{{ route('ormawa.keahlian.attach', $ormawa->id) }}" method="POST" class="skill-form">
+                    @csrf
+                    <select name="keahlian_id" id="keahlian_id" class="skill-select" aria-label="Pilih keahlian untuk ditambahkan" required>
+                        <option value="">-- Pilih keahlian yang mau ditambahkan --</option>
+                        @foreach ($semuaKeahlian as $keahlian)
+                            <option value="{{ $keahlian->id }}" {{ old('keahlian_id') == $keahlian->id ? 'selected' : '' }}>
+                                {{ $keahlian->nama_keahlian }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <button type="submit" class="btn btn-primary">Tambah Keahlian</button>
+                </form>
+            @endif
 
             @if ($ormawa->keahlian->count() > 0)
                 <ul class="skill-rows">
                     @foreach ($ormawa->keahlian as $keahlian)
                         <li class="skill-row">
                             <span class="skill-name">{{ $keahlian->nama_keahlian }}</span>
-                            <form action="{{ route('ormawa.keahlian.detach', [$ormawa->id, $keahlian->id]) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn-detach-clean">Hapus</button>
-                            </form>
+                            @if (auth()->check() && auth()->user()->isAdmin())
+                                <form action="{{ route('ormawa.keahlian.detach', [$ormawa->id, $keahlian->id]) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-detach-clean">Hapus</button>
+                                </form>
+                            @endif
                         </li>
                     @endforeach
                 </ul>

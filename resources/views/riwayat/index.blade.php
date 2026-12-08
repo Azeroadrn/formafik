@@ -115,13 +115,15 @@
             </section>
         @empty
             <section class="pendaftaran-card card">
-                <h3>Belum Ada Riwayat Pendaftaran</h3>
-                <p class="card-desc">
+                <h3 style="margin: 0 0 8px;">Belum Ada Riwayat Pendaftaran</h3>
+                <p class="card-desc" style="margin: 0 0 18px;">
                     Kamu belum mendaftar ke organisasi mahasiswa mana pun.
                 </p>
-                <a href="{{ route('ormawa.index') }}" class="btn-primary">
-                    Lihat Daftar ORMAWA
-                </a>
+                <div>
+                    <a href="{{ route('ormawa.index') }}#katalog" class="btn btn-primary">
+                        Lihat Katalog Ormawa
+                    </a>
+                </div>
             </section>
         @endforelse
 
