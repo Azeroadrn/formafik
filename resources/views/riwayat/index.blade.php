@@ -112,6 +112,21 @@
                         </button>
                     </div>
                 </form>
+
+                @if($item->status_pendaftaran === 'Berkas Terkirim')
+                    <form
+                        action="{{ route('pendaftaran.destroy', $item->id) }}"
+                        method="POST"
+                        style="margin-top: 12px;"
+                        onsubmit="return confirm('Apakah kamu yakin ingin membatalkan pendaftaran ke {{ addslashes($item->ormawa->nama_ormawa ?? 'ORMAWA ini') }}?')"
+                    >
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Batalkan Pendaftaran
+                        </button>
+                    </form>
+                @endif
             </section>
         @empty
             <section class="pendaftaran-card card">
