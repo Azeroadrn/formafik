@@ -40,8 +40,7 @@
      cp .env.example .env
      php artisan key:generate
      ```
-     *(Pengguna Windows PowerShell dapat menggunakan `Copy-Item .env.example .env`).*
-   - Sesuaikan konfigurasi database MySQL berikut di dalam berkas `.env`:
+     
      ```env
      DB_CONNECTION=mysql
      DB_HOST=127.0.0.1
@@ -50,7 +49,7 @@
      DB_USERNAME=root
      DB_PASSWORD=
      ```
-   - *(Opsional)* Tambahkan konfigurasi Google OAuth hanya jika ingin menguji tombol **Login Google UPNVJ** (jalur login email & kata sandi lokal tetap berjalan normal tanpa internet maupun kunci API ini):
+     
      ```env
      GOOGLE_CLIENT_ID=your-google-client-id
      GOOGLE_CLIENT_SECRET=your-google-client-secret
@@ -76,7 +75,7 @@
    ```
    Akses aplikasi melalui peramban di **`http://127.0.0.1:8000`**.
 
-### Akun Uji Coba Lokal (Tanpa Google OAuth / Offline)
+### Akun Demonstrasi (Admin & Mahasiswa)
 
 - **Admin** *(kelola detail ORMAWA, keahlian M:N, `/admin/pendaftaran`, & `/ringkasan`)*:
   - Email: `admin@upnvj.ac.id`
@@ -84,3 +83,16 @@
 - **Mahasiswa Demo** *(0 lamaran awal untuk uji alur daftar dari nol, `/riwayat`, revisi, & pembatalan)*:
   - Email: `2510514033@mahasiswa.upnvj.ac.id`
   - Kata Sandi: `password`
+
+  ## Kontribusi Anggota
+
+| No | Nama Lengkap | NIM | Pembagian Fitur | Bagian yang Dikerjakan |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 *(Ketua)* | Daffa Nadhif Javier | `2510514030` | `fitur/daffa-riwayatrevisi` | Halaman `/riwayat` (Tabel Lamaran Saya, Paginasi `paginate(10)`, Tampil Catatan Admin, & Form Revisi *Pre-filled* dengan Ganti Berkas PDF/JPG/PNG maks. 2 MB) |
+| 2 | Daffa Adriansyah | `2510514033` | `fitur/adrian-beranda` | Setup Repo, Migrasi 5 Tabel + Status/Catatan Admin, Seeder 67 Pendaftar (72 Data), Layout UI & *Design System*, Katalog & Filter Kategori.
+| 3 | Anjaanie Mafaaza Sahilah | `2510514023` | `fitur/anjaanie-profilunduh` | Detail ORMAWA, Relasi M:N (`attach`/`detach` Keahlian khusus Admin), & Unduh 5 Template Berkas PDF Resmi |
+| 4 | Aina Wanda Rahmaliya | `2510514004` | `fitur/aina-pendaftaran` | Form Pendaftaran, Validasi *Server-Side* (`Rule::unique` anti-duplikat), Upload Berkas (PDF/JPG/PNG maks. 2 MB), serta Halaman Admin Data Pendaftar (`/admin/pendaftaran`, Filter/Cari NIM, Ubah 4 Status & Catatan Admin) |
+| 5 | Arkaan Syukur | `2510514026` | `fitur/arkaan-pembatalan` | Pembatalan / Hapus Data (`DELETE` + `confirm()` & Hapus File Storage), serta Halaman `/ringkasan` Agregat Eloquent (`count`, `avg`, `min`, `max`, `withCount/Avg/Min/Max`) |
+| 6 | Joannes De Britto L | `2510514024` | `fitur/joan-login` | Login Email/Password Lokal & Google OAuth, Logout, *Remember Me*, Helper Role `isAdmin()`, & Proteksi `middleware('auth')` |
+
+  
