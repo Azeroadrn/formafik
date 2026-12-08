@@ -34,12 +34,15 @@
                     <li>
                         <a href="{{ $homeUrl }}" class="nav-link" @if(request()->routeIs('ormawa.index') || request()->is('/')) aria-current="page" @endif>Beranda</a>
                     </li>
-                    <li>
-                        <a href="{{ $riwayatUrl }}" class="nav-link" @if(request()->routeIs('riwayat.*')) aria-current="page" @endif>Riwayat Saya</a>
-                    </li>
-                    <li>
-                        <a href="{{ $ringkasanUrl }}" class="nav-link" @if(request()->routeIs('ringkasan')) aria-current="page" @endif>Ringkasan</a>
-                    </li>
+                    @if(Auth::user()?->isAdmin())
+                        <li>
+                            <a href="{{ $ringkasanUrl }}" class="nav-link" @if(request()->routeIs('ringkasan')) aria-current="page" @endif>Ringkasan</a>
+                        </li>
+                    @else
+                        <li>
+                            <a href="{{ $riwayatUrl }}" class="nav-link" @if(request()->routeIs('riwayat.*')) aria-current="page" @endif>Riwayat Saya</a>
+                        </li>
+                    @endif
                 </ul>
             @endauth
 
@@ -47,8 +50,8 @@
                 @auth
                     <span class="nim-pill" title="{{ Auth::user()->name }}">
                         <span class="nim-dot" aria-hidden="true"></span>
-                        <span class="sr-only">Masuk sebagai {{ Auth::user()->name }}, NIM</span>
-                        {{ Auth::user()->nim ?? Auth::user()->name }}
+                        <span class="sr-only">Masuk sebagai {{ Auth::user()->name }}</span>
+                        {{ Auth::user()?->isAdmin() ? 'Admin' : (Auth::user()->nim ?? Auth::user()->name) }}
                     </span>
                     <form action="{{ $logoutUrl }}" method="POST">
                         @csrf
