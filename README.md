@@ -2,13 +2,10 @@
 
 **FormaFIK** adalah portal informasi organisasi mahasiswa dan pendaftaran seleksi terbuka di Fakultas Ilmu Komputer UPN "Veteran" Jakarta (**BEM FIK**, **Senat Mahasiswa FIK**, **HMIF**, **HMS1 SI**, dan **HMD3 SI**).
 
-**Mata Kuliah:** Pemrograman Web (`SDT124303`) — S1 Sains Data FIK UPNVJ  
+**Mata Kuliah:** Pemrograman Web (`SDT124303`) S1 Sains Data FIK UPNVJ  
 **Dosen Pengampu:** Muhammad Panji Muslim, S.Pd., M.Kom
 
 ---
-
-## Tampilan Landing Page
-
 ![Tampilan Landing Page FormaFIK](docs/images/landing-page.png)
 
 ---
@@ -54,7 +51,6 @@
    DB_PASSWORD=
    ```
 
-   *(Opsional — hanya jika ingin menguji Login Google UPNVJ; login email & password standar tetap berjalan tanpa konfigurasi ini):*
    ```env
    GOOGLE_CLIENT_ID=your-google-client-id
    GOOGLE_CLIENT_SECRET=your-google-client-secret
@@ -74,7 +70,7 @@
    ```
    Buka aplikasi melalui peramban di **`http://127.0.0.1:8000`**.
 
-### Akun Uji Coba (Seeder)
+### Akun Uji Coba dari Sisi Admin & Mahasiswa
 
-- **Admin:** `admin@upnvj.ac.id` | Kata Sandi: `password`
-- **Mahasiswa Demo** *(0 lamaran awal untuk uji daftar dari nol)*: `2510514033@mahasiswa.upnvj.ac.id` | Kata Sandi: `password`
+- **Admin:** `admin@upnvj.ac.id` - Kata Sandi: `password`
+- **Mahasiswa** : `2510514033@mahasiswa.upnvj.ac.id` - Kata Sandi: `password`
