@@ -58,7 +58,7 @@
    ADMIN_EMAILS=emailmu@mahasiswa.upnvj.ac.id
    ```
 
-4. **Migrasi & Seeding Database (Idempoten - 45 Data Pendaftaran)**
+4. **Migrasi & Seeding Database (Idempoten - 67 Mahasiswa Pendaftar / 72 Baris Pendaftaran)**
    ```bash
    php artisan migrate:fresh --seed
    ```
@@ -72,8 +72,8 @@
 
    **Akun Uji Coba (Seeder):**
    - **Admin** *(kelola keahlian ORMAWA & `/ringkasan`)*: `admin@upnvj.ac.id` | Kata Sandi: `password`
-   - **Mahasiswa Demo** *(daftar, `/riwayat`, revisi & pembatalan)*: `2510514033@mahasiswa.upnvj.ac.id` | Kata Sandi: `password`
-   - *(66 akun mahasiswa lain pada seeder memiliki `password = null` dan hanya masuk melalui Login Google UPNVJ.)*
+   - **Mahasiswa Demo** *(mulai kosong/0 lamaran untuk demo daftar dari awal, `/riwayat`, revisi & pembatalan)*: `2510514033@mahasiswa.upnvj.ac.id` | Kata Sandi: `password`
+   - *(67 akun mahasiswa lain pada seeder telah terisi data pendaftaran contoh — termasuk 5 rekan proyek dengan masing-masing 2 ORMAWA — dengan `password = null` untuk Login Google UPNVJ.)*
 
 ---
 
@@ -85,7 +85,7 @@
 | 2 | Daffa Adriansyah | `2510514033` | `fitur/adrian-beranda` | Setup Repo, Migration, Model, Seeder, Master Layout Blade & Katalog |
 | 3 | Anjaanie Mafaaza Sahilah | `2510514023` | `fitur/anjaanie-profilunduh` | Detail ORMAWA, Relasi M:N (`attach`/`detach`) & Download Template |
 | 4 | Aina Wanda Rahmaliya | `2510514004` | `fitur/aina-pendaftaran` | Form Pendaftaran, Validasi *Server-Side* & Upload Gambar |
-| 5 | Arkaan Syukur | `2510514026` | `fitur/arkaan-pembatalan` | Hapus Data (`DELETE` + `confirm()`), Ringkasan Agregat & Query Log |
+| 5 | Arkaan Syukur | `2510514026` | `fitur/arkaan-pembatalan` | Hapus Data (`DELETE` + `confirm()`) & Ringkasan Statistik Agregat |
 | 6 | Joannes De Britto L | `2510514024` | `fitur/joan-login` | Login, Register, Logout, *Remember Me* & Proteksi *Middleware* `auth` |
 
 ---

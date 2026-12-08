@@ -1556,3 +1556,233 @@ nav[role="navigation"] > div:first-child > span { color: #94A3B8; cursor: not-al
     [class^="btn-"]:hover .icon-arrow,
     .btn-icon:hover { transform: none; }
 }
+
+/* =========================================================================
+   16. Admin Pendaftar, Filter Bar, Pagination, Alert Close & Upload Preview
+   ========================================================================= */
+.alert-success,
+.alert-error {
+    position: relative;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.alert-dismissing {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+.alert-close {
+    margin-left: auto;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    opacity: 0.72;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.alert-close:hover {
+    opacity: 1;
+    background: rgba(15, 23, 42, 0.06);
+}
+
+.admin-pendaftar-page {
+    padding-bottom: 56px;
+}
+
+.page-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 24px;
+}
+
+.page-head-title {
+    margin: 0 0 6px;
+    font-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1.15;
+}
+
+.page-head-sub {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.filter-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 20px;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-field {
+    flex: 1 1 190px;
+    min-width: 0;
+}
+
+.filter-field-search {
+    flex: 2 1 260px;
+}
+
+.filter-input,
+.filter-select {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-button);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
+}
+
+.filter-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.table-actions form {
+    margin: 0;
+    display: inline-flex;
+}
+
+/* Custom Pagination (Zero CDN) */
+.ff-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.ff-pagination-info {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.ff-pagination-info strong {
+    color: var(--text-primary);
+}
+
+.ff-pagination-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.ff-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-button);
+    background: var(--bg-surface);
+    color: var(--text-strong);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+a.ff-page-link:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-text);
+    background: var(--color-primary-tint);
+}
+
+.ff-page-item.is-active .ff-page-link {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+.ff-page-item.is-disabled .ff-page-link {
+    opacity: 0.48;
+    cursor: not-allowed;
+    background: var(--bg-bento-subtle);
+}
+
+/* Upload Preview & Validation Messages */
+.field-error {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--status-danger-text);
+}
+
+.field-success {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--status-success-text);
+}
+
+.upload-preview-img {
+    display: block;
+    max-width: 220px;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: var(--radius-inner);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+}
+
+.upload-preview-pdf {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: var(--radius-inner);
+    background: var(--color-indigo-tint);
+    border: 1px solid #C7D2FE;
+    color: var(--color-tertiary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}

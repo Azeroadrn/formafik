@@ -48,21 +48,21 @@ Route::middleware('auth')->group(function () {
     Route::delete('/ormawa/{id}/keahlian/{keahlianId}', [OrmawaController::class, 'detachKeahlian'])
         ->name('ormawa.keahlian.detach');
 
-    // Ringkasan statistik agregat, pembatalan, & Query Log (khusus admin)
+    // Ringkasan statistik agregat (khusus admin)
     Route::get('/ringkasan', [PendaftaranController::class, 'ringkasan'])
         ->name('ringkasan');
 
     // Data seluruh pendaftar ORMAWA (khusus admin)
     Route::get('/admin/pendaftaran', [AdminPendaftaranController::class, 'index'])
-    ->name('admin.pendaftaran.index');
+        ->name('admin.pendaftaran.index');
 
     // Menghapus pendaftaran (khusus admin)
     Route::delete('/admin/pendaftaran/{id}', [AdminPendaftaranController::class, 'destroy'])
-    ->name('admin.pendaftaran.destroy');
+        ->name('admin.pendaftaran.destroy');
 
     // Melihat berkas pendaftaran (khusus admin)
     Route::get('/admin/pendaftaran/{id}/berkas', [AdminPendaftaranController::class, 'lihatBerkas'])
-    ->name('admin.pendaftaran.berkas');
+        ->name('admin.pendaftaran.berkas');
 
     // Pembatalan pendaftaran (Arkaan)
     Route::delete('/pendaftaran/{id}', [PendaftaranController::class, 'destroy'])

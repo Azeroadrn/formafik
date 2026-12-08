@@ -6,32 +6,62 @@ use App\Models\Ormawa;
 use App\Models\Pendaftaran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class PendaftaranController extends Controller
 {
     // Menampilkan form pendaftaran
     public function create(Request $request)
     {
+        if (! $request->filled('ormawa_id')) {
+            return redirect()
+                ->to(route('ormawa.index') . '#katalog')
+                ->with('error', 'Silakan pilih ORMAWA terlebih dahulu sebelum mendaftar.');
+        }
+
         $ormawa = Ormawa::findOrFail($request->ormawa_id);
         $divisi = explode(',', $ormawa->divisi_tersedia);
+        $sudahTerdaftar = auth()->user()
+            ->pendaftaran()
+            ->where('ormawa_id', $ormawa->id)
+            ->exists();
 
-        return view('pendaftaran', compact('ormawa', 'divisi'));
+        return view('pendaftaran', compact('ormawa', 'divisi', 'sudahTerdaftar'));
     }
 
     // Menyimpan pendaftaran baru
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'ormawa_id' => 'required|exists:ormawa,id',
+            'ormawa_id' => [
+                'required',
+                'exists:ormawa,id',
+                Rule::unique('pendaftaran', 'ormawa_id')
+                    ->where(fn ($query) => $query->where('user_id', auth()->id())),
+            ],
             'divisi_pilihan' => 'required|string|max:100',
             'alasan_bergabung' => 'required|string',
             'ipk' => 'required|numeric|min:0|max:4',
             'file_berkas' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
         ], [
+            'ormawa_id.unique' => 'Kamu sudah terdaftar pada ORMAWA ini.',
+            'divisi_pilihan.required' => 'Divisi pilihan wajib dipilih.',
+            'alasan_bergabung.required' => 'Alasan bergabung wajib diisi.',
+            'ipk.required' => 'Nilai IPK wajib diisi.',
+            'ipk.numeric' => 'Nilai IPK harus berupa angka.',
+            'ipk.min' => 'Nilai IPK minimal 0.00.',
+            'ipk.max' => 'Nilai IPK maksimal 4.00.',
             'file_berkas.required' => 'Berkas pendaftaran wajib diunggah.',
             'file_berkas.mimes' => 'Format file harus PDF, JPG, JPEG, atau PNG.',
             'file_berkas.max' => 'Ukuran file tidak boleh lebih dari 2 MB.',
         ]);
+
+        $ormawa = Ormawa::findOrFail($validated['ormawa_id']);
+        if (strtolower((string) $ormawa->status_rekrutmen) !== 'buka') {
+            return back()
+                ->withInput()
+                ->with('error', 'Rekrutmen untuk ORMAWA ini sedang ditutup.');
+        }
 
         $path = $request->file('file_berkas')
             ->store('berkas-pendaftaran', 'public');
@@ -97,7 +127,10 @@ class PendaftaranController extends Controller
 
         if (
             $pendaftaran->file_berkas &&
-            Storage::disk('public')->exists($pendaftaran->file_berkas)
+            Storage::disk('public')->exists($pendaftaran->file_berkas) &&
+            ! Pendaftaran::where('id', '!=', $pendaftaran->id)
+                ->where('file_berkas', $pendaftaran->file_berkas)
+                ->exists()
         ) {
             Storage::disk('public')->delete($pendaftaran->file_berkas);
         }
