@@ -54,6 +54,10 @@ class OrmawaController extends Controller
 
     public function attachKeahlian(Request $request, $id)
     {
+        if (! auth()->user()?->isAdmin()) {
+            abort(403, 'Akses khusus admin.');
+        }
+
         $validated = $request->validate([
             'keahlian_id' => ['required', 'integer', 'exists:keahlian,id'],
         ]);
@@ -68,6 +72,10 @@ class OrmawaController extends Controller
 
     public function detachKeahlian($id, $keahlianId)
     {
+        if (! auth()->user()?->isAdmin()) {
+            abort(403, 'Akses khusus admin.');
+        }
+
         $ormawa = Ormawa::findOrFail($id);
         $ormawa->keahlian()->detach($keahlianId);
 

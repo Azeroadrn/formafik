@@ -51,9 +51,13 @@ class PendaftaranController extends Controller
             ->with('success', 'Pendaftaran berhasil dikirim.');
     }
 
-    // Menampilkan ringkasan agregat pendaftaran
+    // Menampilkan ringkasan agregat pendaftaran (khusus admin)
     public function ringkasan()
     {
+        if (! auth()->user()?->isAdmin()) {
+            abort(403, 'Halaman ringkasan hanya dapat diakses oleh admin.');
+        }
+
         $user = auth()->user();
 
         $ringkasanGlobal = [
