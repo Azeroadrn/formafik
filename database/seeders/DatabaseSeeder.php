@@ -127,71 +127,100 @@ class DatabaseSeeder extends Seeder
         $ormawas[3]->keahlian()->syncWithoutDetaching([$keahlians[1]->id, $keahlians[4]->id, $keahlians[6]->id]);
         $ormawas[4]->keahlian()->syncWithoutDetaching([$keahlians[0]->id, $keahlians[2]->id, $keahlians[7]->id]);
 
-        // 3. Seed 6 Akun Anggota Tim (Angkatan 2025) + Mahasiswa Dummy (Total 25 User)
-        $anggotaTim = [
-            ['nim' => '2510514030', 'name' => 'Daffa Nadhif Javier', 'prodi' => 'S1 Sains Data', 'angkatan' => '2025'],
-            ['nim' => '2510514033', 'name' => 'Daffa Adriansyah', 'prodi' => 'S1 Sains Data', 'angkatan' => '2025'],
-            ['nim' => '2510514023', 'name' => 'Anjaanie Mafaaza Sahilah', 'prodi' => 'S1 Sains Data', 'angkatan' => '2025'],
-            ['nim' => '2510514004', 'name' => 'Aina Wanda Rahmaliya', 'prodi' => 'S1 Sains Data', 'angkatan' => '2025'],
-            ['nim' => '2510514026', 'name' => 'Arkaan Syukur', 'prodi' => 'S1 Sains Data', 'angkatan' => '2025'],
-            ['nim' => '2510514024', 'name' => 'Joannes De Britto L', 'prodi' => 'S1 Sains Data', 'angkatan' => '2025'],
+        // 3. Seed 1 Akun Admin + 67 Data Mahasiswa FIK UPNVJ (Angkatan 2025)
+        User::updateOrCreate(
+            ['email' => 'admin@upnvj.ac.id'],
+            [
+                'nim' => 'Admin',
+                'name' => 'Admin',
+                'role' => 'admin',
+                'password' => $passwordHash,
+            ]
+        );
+
+        $daftarMahasiswa = [
+            ['nim' => '2510514030', 'name' => 'Daffa Nadhif Javier'],
+            ['nim' => '2510514033', 'name' => 'Daffa Adriansyah'],
+            ['nim' => '2510514023', 'name' => 'Anjaanie Mafaaza Sahilah'],
+            ['nim' => '2510514004', 'name' => 'Aina Wanda Rahmaliya'],
+            ['nim' => '2510514026', 'name' => 'Arkaan Syukur'],
+            ['nim' => '2510514024', 'name' => 'Joannes De Britto Luther'],
+            ['nim' => '2510514014', 'name' => 'Ivan Fransiscus'],
+            ['nim' => '2510514006', 'name' => 'Nindira Adiarty'],
+            ['nim' => '2510514008', 'name' => 'Bramantyo Danadyaksa Wibawanto'],
+            ['nim' => '2510514015', 'name' => 'Christinna Bata'],
+            ['nim' => '2510514017', 'name' => 'Muhammad Arkan Ryanto'],
+            ['nim' => '2510514001', 'name' => 'Muhammad Attar Rahman'],
+            ['nim' => '2510514002', 'name' => 'Nazla Aliza Pasya'],
+            ['nim' => '2510514003', 'name' => 'Nayshila Nesvy Syahbana'],
+            ['nim' => '2510514005', 'name' => 'Fitri Aulia'],
+            ['nim' => '2510514007', 'name' => 'Benaya Alexander Manuel'],
+            ['nim' => '2510514009', 'name' => 'Misya Adina'],
+            ['nim' => '2510514010', 'name' => 'Jelli Wanti Eriska Pardosi'],
+            ['nim' => '2510514011', 'name' => 'Raissa Ariya Antya'],
+            ['nim' => '2510514012', 'name' => 'Ziohamdan Putra Yudhana'],
+            ['nim' => '2510514013', 'name' => 'Annidya Nazwa Chiloschista'],
+            ['nim' => '2510514016', 'name' => 'Sadewo Ahza Hasiqghani'],
+            ['nim' => '2510514018', 'name' => 'Khayla Oksyasuni Al Asis'],
+            ['nim' => '2510514019', 'name' => 'Khairista Akemi Suryana'],
+            ['nim' => '2510514020', 'name' => 'Nabilah Nur Aisyah Nugroho'],
+            ['nim' => '2510514021', 'name' => 'Satrio Radithya Prayata'],
+            ['nim' => '2510514022', 'name' => 'Narendra Putra Bhaskoro'],
+            ['nim' => '2510514025', 'name' => 'Muhammad Farand Danendra'],
+            ['nim' => '2510514027', 'name' => 'Fairuz Assegaf'],
+            ['nim' => '2510514028', 'name' => 'Ananda Darryl Putra Ardianti'],
+            ['nim' => '2510514029', 'name' => 'Aulia Adzkia Rahmah'],
+            ['nim' => '2510514031', 'name' => 'Muhammad Diyar Razaqa Aditya'],
+            ['nim' => '2510514032', 'name' => 'Abimanyu Daffa Saputra'],
+            ['nim' => '2510514034', 'name' => 'Irsyad Fadhil'],
+            ['nim' => '2510511107', 'name' => 'Rehanaya Syahfitri'],
+            ['nim' => '2510511108', 'name' => 'Daffa Naufal Zuhdi'],
+            ['nim' => '2510511109', 'name' => 'Ahmad Daffa Mayasya'],
+            ['nim' => '2510511110', 'name' => 'Rayhan Awal Athaillah'],
+            ['nim' => '2510511111', 'name' => 'Theodore Roosevelt'],
+            ['nim' => '2510511112', 'name' => 'Hafizh Maulana Al Ghifary'],
+            ['nim' => '2510511113', 'name' => 'Muhammad Firmansyah'],
+            ['nim' => '2510511114', 'name' => 'Muhammad Azzam Al Hannan'],
+            ['nim' => '2510511115', 'name' => 'Adiva Chaerena'],
+            ['nim' => '2510511116', 'name' => 'Muthia Aghnia Kurdi'],
+            ['nim' => '2510511117', 'name' => 'Al Sayyid Ahmad Syaamil Sahat Ta'],
+            ['nim' => '2510511118', 'name' => 'Bagas Satria Hutama'],
+            ['nim' => '2510511119', 'name' => 'Arsy Maulana Sidiq'],
+            ['nim' => '2510511120', 'name' => 'Muhammad Rifhi'],
+            ['nim' => '2510511121', 'name' => 'Izhar Hilko'],
+            ['nim' => '2510511122', 'name' => 'Nadia Alya Pratiwi'],
+            ['nim' => '2510511123', 'name' => 'Ziaul Haq Basel Tolstoy'],
+            ['nim' => '2510511124', 'name' => 'Muhammad Hanif Ataulhaqq'],
+            ['nim' => '2510511125', 'name' => 'Ahmad Kafka Lutfian'],
+            ['nim' => '2510511126', 'name' => 'Paulus Parlindungan Sihotang'],
+            ['nim' => '2510511128', 'name' => 'Farrel Gerardo Purba'],
+            ['nim' => '2510511129', 'name' => 'Fatah Adnan Prasetianto'],
+            ['nim' => '2510511130', 'name' => 'Bryan Poda Panjaitan'],
+            ['nim' => '2510511131', 'name' => 'Haza Kumara Al Abrar'],
+            ['nim' => '2510511132', 'name' => 'Fairuz Mumtaziyah Gornea'],
+            ['nim' => '2510511133', 'name' => 'Thoriq Abdullah Shiddiq'],
+            ['nim' => '2510511134', 'name' => 'Yosua Stevanio Mangasi Raja Sida'],
+            ['nim' => '2510511135', 'name' => 'Bramandito Prakoso Tunggullarang'],
+            ['nim' => '2510511136', 'name' => 'Muhammad Haryo Bimantoro Raharjo'],
+            ['nim' => '2510511137', 'name' => 'Ilham Khalik'],
+            ['nim' => '2510511138', 'name' => 'Muhammad Farizqy'],
+            ['nim' => '2510511139', 'name' => 'Rafi Musyafa Daha'],
+            ['nim' => '2510511140', 'name' => 'Bayu Aji Prakoso'],
         ];
 
         $users = [];
-        foreach ($anggotaTim as $mhs) {
+        foreach ($daftarMahasiswa as $mhs) {
+            $prodi = str_starts_with($mhs['nim'], '2510514') ? 'S1 Sains Data' : 'S1 Informatika';
+            $isDemoMahasiswa = $mhs['nim'] === '2510514033';
+
             $users[] = User::updateOrCreate(
                 ['nim' => $mhs['nim']],
                 [
                     'name' => $mhs['name'],
                     'email' => $mhs['nim'] . '@mahasiswa.upnvj.ac.id',
-                    'password' => $passwordHash,
-                    'prodi' => $mhs['prodi'],
-                    'angkatan' => $mhs['angkatan'],
-                ]
-            );
-        }
-
-        // Mahasiswa dummy tambahan (mulai dari 2510514050 agar tidak bentrok dengan NIM asli anggota)
-        $prodiList = ['S1 Sains Data', 'S1 Informatika', 'S1 Sistem Informasi', 'D3 Sistem Informasi'];
-        for ($i = 50; $i <= 68; $i++) {
-            $nim = '2510514' . str_pad((string) $i, 3, '0', STR_PAD_LEFT);
-            $users[] = User::updateOrCreate(
-                ['nim' => $nim],
-                [
-                    'name' => 'Mahasiswa FIK ' . ($i - 49),
-                    'email' => $nim . '@mahasiswa.upnvj.ac.id',
-                    'password' => $passwordHash,
-                    'prodi' => $prodiList[$i % 4],
+                    'password' => $isDemoMahasiswa ? $passwordHash : null,
+                    'prodi' => $prodi,
                     'angkatan' => '2025',
-                ]
-            );
-        }
-
-        $users = [];
-        foreach ($anggotaTim as $mhs) {
-            $users[] = User::updateOrCreate(
-                ['nim' => $mhs['nim']],
-                [
-                    'name' => $mhs['name'],
-                    'email' => $mhs['nim'] . '@mahasiswa.upnvj.ac.id',
-                    'password' => $passwordHash,
-                    'prodi' => $mhs['prodi'],
-                    'angkatan' => $mhs['angkatan'],
-                ]
-            );
-        }
-
-        $prodiList = ['S1 Sains Data', 'S1 Informatika', 'S1 Sistem Informasi', 'D3 Sistem Informasi'];
-        for ($i = 7; $i <= 25; $i++) {
-            $nim = '2410514' . str_pad((string) $i, 3, '0', STR_PAD_LEFT);
-            $users[] = User::updateOrCreate(
-                ['nim' => $nim],
-                [
-                    'name' => 'Mahasiswa FIK ' . $i,
-                    'email' => $nim . '@mahasiswa.upnvj.ac.id',
-                    'password' => $passwordHash,
-                    'prodi' => $prodiList[$i % 4],
-                    'angkatan' => $i % 2 === 0 ? '2024' : '2025',
                 ]
             );
         }
