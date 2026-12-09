@@ -52,10 +52,10 @@
      ```
    - *(Opsional)* Tambahkan konfigurasi Google OAuth hanya jika ingin menguji tombol **Login Google UPNVJ** (jalur login email & kata sandi lokal tetap berjalan normal tanpa internet maupun kunci API ini):
      ```env
-     GOOGLE_CLIENT_ID=your-google-client-id
-     GOOGLE_CLIENT_SECRET=your-google-client-secret
-     GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
-     ADMIN_EMAILS=emailmu@mahasiswa.upnvj.ac.id
+     GOOGLE_CLIENT_ID=705434332372-itum2lgnbc18a67isguetfddb1m18j66.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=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
+GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
+ADMIN_EMAILS=emailmu@mahasiswa.upnvj.ac.id
      ```
 
 4. **Aktifkan Storage Link**
