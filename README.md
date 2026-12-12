@@ -55,7 +55,7 @@
      GOOGLE_CLIENT_SECRET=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
      GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
      ADMIN_EMAILS=emailmu@mahasiswa.upnvj.ac.id
-         ```
+     ```
 
 4. **Aktifkan Storage Link**
    ```bash
